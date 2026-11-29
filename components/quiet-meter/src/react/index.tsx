@@ -34,3 +34,5 @@ export type GlintLoaderProps = QuietMeterProps;
 export const ArclenStudio = QuietMeter;
 export type ArclenStudioProps = QuietMeterProps;
 export const Component = ArclenStudio;
+
+export { QuietMeter as StudioLoader };

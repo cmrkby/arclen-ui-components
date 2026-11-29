@@ -365,9 +365,7 @@
     "html",
     "vanilla"
   ],
-  "dependencies": {
-    "@paper-design/shaders": "0.0.80"
-  },
+  "dependencies": {},
   "assets": [
     {
       "path": "poster.webp",

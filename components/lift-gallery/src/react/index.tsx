@@ -22,3 +22,5 @@ export function LiftGallery({className, style, paused = false, ...settings}: Lif
 }
 
 export const Component = LiftGallery;
+
+export { LiftGallery as FolioStack };

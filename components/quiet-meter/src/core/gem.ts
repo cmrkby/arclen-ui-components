@@ -1,4 +1,4 @@
-import {ShaderMount, gemSmokeFragmentShader, GemSmokeShapes, ShaderFitOptions, getShaderColorFromString} from '@paper-design/shaders';
+import {ShaderMount, gemSmokeFragmentShader, GemSmokeShapes, ShaderFitOptions, getShaderColorFromString} from './vendor/paper-gem.js';
 import maskURL from '../../assets/gem-mask.png';
 import type {Settings} from './index';
 
