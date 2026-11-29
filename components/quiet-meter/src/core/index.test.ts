@@ -38,7 +38,7 @@ describe('Studio Loader', () => {
     expect(readinessTarget('complete',true,true,0,0)).toBe(100);
   });
   it('rejects executable mark URLs, clamps values and escapes site text', () => {
-    expect(resolveSettings({logo:'javascript:alert(1)',logoSize:-1,fadeDuration:Infinity})).toMatchObject({logo:'',logoSize:48,fadeDuration:300});
+    expect(resolveSettings({logo:'javascript:alert(1)',logoSize:-1,fadeDuration:Infinity})).toMatchObject({logo:'',logoSize:48,fadeDuration:600});
     expect(render({siteName:'<script>X</script>',logo:'./mark.png'})).toContain('&lt;script&gt;');
     expect(render({logo:'./mark.png'})).toContain('src="./mark.png"');
   });
@@ -51,11 +51,13 @@ describe('Studio Loader', () => {
     vi.advanceTimersByTime(8000);
     const fill = () => host.querySelector<HTMLElement>('.qm-fill');
     expect(fill()?.style.width).toBe('35%');
-    component.update({minimumDuration:3000,fadeDuration:600});
+    component.update({previewState:'play'});
     expect(fill()?.style.width).toBe('0%');
     vi.advanceTimersByTime(400);
-    expect(parseFloat(fill()!.style.width)).toBeCloseTo(100*(1-Math.exp(-1)),0);
-    vi.advanceTimersByTime(2450);
+    expect(parseFloat(fill()!.style.width)).toBeCloseTo(100*400/3000,0);
+    vi.advanceTimersByTime(1104);
+    expect(parseFloat(fill()!.style.width)).toBeCloseTo(50,0);
+    vi.advanceTimersByTime(1346);
     expect(host.querySelector('.qm-exiting')).toBeNull();
     vi.advanceTimersByTime(300);
     expect(host.querySelector('.qm-exiting')).toBeTruthy();
@@ -67,7 +69,7 @@ describe('Studio Loader', () => {
     vi.advanceTimersByTime(2000);
     expect(fill()?.style.width).toBe('0%');
     component.resume(); vi.advanceTimersByTime(400);
-    expect(parseFloat(fill()!.style.width)).toBeGreaterThan(55);
+    expect(parseFloat(fill()!.style.width)).toBeGreaterThan(10);
     component.destroy();
     vi.advanceTimersByTime(4000);
     expect(host.childElementCount).toBe(0);

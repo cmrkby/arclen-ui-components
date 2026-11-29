@@ -10,7 +10,7 @@ The standalone HTML and vanilla versions include the same working demo. The cont
 
 ## Timing and appearance
 
-The first HTML frame includes the vector mark and a 35% fill. The default minimum hold is 800ms and the fade lasts 300ms. On mount, live progress starts at zero. Page readiness, the initial image inventory and font readiness update the target. Image load errors count as completed requests. The bar eases toward that target and fades after it reaches 99.9% and the minimum hold has passed.
+The first HTML frame includes the vector mark and a 35% fill. The progress line fills over at least 3 seconds by default. The mark and line then fade over 600 ms. On mount, live progress starts at zero. Page readiness, the initial image inventory and font readiness update the target. Image load errors count as completed requests. Minimum hold paces the visible fill even on a cached page. A slower page keeps the bar below completion until its readiness signals arrive.
 
 The Arclen mark is 64px by default. You can adjust its size or supply a custom image. Silver shine adds a moving reflection to the line. Solid and two-colour gradient finishes are also available. Adjust the angle, track colour, width, height, corner radius and logo spacing. The logo shimmer has separate cycle and contrast controls and respects reduced motion. Custom image files keep their aspect ratio inside the mark box. Use the opening-frame playback setting to hold the mark and its initial 35% line for a static presentation.
 
