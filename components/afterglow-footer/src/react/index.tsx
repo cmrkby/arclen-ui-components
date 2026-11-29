@@ -21,3 +21,5 @@ export function AfterglowFooter({className,style,paused=false,...props}: Aftergl
   return <div ref={host} data-component={manifest.id} className={className} style={style} dangerouslySetInnerHTML={markup} />;
 }
 export { AfterglowFooter as Component };
+
+export { AfterglowFooter as ArclenGlowFooter };

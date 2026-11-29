@@ -10,7 +10,8 @@
     "ripple",
     "dots",
     "interactive",
-    "field"
+    "field",
+    "shader"
   ],
   "targets": [
     "react",
