@@ -1,0 +1,1 @@
+Index Wheel includes six original Arclen studio photographs, six original genre studies, ten alternative artwork thumbnails, and Instrument Sans under the SIL Open Font License 1.1. The full font license is included in assets/OFL-InstrumentSans.txt.

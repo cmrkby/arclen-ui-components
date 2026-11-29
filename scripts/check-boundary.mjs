@@ -12,7 +12,11 @@ for(const path of files){
   if(!allowed(path)||forbiddenPath.test(path))throw new Error(`Unexpected public file: ${path}`);
   if(path==='scripts/check-boundary.mjs'||!textFile.test(path))continue;
   const content=readFileSync(path,'utf8');
-  if(forbiddenText.some(pattern=>pattern.test(content)))throw new Error(`Review internal reference in: ${path}`);
+  // The footer links to this public repository. Keep all other owner references covered.
+  const scannedContent=/^components\/afterglow-footer\/(?:component\.json|core\.test\.ts)$/.test(path)
+    ? content.replaceAll('https://github.com/cmrkby/arclen-ui-components"', '"')
+    : content;
+  if(forbiddenText.some(pattern=>pattern.test(scannedContent)))throw new Error(`Review internal reference in: ${path}`);
 }
 
 console.log(`Public boundary passed: ${files.length} tracked files.`);

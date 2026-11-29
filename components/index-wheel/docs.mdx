@@ -1,0 +1,13 @@
+# Index Wheel
+
+Open the circular menu control to browse the image index. Scroll, drag along the arc or press an arrow key to move the wheel. Select a neighboring item to bring it to the marker. Select the centered item to follow its link. Escape closes the index and returns focus to the trigger.
+
+Each navigation row stores a label, optional destination and image together. Six genres opens on Riso. Choose Studio under Content → Navigation → Menu set to open on Work instead. Both menu sets are bundled for offline use. To make your own, edit or add items, upload an image in each row, then choose Save as new set and enter a name. Saved sets live in this browser. Uploaded images travel with the configured component. A row without a link closes the menu and dispatches a bubbling `meridian-select` event with its index and label. Use a fragment or relative path for a local destination, or an HTTPS URL. Custom image URLs load from the location you provide.
+
+Under Design → Appearance, Responsive arc placement uses the left edge at component widths of 640px and above and the bottom edge below 640px. Choose Left, Right or Bottom to use a fixed edge. Badge position follows the arc by default. Choose a specific badge position to place Menu and Close independently of the wheel. Menu control defaults to a circular hamburger that rotates into an X. Choose Menu badge for a labelled button. Under Hamburger and circle, adjust each icon size, circle diameter, outline width and opacity. The hamburger and X default to Raised. Choose Thin outline for a transparent centre. Raised uses Action Composer’s fill and shadows for the current surface colour. Show circle hides either finish and retains the touch target. The outline follows the Lettering colour and dims when open. Toggle the hand-drawn arrow separately under Appearance. You can add your own wordmark and introduction under Content. Reduced motion removes the reveal and wheel travel. The standalone HTML delivery includes a static poster for visitors with JavaScript disabled.
+
+## Credits
+
+The photographic markers use original Arclen artwork. Instrument Sans is bundled under the SIL Open Font License 1.1.
+
+Wheel geometry controls curvature, spacing and neighbour emphasis. Item labels and Image markers have separate sizes for wide and compact panels. Adjust each image’s zoom and focal point under Content. Ruler and marker controls set the graduations and selection indicator. Under Motion, choose the opening item and tune reveal timing, scrolling, dragging and momentum. Reduced motion takes precedence.

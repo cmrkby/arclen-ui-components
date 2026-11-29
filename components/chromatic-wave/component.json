@@ -1,0 +1,274 @@
+{
+  "id": "chromatic-wave",
+  "name": "Chromatic Wave",
+  "version": "2.0.0",
+  "tier": "free",
+  "category": "Backgrounds",
+  "description": "A full-bleed, two-colour wave with adjustable motion and still frames.",
+  "keywords": [
+    "background",
+    "shader",
+    "wave",
+    "gradient"
+  ],
+  "settings": [
+    {
+      "key": "base",
+      "label": "Canvas",
+      "kind": "color",
+      "default": "#000000",
+      "group": "Colour"
+    },
+    {
+      "key": "wave",
+      "label": "Wave",
+      "kind": "color",
+      "default": "#f54e00",
+      "group": "Colour"
+    },
+    {
+      "key": "intensity",
+      "label": "Wave intensity (%)",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 130,
+      "step": 1,
+      "group": "Wave"
+    },
+    {
+      "key": "angle",
+      "label": "Wave angle (°)",
+      "kind": "number",
+      "default": -114,
+      "min": -180,
+      "max": 180,
+      "step": 1,
+      "group": "Wave"
+    },
+    {
+      "key": "speed",
+      "label": "Wave speed (%)",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 200,
+      "step": 1,
+      "group": "Motion"
+    },
+    {
+      "key": "scale",
+      "label": "Wave size (%)",
+      "kind": "number",
+      "default": 100,
+      "min": 55,
+      "max": 160,
+      "step": 1,
+      "group": "Wave"
+    },
+    {
+      "key": "highlight",
+      "label": "Second wave colour",
+      "kind": "color",
+      "default": "#a051e1",
+      "group": "Colour"
+    },
+    {
+      "key": "highlightMix",
+      "label": "Second colour mix (%)",
+      "kind": "number",
+      "default": 85,
+      "group": "Colour",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "lightX",
+      "label": "Light centre X (%)",
+      "kind": "number",
+      "default": 50,
+      "group": "Wave",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "lightY",
+      "label": "Light centre Y (%)",
+      "kind": "number",
+      "default": 50,
+      "group": "Wave",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "softness",
+      "label": "Light spread (%)",
+      "kind": "number",
+      "default": 100,
+      "group": "Wave",
+      "min": 25,
+      "max": 240,
+      "step": 1
+    },
+    {
+      "key": "amplitude",
+      "label": "Wave height (%)",
+      "kind": "number",
+      "default": 100,
+      "group": "Wave",
+      "min": 0,
+      "max": 250,
+      "step": 1
+    },
+    {
+      "key": "frequency",
+      "label": "Fold frequency (%)",
+      "kind": "number",
+      "default": 100,
+      "group": "Wave",
+      "min": 25,
+      "max": 240,
+      "step": 1
+    },
+    {
+      "key": "phase",
+      "label": "Frame time (s)",
+      "kind": "number",
+      "default": 0,
+      "group": "Motion",
+      "min": -36000,
+      "max": 36000,
+      "step": 0.01
+    },
+    {
+      "key": "reverse",
+      "label": "Reverse wave",
+      "kind": "boolean",
+      "default": false,
+      "group": "Motion"
+    },
+    {
+      "key": "tintAngle",
+      "label": "Colour direction (°)",
+      "group": "Colour",
+      "kind": "number",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "step": 1
+    },
+    {
+      "key": "tintCentre",
+      "label": "Colour midpoint (%)",
+      "group": "Colour",
+      "kind": "number",
+      "default": 55,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "tintWidth",
+      "label": "Colour transition width (%)",
+      "group": "Colour",
+      "kind": "number",
+      "default": 60,
+      "min": 1,
+      "max": 150,
+      "step": 1
+    },
+    {
+      "key": "frozen",
+      "kind": "boolean",
+      "label": "Freeze frame",
+      "group": "Motion",
+      "default": false
+    }
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "assets": [
+    {
+      "path": "LICENSE",
+      "rights": {
+        "kind": "licensed",
+        "license": "MIT",
+        "attribution": "Cameron Rickerby"
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Keep the settled composition still.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Arclen Ember & Violet",
+      "settings": {}
+    },
+    {
+      "name": "Blue",
+      "settings": {
+        "wave": "#00699e",
+        "highlight": "#91d9ff",
+        "highlightMix": 0
+      }
+    },
+    {
+      "name": "Aurora",
+      "settings": {
+        "wave": "#008d85",
+        "highlight": "#99e357",
+        "highlightMix": 100
+      }
+    },
+    {
+      "name": "Glacier",
+      "settings": {
+        "wave": "#2472bc",
+        "highlight": "#b6f8f4",
+        "highlightMix": 100
+      }
+    },
+    {
+      "name": "Citrine",
+      "settings": {
+        "wave": "#d0830c",
+        "highlight": "#ffec83",
+        "highlightMix": 100
+      }
+    },
+    {
+      "name": "Orchid",
+      "settings": {
+        "wave": "#7433ad",
+        "highlight": "#fb76aa",
+        "highlightMix": 100
+      }
+    },
+    {
+      "name": "Copper",
+      "settings": {
+        "wave": "#9f421e",
+        "highlight": "#ffb679",
+        "highlightMix": 100
+      }
+    },
+    {
+      "name": "Moonstone",
+      "settings": {
+        "wave": "#62667e",
+        "highlight": "#e0e4ed",
+        "highlightMix": 100
+      }
+    }
+  ]
+}

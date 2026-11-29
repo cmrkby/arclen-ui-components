@@ -1,0 +1,1 @@
+The local SVG contains the official Arclen wordmark. Arclen owns this brand artwork. Footer copy, CSS lighting, wordmark treatment, deterministic grain and interaction code were authored for this package. The local Inter font and SIL Open Font License come from the Arclen library’s cleared font collection.

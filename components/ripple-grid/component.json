@@ -1,0 +1,558 @@
+{
+  "id": "ripple-grid",
+  "name": "Ripple Grid",
+  "category": "Backgrounds",
+  "tier": "free",
+  "version": "1.0.0",
+  "description": "A quiet shifting field of dots that bends under the pointer and sends waves outward on tap.",
+  "keywords": [
+    "background",
+    "ripple",
+    "dots",
+    "interactive",
+    "field"
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "poster": "poster.webp",
+  "assets": [],
+  "settings": [
+    {
+      "key": "background",
+      "label": "Background",
+      "kind": "color",
+      "default": "#000000",
+      "group": "Palette"
+    },
+    {
+      "key": "ink",
+      "label": "Dot colour",
+      "kind": "color",
+      "default": "#bdbdbd",
+      "group": "Palette"
+    },
+    {
+      "key": "spacing",
+      "label": "Dot spacing (px)",
+      "kind": "number",
+      "group": "Field",
+      "default": 14,
+      "min": 8,
+      "max": 40,
+      "step": 1
+    },
+    {
+      "key": "dotSize",
+      "label": "Dot size (%)",
+      "kind": "number",
+      "group": "Field",
+      "default": 70,
+      "min": 25,
+      "max": 175,
+      "step": 1
+    },
+    {
+      "key": "opacity",
+      "label": "Dot opacity (%)",
+      "kind": "number",
+      "group": "Field",
+      "default": 120,
+      "min": 5,
+      "max": 150,
+      "step": 1
+    },
+    {
+      "key": "seed",
+      "label": "Pattern seed",
+      "kind": "number",
+      "group": "Field",
+      "default": 7,
+      "min": 0,
+      "max": 9999,
+      "step": 1
+    },
+    {
+      "key": "terrain",
+      "label": "Noise scale (px)",
+      "kind": "number",
+      "group": "Field",
+      "default": 150,
+      "min": 80,
+      "max": 600,
+      "step": 1
+    },
+    {
+      "key": "edgeFade",
+      "label": "Edge falloff (%)",
+      "kind": "number",
+      "group": "Edge fade",
+      "default": 70,
+      "min": 0,
+      "max": 95,
+      "step": 1
+    },
+    {
+      "key": "drift",
+      "label": "Noise speed (%)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 100,
+      "min": 0,
+      "max": 250,
+      "step": 1
+    },
+    {
+      "key": "pointerRadius",
+      "label": "Pointer radius (px)",
+      "kind": "number",
+      "group": "Hover",
+      "default": 72,
+      "min": 24,
+      "max": 160,
+      "step": 1
+    },
+    {
+      "key": "pointerStrength",
+      "label": "Pointer strength (%)",
+      "kind": "number",
+      "group": "Hover",
+      "default": 100,
+      "min": 0,
+      "max": 200,
+      "step": 1
+    },
+    {
+      "key": "waveSpeed",
+      "label": "Wave speed (px/sec)",
+      "kind": "number",
+      "group": "Ripples",
+      "default": 440,
+      "min": 200,
+      "max": 1000,
+      "step": 1
+    },
+    {
+      "key": "waveStrength",
+      "label": "Wave strength (%)",
+      "kind": "number",
+      "group": "Ripples",
+      "default": 38,
+      "min": 20,
+      "max": 200,
+      "step": 1
+    },
+    {
+      "key": "interactive",
+      "label": "React to input",
+      "kind": "boolean",
+      "default": true,
+      "group": "Interaction"
+    },
+    {
+      "key": "badge",
+      "label": "Show ripple button",
+      "kind": "boolean",
+      "default": true,
+      "group": "Button"
+    },
+    {
+      "key": "badgeLabel",
+      "label": "Button label",
+      "kind": "text",
+      "default": "Send a ripple",
+      "maxLength": 32,
+      "group": "Button"
+    },
+    {
+      "key": "dotShape",
+      "label": "Dot shape",
+      "group": "Field",
+      "default": "round",
+      "kind": "select",
+      "options": [
+        {
+          "value": "round",
+          "label": "Round"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "diamond",
+          "label": "Diamond"
+        }
+      ]
+    },
+    {
+      "key": "variation",
+      "label": "Size variation (%)",
+      "group": "Field",
+      "default": 100,
+      "kind": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "pulseInk",
+      "label": "Active dot colour",
+      "group": "Palette",
+      "default": "#bdbdbd",
+      "kind": "color"
+    },
+    {
+      "key": "pulseTint",
+      "label": "Active colour mix (%)",
+      "group": "Palette",
+      "default": 0,
+      "kind": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "hoverMode",
+      "label": "Hover response",
+      "group": "Hover",
+      "default": "rings",
+      "kind": "select",
+      "options": [
+        {
+          "value": "wake",
+          "label": "Directional wake"
+        },
+        {
+          "value": "push",
+          "label": "Push away"
+        },
+        {
+          "value": "pull",
+          "label": "Pull inward"
+        },
+        {
+          "value": "rings",
+          "label": "Ripple trail"
+        },
+        {
+          "value": "off",
+          "label": "Off"
+        }
+      ]
+    },
+    {
+      "key": "trailInterval",
+      "label": "Trail interval (ms)",
+      "group": "Hover",
+      "default": 300,
+      "kind": "number",
+      "min": 60,
+      "max": 800,
+      "step": 1
+    },
+    {
+      "key": "tapEnabled",
+      "label": "Tap or click to ripple",
+      "group": "Ripples",
+      "default": true,
+      "kind": "boolean"
+    },
+    {
+      "key": "band",
+      "label": "Ring width (px)",
+      "group": "Ripples",
+      "default": 34,
+      "kind": "number",
+      "min": 6,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "duration",
+      "label": "Ring lifetime (ms)",
+      "group": "Ripples",
+      "default": 950,
+      "kind": "number",
+      "min": 200,
+      "max": 3500,
+      "step": 1
+    },
+    {
+      "key": "echoes",
+      "label": "Rings per click",
+      "group": "Ripples",
+      "default": 1,
+      "kind": "number",
+      "min": 1,
+      "max": 4,
+      "step": 1
+    },
+    {
+      "key": "touchEchoes",
+      "label": "Rings per touch tap",
+      "group": "Ripples",
+      "default": 3,
+      "kind": "number",
+      "min": 1,
+      "max": 4,
+      "step": 1
+    },
+    {
+      "key": "echoDelay",
+      "label": "Echo delay (ms)",
+      "group": "Ripples",
+      "default": 160,
+      "kind": "number",
+      "min": 40,
+      "max": 600,
+      "step": 1
+    },
+    {
+      "key": "spring",
+      "label": "Spring stiffness (%)",
+      "group": "Motion",
+      "default": 100,
+      "kind": "number",
+      "min": 35,
+      "max": 220,
+      "step": 1
+    },
+    {
+      "key": "damping",
+      "label": "Spring damping (%)",
+      "group": "Motion",
+      "default": 125,
+      "kind": "number",
+      "min": 45,
+      "max": 220,
+      "step": 1
+    },
+    {
+      "key": "rowPitch",
+      "label": "Row spacing (%)",
+      "group": "Grid layout",
+      "kind": "number",
+      "default": 100,
+      "min": 60,
+      "max": 200,
+      "step": 1
+    },
+    {
+      "key": "stagger",
+      "label": "Alternate row offset (%)",
+      "group": "Grid layout",
+      "kind": "number",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "mobileSpacing",
+      "label": "Mobile dot spacing (px)",
+      "group": "Mobile field",
+      "kind": "number",
+      "default": 14,
+      "min": 8,
+      "max": 40,
+      "step": 1
+    },
+    {
+      "key": "mobileSize",
+      "label": "Mobile dot size (%)",
+      "group": "Mobile field",
+      "kind": "number",
+      "default": 70,
+      "min": 25,
+      "max": 175,
+      "step": 1
+    },
+    {
+      "key": "noiseContrast",
+      "label": "Noise contrast (%)",
+      "group": "Field",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 240,
+      "step": 1
+    },
+    {
+      "key": "fineDetail",
+      "label": "Fine noise mix (%)",
+      "group": "Field",
+      "kind": "number",
+      "default": 26,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "fadeX",
+      "label": "Fade centre X (%)",
+      "group": "Edge fade",
+      "kind": "number",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "fadeY",
+      "label": "Fade centre Y (%)",
+      "group": "Edge fade",
+      "kind": "number",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "fadeWidth",
+      "label": "Fade width (%)",
+      "group": "Edge fade",
+      "kind": "number",
+      "default": 75,
+      "min": 20,
+      "max": 160,
+      "step": 1
+    },
+    {
+      "key": "fadeHeight",
+      "label": "Fade height (%)",
+      "group": "Edge fade",
+      "kind": "number",
+      "default": 70,
+      "min": 20,
+      "max": 160,
+      "step": 1
+    },
+    {
+      "key": "trailPower",
+      "label": "Trail strength (%)",
+      "group": "Hover",
+      "kind": "number",
+      "default": 55,
+      "min": 0,
+      "max": 200,
+      "step": 1
+    },
+    {
+      "key": "rippleDecay",
+      "label": "Ripple decay (%)",
+      "group": "Ripples",
+      "kind": "number",
+      "default": 100,
+      "min": 10,
+      "max": 250,
+      "step": 1
+    },
+    {
+      "key": "buttonRadius",
+      "label": "Corner radius (px)",
+      "group": "Button",
+      "kind": "number",
+      "default": 9,
+      "min": 0,
+      "max": 40,
+      "step": 1
+    },
+    {
+      "key": "buttonInset",
+      "label": "Edge inset (px)",
+      "group": "Button",
+      "kind": "number",
+      "default": 20,
+      "min": 4,
+      "max": 64,
+      "step": 1
+    },
+    {
+      "key": "mobileOverride",
+      "label": "Override mobile field",
+      "group": "Mobile field",
+      "kind": "boolean",
+      "default": false
+    },
+    {
+      "key": "buttonCorner",
+      "label": "Button corner",
+      "group": "Button",
+      "kind": "select",
+      "default": "br",
+      "options": [
+        {
+          "value": "br",
+          "label": "Bottom right"
+        },
+        {
+          "value": "bl",
+          "label": "Bottom left"
+        },
+        {
+          "value": "tr",
+          "label": "Top right"
+        },
+        {
+          "value": "tl",
+          "label": "Top left"
+        }
+      ]
+    },
+    {
+      "key": "buttonBg",
+      "label": "Button colour",
+      "group": "Button",
+      "kind": "color",
+      "default": "#ffffff"
+    },
+    {
+      "key": "buttonInk",
+      "label": "Button text colour",
+      "group": "Button",
+      "kind": "color",
+      "default": "#111111"
+    }
+  ],
+  "motion": {
+    "reducedMotion": "Static seeded dot field. Ambient and input motion stop.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Original Grey",
+      "settings": {}
+    },
+    {
+      "name": "Arclen Ember & Violet",
+      "settings": {
+        "ink": "#f54e00",
+        "pulseInk": "#a051e1",
+        "pulseTint": 100
+      }
+    },
+    {
+      "name": "Ink on paper",
+      "settings": {
+        "background": "#f4f3ee",
+        "ink": "#333538",
+        "opacity": 80,
+        "pulseTint": 0
+      }
+    },
+    {
+      "name": "Phosphor",
+      "settings": {
+        "background": "#071510",
+        "ink": "#91f6c4",
+        "spacing": 12,
+        "drift": 72,
+        "pulseTint": 0
+      }
+    }
+  ]
+}

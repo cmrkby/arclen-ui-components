@@ -1,0 +1,937 @@
+{
+  "id": "index-wheel",
+  "version": "1.0.0",
+  "tier": "free",
+  "name": "Index Wheel",
+  "category": "Navigation",
+  "description": "A graduated navigation wheel with six illustrated genre markers.",
+  "keywords": [
+    "radial",
+    "navigation",
+    "menu",
+    "wheel"
+  ],
+  "settings": [
+    {
+      "key": "wordmark",
+      "kind": "text",
+      "label": "Wordmark",
+      "default": "",
+      "group": "Introduction",
+      "maxLength": 60
+    },
+    {
+      "key": "notes",
+      "kind": "string-list",
+      "label": "Studio notes",
+      "default": [],
+      "group": "Introduction",
+      "minItems": 0,
+      "maxItems": 5,
+      "maxItemLength": 60
+    },
+    {
+      "key": "intro",
+      "kind": "text",
+      "label": "Introduction",
+      "default": "",
+      "group": "Introduction",
+      "maxLength": 350
+    },
+    {
+      "key": "items",
+      "kind": "string-list",
+      "label": "Menu items",
+      "default": [
+        "{\"label\":\"Riso\",\"href\":\"\",\"image\":\"genre-riso\"}",
+        "{\"label\":\"Clay\",\"href\":\"\",\"image\":\"genre-clay\"}",
+        "{\"label\":\"Noir\",\"href\":\"\",\"image\":\"genre-noir\"}",
+        "{\"label\":\"Pixel\",\"href\":\"\",\"image\":\"genre-pixel\"}",
+        "{\"label\":\"Infra\",\"href\":\"\",\"image\":\"genre-infra\"}",
+        "{\"label\":\"Glass\",\"href\":\"\",\"image\":\"genre-glass\"}"
+      ],
+      "group": "Navigation",
+      "minItems": 1,
+      "maxItems": 16,
+      "maxItemLength": 7200
+    },
+    {
+      "key": "placement",
+      "kind": "select",
+      "label": "Arc placement",
+      "default": "responsive",
+      "group": "Appearance",
+      "options": [
+        {
+          "value": "responsive",
+          "label": "Responsive"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ]
+    },
+    {
+      "key": "controlStyle",
+      "kind": "select",
+      "label": "Menu control",
+      "group": "Appearance",
+      "default": "hamburger",
+      "options": [
+        {
+          "value": "hamburger",
+          "label": "Hamburger \u2192 X"
+        },
+        {
+          "value": "badge",
+          "label": "Menu badge"
+        }
+      ]
+    },
+    {
+      "key": "badgePlacement",
+      "kind": "select",
+      "label": "Badge position",
+      "default": "auto",
+      "group": "Appearance",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Match arc"
+        },
+        {
+          "value": "left",
+          "label": "Top left"
+        },
+        {
+          "value": "right",
+          "label": "Top right"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom centre"
+        }
+      ]
+    },
+    {
+      "key": "showArrow",
+      "kind": "boolean",
+      "label": "Hand-drawn arrow",
+      "default": true,
+      "group": "Appearance"
+    },
+    {
+      "key": "buttonFinish",
+      "kind": "select",
+      "label": "Button finish",
+      "group": "Hamburger and circle",
+      "default": "raised",
+      "options": [
+        {
+          "value": "outline",
+          "label": "Thin outline"
+        },
+        {
+          "value": "raised",
+          "label": "Raised"
+        }
+      ]
+    },
+    {
+      "key": "hamburgerSize",
+      "label": "Hamburger size (px)",
+      "kind": "number",
+      "group": "Hamburger and circle",
+      "default": 28,
+      "min": 12,
+      "max": 48,
+      "step": 1
+    },
+    {
+      "key": "closeSize",
+      "label": "X size (px)",
+      "kind": "number",
+      "group": "Hamburger and circle",
+      "default": 28,
+      "min": 12,
+      "max": 48,
+      "step": 1
+    },
+    {
+      "key": "showCircle",
+      "kind": "boolean",
+      "label": "Show circle",
+      "group": "Hamburger and circle",
+      "default": true
+    },
+    {
+      "key": "circleSize",
+      "label": "Circle diameter (px)",
+      "kind": "number",
+      "group": "Hamburger and circle",
+      "default": 56,
+      "min": 44,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "outlineWidth",
+      "label": "Outline width (px)",
+      "kind": "number",
+      "group": "Hamburger and circle",
+      "default": 1,
+      "min": 0,
+      "max": 5,
+      "step": 0.5
+    },
+    {
+      "key": "outlineOpacity",
+      "label": "Outline opacity (%)",
+      "kind": "number",
+      "group": "Hamburger and circle",
+      "default": 45,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "accent",
+      "kind": "color",
+      "label": "Index marker",
+      "default": "#ffffff",
+      "group": "Appearance"
+    },
+    {
+      "key": "surface",
+      "kind": "color",
+      "label": "Surface",
+      "default": "#000000",
+      "group": "Appearance"
+    },
+    {
+      "key": "ink",
+      "kind": "color",
+      "label": "Lettering",
+      "default": "#ffffff",
+      "group": "Appearance"
+    },
+    {
+      "key": "startOpen",
+      "kind": "boolean",
+      "label": "Start with menu open",
+      "default": false,
+      "group": "Behavior"
+    },
+    {
+      "key": "animate",
+      "kind": "boolean",
+      "label": "Animate navigation",
+      "default": true,
+      "group": "Behavior"
+    },
+    {
+      "key": "radiusScale",
+      "label": "Arc radius (%)",
+      "kind": "number",
+      "default": 100,
+      "min": 60,
+      "max": 150,
+      "step": 1,
+      "group": "Wheel geometry"
+    },
+    {
+      "key": "sideAngle",
+      "label": "Side item spacing (\u00b0)",
+      "kind": "number",
+      "default": 16,
+      "min": 8,
+      "max": 28,
+      "step": 1,
+      "group": "Wheel geometry"
+    },
+    {
+      "key": "bottomAngle",
+      "label": "Bottom item spacing (\u00b0)",
+      "kind": "number",
+      "default": 28,
+      "min": 14,
+      "max": 42,
+      "step": 1,
+      "group": "Wheel geometry"
+    },
+    {
+      "key": "rowTilt",
+      "label": "Side label tilt (%)",
+      "kind": "number",
+      "default": 80,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "group": "Wheel geometry"
+    },
+    {
+      "key": "neighborFade",
+      "label": "Fade per neighbour (%)",
+      "kind": "number",
+      "default": 27,
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "group": "Wheel geometry"
+    },
+    {
+      "key": "neighborShrink",
+      "label": "Shrink per neighbour (%)",
+      "kind": "number",
+      "default": 6,
+      "min": 0,
+      "max": 15,
+      "step": 1,
+      "group": "Wheel geometry"
+    },
+    {
+      "key": "sideWidth",
+      "label": "Side panel width (%)",
+      "kind": "number",
+      "default": 40,
+      "min": 30,
+      "max": 100,
+      "step": 1,
+      "group": "Wheel geometry"
+    },
+    {
+      "key": "breakpoint",
+      "label": "Mobile breakpoint (px)",
+      "kind": "number",
+      "default": 640,
+      "min": 320,
+      "max": 1000,
+      "step": 1,
+      "group": "Wheel geometry"
+    },
+    {
+      "key": "labelSize",
+      "label": "Label size (px)",
+      "kind": "number",
+      "default": 18,
+      "min": 11,
+      "max": 36,
+      "step": 1,
+      "group": "Item labels"
+    },
+    {
+      "key": "compactLabelSize",
+      "label": "Compact label size (px)",
+      "kind": "number",
+      "default": 16,
+      "min": 11,
+      "max": 28,
+      "step": 1,
+      "group": "Item labels"
+    },
+    {
+      "key": "labelWeight",
+      "label": "Label weight",
+      "kind": "number",
+      "default": 400,
+      "min": 400,
+      "max": 700,
+      "step": 50,
+      "group": "Item labels"
+    },
+    {
+      "key": "labelCase",
+      "label": "Letter case",
+      "kind": "select",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "As typed"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        }
+      ],
+      "group": "Item labels"
+    },
+    {
+      "key": "showNumbers",
+      "label": "Show item numbers",
+      "kind": "boolean",
+      "default": true,
+      "group": "Item labels"
+    },
+    {
+      "key": "numberSize",
+      "label": "Number size (px)",
+      "kind": "number",
+      "default": 10.5,
+      "min": 8,
+      "max": 20,
+      "step": 0.5,
+      "group": "Item labels"
+    },
+    {
+      "key": "imageSize",
+      "label": "Image size (px)",
+      "kind": "number",
+      "default": 47,
+      "min": 24,
+      "max": 92,
+      "step": 1,
+      "group": "Image markers"
+    },
+    {
+      "key": "compactImageSize",
+      "label": "Compact image size (px)",
+      "kind": "number",
+      "default": 37,
+      "min": 24,
+      "max": 72,
+      "step": 1,
+      "group": "Image markers"
+    },
+    {
+      "key": "imageRounding",
+      "label": "Corner radius (%)",
+      "kind": "number",
+      "default": 50,
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "group": "Image markers"
+    },
+    {
+      "key": "imageBorder",
+      "label": "Image border (px)",
+      "kind": "number",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "group": "Image markers"
+    },
+    {
+      "key": "imageBorderColor",
+      "label": "Image border colour",
+      "kind": "color",
+      "default": "#ffffff",
+      "group": "Image markers"
+    },
+    {
+      "key": "showRuler",
+      "label": "Show ruler",
+      "kind": "boolean",
+      "default": true,
+      "group": "Ruler and marker"
+    },
+    {
+      "key": "showMarker",
+      "label": "Show active marker",
+      "kind": "boolean",
+      "default": true,
+      "group": "Ruler and marker"
+    },
+    {
+      "key": "tickShort",
+      "label": "Short tick (px)",
+      "kind": "number",
+      "default": 9,
+      "min": 2,
+      "max": 20,
+      "step": 1,
+      "group": "Ruler and marker"
+    },
+    {
+      "key": "tickLong",
+      "label": "Long tick (px)",
+      "kind": "number",
+      "default": 18,
+      "min": 4,
+      "max": 38,
+      "step": 1,
+      "group": "Ruler and marker"
+    },
+    {
+      "key": "rulerOpacity",
+      "label": "Ruler opacity (%)",
+      "kind": "number",
+      "default": 45,
+      "min": 5,
+      "max": 100,
+      "step": 1,
+      "group": "Ruler and marker"
+    },
+    {
+      "key": "markerWidth",
+      "label": "Marker thickness (px)",
+      "kind": "number",
+      "default": 2,
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "group": "Ruler and marker"
+    },
+    {
+      "key": "markerLength",
+      "label": "Side marker length (px)",
+      "kind": "number",
+      "default": 28,
+      "min": 6,
+      "max": 48,
+      "step": 1,
+      "group": "Ruler and marker"
+    },
+    {
+      "key": "bottomMarkerLength",
+      "label": "Bottom marker length (px)",
+      "kind": "number",
+      "default": 14,
+      "min": 4,
+      "max": 32,
+      "step": 1,
+      "group": "Ruler and marker"
+    },
+    {
+      "key": "openingItem",
+      "label": "Opening item",
+      "kind": "number",
+      "default": 1,
+      "min": 1,
+      "max": 16,
+      "step": 1,
+      "group": "Motion and interaction"
+    },
+    {
+      "key": "entranceTime",
+      "label": "Wheel entrance (ms)",
+      "kind": "number",
+      "default": 1500,
+      "min": 100,
+      "max": 2500,
+      "step": 1,
+      "group": "Motion and interaction"
+    },
+    {
+      "key": "entranceDelay",
+      "label": "Entrance delay (ms)",
+      "kind": "number",
+      "default": 245,
+      "min": 0,
+      "max": 700,
+      "step": 1,
+      "group": "Motion and interaction"
+    },
+    {
+      "key": "settleTime",
+      "label": "Item settle (ms)",
+      "kind": "number",
+      "default": 800,
+      "min": 100,
+      "max": 1500,
+      "step": 1,
+      "group": "Motion and interaction"
+    },
+    {
+      "key": "revealTime",
+      "label": "Panel reveal (ms)",
+      "kind": "number",
+      "default": 700,
+      "min": 100,
+      "max": 1500,
+      "step": 1,
+      "group": "Motion and interaction"
+    },
+    {
+      "key": "scrollGain",
+      "label": "Scroll sensitivity (%)",
+      "kind": "number",
+      "default": 100,
+      "min": 20,
+      "max": 250,
+      "step": 1,
+      "group": "Motion and interaction"
+    },
+    {
+      "key": "dragGain",
+      "label": "Drag sensitivity (%)",
+      "kind": "number",
+      "default": 100,
+      "min": 20,
+      "max": 250,
+      "step": 1,
+      "group": "Motion and interaction"
+    },
+    {
+      "key": "momentum",
+      "label": "Drag momentum (%)",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 200,
+      "step": 1,
+      "group": "Motion and interaction"
+    },
+    {
+      "key": "iconStroke",
+      "label": "Icon stroke (px)",
+      "kind": "number",
+      "default": 2.5,
+      "min": 1,
+      "max": 5,
+      "step": 0.5,
+      "group": "Hamburger and circle"
+    },
+    {
+      "key": "arrowSize",
+      "label": "Arrow size (px)",
+      "kind": "number",
+      "default": 52,
+      "min": 24,
+      "max": 80,
+      "step": 1,
+      "group": "Hamburger and circle"
+    },
+    {
+      "key": "openLabel",
+      "label": "Menu badge text",
+      "kind": "text",
+      "default": "Menu",
+      "group": "Introduction",
+      "maxLength": 24
+    },
+    {
+      "key": "closeLabel",
+      "label": "Close badge text",
+      "kind": "text",
+      "default": "Close",
+      "group": "Introduction",
+      "maxLength": 24
+    },
+    {
+      "key": "labelFont",
+      "label": "Label typeface",
+      "kind": "select",
+      "group": "Item labels",
+      "default": "instrument",
+      "options": [
+        {
+          "value": "instrument",
+          "label": "Instrument Sans"
+        },
+        {
+          "value": "system",
+          "label": "System sans"
+        },
+        {
+          "value": "serif",
+          "label": "Serif"
+        },
+        {
+          "value": "mono",
+          "label": "Monospace"
+        }
+      ]
+    },
+    {
+      "key": "backdropOpacity",
+      "kind": "number",
+      "label": "Backdrop opacity (%)",
+      "default": 70,
+      "group": "Appearance",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "arrowOpacity",
+      "kind": "number",
+      "label": "Arrow opacity (%)",
+      "default": 100,
+      "group": "Hamburger and circle",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    }
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "assets": [
+    {
+      "path": "assets/type-automotive.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen artwork."
+      }
+    },
+    {
+      "path": "assets/type-landscape.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen artwork."
+      }
+    },
+    {
+      "path": "assets/studio-work.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen studio artwork."
+      }
+    },
+    {
+      "path": "assets/studio-studio.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen studio artwork."
+      }
+    },
+    {
+      "path": "assets/studio-process.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen studio artwork."
+      }
+    },
+    {
+      "path": "assets/studio-editions.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen studio artwork."
+      }
+    },
+    {
+      "path": "assets/studio-journal.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen studio artwork."
+      }
+    },
+    {
+      "path": "assets/studio-contact.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen studio artwork."
+      }
+    },
+    {
+      "path": "assets/plate-01.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen Light in Motion artwork."
+      }
+    },
+    {
+      "path": "assets/plate-02.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen Light in Motion artwork."
+      }
+    },
+    {
+      "path": "assets/plate-03.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen Light in Motion artwork."
+      }
+    },
+    {
+      "path": "assets/plate-04.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen Light in Motion artwork."
+      }
+    },
+    {
+      "path": "assets/plate-05.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen Light in Motion artwork."
+      }
+    },
+    {
+      "path": "assets/plate-06.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen Light in Motion artwork."
+      }
+    },
+    {
+      "path": "assets/plate-07.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen Light in Motion artwork."
+      }
+    },
+    {
+      "path": "assets/plate-08.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen Light in Motion artwork."
+      }
+    },
+    {
+      "path": "assets/instrument-sans-latin.woff2",
+      "rights": {
+        "kind": "licensed",
+        "license": "OFL-1.1",
+        "attribution": "Instrument Sans Project Authors. See assets/OFL-InstrumentSans.txt."
+      }
+    },
+    {
+      "path": "assets/OFL-InstrumentSans.txt",
+      "rights": {
+        "kind": "licensed",
+        "license": "OFL-1.1",
+        "attribution": "Instrument Sans Project Authors. See assets/OFL-InstrumentSans.txt."
+      }
+    },
+    {
+      "path": "assets/genre-riso.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen artwork."
+      }
+    },
+    {
+      "path": "assets/genre-clay.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen artwork."
+      }
+    },
+    {
+      "path": "assets/genre-noir.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen artwork."
+      }
+    },
+    {
+      "path": "assets/genre-pixel.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen artwork."
+      }
+    },
+    {
+      "path": "assets/genre-infra.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen artwork."
+      }
+    },
+    {
+      "path": "assets/genre-glass.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen artwork."
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "The panel opens and each item settles immediately.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Six genres",
+      "settings": {
+        "items": [
+          "{\"label\":\"Riso\",\"href\":\"\",\"image\":\"genre-riso\"}",
+          "{\"label\":\"Clay\",\"href\":\"\",\"image\":\"genre-clay\"}",
+          "{\"label\":\"Noir\",\"href\":\"\",\"image\":\"genre-noir\"}",
+          "{\"label\":\"Pixel\",\"href\":\"\",\"image\":\"genre-pixel\"}",
+          "{\"label\":\"Infra\",\"href\":\"\",\"image\":\"genre-infra\"}",
+          "{\"label\":\"Glass\",\"href\":\"\",\"image\":\"genre-glass\"}"
+        ],
+        "startOpen": true
+      }
+    },
+    {
+      "name": "Studio",
+      "settings": {
+        "controlStyle": "hamburger",
+        "items": [
+          "{\"label\":\"Work\",\"href\":\"\",\"image\":\"studio-work\"}",
+          "{\"label\":\"Studio\",\"href\":\"\",\"image\":\"studio-studio\"}",
+          "{\"label\":\"Process\",\"href\":\"\",\"image\":\"studio-process\"}",
+          "{\"label\":\"Editions\",\"href\":\"\",\"image\":\"studio-editions\"}",
+          "{\"label\":\"Journal\",\"href\":\"\",\"image\":\"studio-journal\"}",
+          "{\"label\":\"Contact\",\"href\":\"\",\"image\":\"studio-contact\"}"
+        ]
+      }
+    },
+    {
+      "name": "Paper",
+      "settings": {
+        "surface": "#edeae2",
+        "ink": "#181815",
+        "accent": "#663f27"
+      }
+    }
+  ]
+}

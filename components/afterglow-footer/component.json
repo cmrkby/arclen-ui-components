@@ -1,0 +1,845 @@
+{
+  "id": "afterglow-footer",
+  "name": "Arclen Glow Footer",
+  "version": "1.0.0",
+  "tier": "free",
+  "category": "Footers",
+  "description": "A columned footer with the Arclen wordmark, an ember halo and a pointer-lit card edge.",
+  "keywords": [
+    "footer",
+    "navigation",
+    "wordmark",
+    "glow",
+    "links"
+  ],
+  "settings": [
+    {
+      "key": "brand",
+      "kind": "text",
+      "label": "Brand name",
+      "group": "Identity",
+      "default": "Arclen",
+      "maxLength": 45
+    },
+    {
+      "key": "wordmarkMode",
+      "kind": "select",
+      "label": "Wordmark artwork",
+      "group": "Identity",
+      "default": "arclen",
+      "options": [
+        {
+          "value": "arclen",
+          "label": "Arclen wordmark"
+        },
+        {
+          "value": "text",
+          "label": "Custom text"
+        }
+      ]
+    },
+    {
+      "key": "wordmark",
+      "kind": "text",
+      "label": "Custom wordmark text",
+      "group": "Identity",
+      "default": "Arclen",
+      "maxLength": 32
+    },
+    {
+      "key": "homeUrl",
+      "kind": "text",
+      "label": "Home destination",
+      "group": "Identity",
+      "default": "https://arclenui.dev/",
+      "maxLength": 250
+    },
+    {
+      "key": "copyright",
+      "kind": "text",
+      "label": "Copyright",
+      "group": "Identity",
+      "default": "© 2026 Arclen. All rights reserved.",
+      "maxLength": 140
+    },
+    {
+      "key": "tagline",
+      "kind": "text",
+      "label": "Tagline",
+      "group": "Identity",
+      "default": "",
+      "maxLength": 170
+    },
+    {
+      "key": "showBrandMark",
+      "kind": "boolean",
+      "label": "Brand symbol",
+      "group": "Identity",
+      "default": false
+    },
+    {
+      "key": "showCopyright",
+      "kind": "boolean",
+      "label": "Show copyright",
+      "group": "Identity",
+      "default": true
+    },
+    {
+      "key": "links",
+      "kind": "string-list",
+      "label": "Group | Label | Destination",
+      "group": "Navigation",
+      "default": [
+        "Components | Browse components | https://arclenui.dev/components?group=components",
+        "Components | Micro interactions | https://arclenui.dev/components?group=micro",
+        "Components | Backgrounds | https://arclenui.dev/components?group=backgrounds",
+        "Components | Blocks | https://arclenui.dev/components?group=blocks",
+        "Templates | Browse templates | https://arclenui.dev/components?group=templates",
+        "Templates | Opal Studio | https://arclenui.dev/templates/opal-studio",
+        "Resources | Documentation | https://arclenui.dev/docs",
+        "Resources | API reference | https://arclenui.dev/docs/api",
+        "Resources | CLI | https://arclenui.dev/cli",
+        "Resources | For agents | https://arclenui.dev/agents",
+        "Studio | About Arclen | https://arclenui.dev/about",
+        "Studio | Contact | https://arclenui.dev/contact",
+        "Studio | Pricing | https://arclenui.dev/pricing",
+        "Social | X | https://x.com/arclen",
+        "Social | LinkedIn | https://linkedin.com/company/arclen",
+        "Social | Instagram | https://instagram.com/arclen",
+        "Social | GitHub | https://github.com/cmrkby/arclen-ui-components"
+      ],
+      "minItems": 0,
+      "maxItems": 48,
+      "maxItemLength": 400
+    },
+    {
+      "key": "legalLinks",
+      "kind": "string-list",
+      "label": "Label | Destination",
+      "group": "Bottom rail",
+      "default": [
+        "Terms | https://arclenui.dev/terms",
+        "Privacy | https://arclenui.dev/privacy"
+      ],
+      "minItems": 0,
+      "maxItems": 8,
+      "maxItemLength": 300
+    },
+    {
+      "key": "background",
+      "kind": "color",
+      "label": "Background",
+      "group": "Background",
+      "default": "#060607"
+    },
+    {
+      "key": "surface",
+      "kind": "color",
+      "label": "Card",
+      "group": "Appearance",
+      "default": "#0c0c0f"
+    },
+    {
+      "key": "ink",
+      "kind": "color",
+      "label": "Headings",
+      "group": "Appearance",
+      "default": "#f4f4f5"
+    },
+    {
+      "key": "muted",
+      "kind": "color",
+      "label": "Links",
+      "group": "Appearance",
+      "default": "#a1a1aa"
+    },
+    {
+      "key": "accent",
+      "kind": "color",
+      "label": "Glow core",
+      "group": "Halo",
+      "default": "#f54e00"
+    },
+    {
+      "key": "flame",
+      "kind": "color",
+      "label": "Outer glow",
+      "group": "Halo",
+      "default": "#f43f5e"
+    },
+    {
+      "key": "glow",
+      "kind": "number",
+      "label": "Glow intensity (%)",
+      "group": "Halo",
+      "default": 100,
+      "min": 0,
+      "max": 145,
+      "step": 1
+    },
+    {
+      "key": "grain",
+      "kind": "number",
+      "label": "Grain (%)",
+      "group": "Background",
+      "default": 14,
+      "min": 0,
+      "max": 45,
+      "step": 1
+    },
+    {
+      "key": "haloX",
+      "kind": "number",
+      "label": "Horizontal centre (%)",
+      "group": "Halo",
+      "default": 50,
+      "min": -30,
+      "max": 130,
+      "step": 1
+    },
+    {
+      "key": "haloY",
+      "kind": "number",
+      "label": "Vertical centre (%)",
+      "group": "Halo",
+      "default": 103,
+      "min": 0,
+      "max": 160,
+      "step": 1
+    },
+    {
+      "key": "haloWidth",
+      "kind": "number",
+      "label": "Horizontal radius (%)",
+      "group": "Halo",
+      "default": 130,
+      "min": 16,
+      "max": 220,
+      "step": 1
+    },
+    {
+      "key": "haloHeight",
+      "kind": "number",
+      "label": "Vertical radius (%)",
+      "group": "Halo",
+      "default": 120,
+      "min": 16,
+      "max": 220,
+      "step": 1
+    },
+    {
+      "key": "haloBlur",
+      "kind": "number",
+      "label": "Blur (px)",
+      "group": "Background",
+      "default": 0,
+      "min": 0,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "key": "haloFade",
+      "kind": "number",
+      "label": "Outer fade (%)",
+      "group": "Halo",
+      "default": 81,
+      "min": 55,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "spotlight",
+      "kind": "boolean",
+      "label": "Pointer spotlight",
+      "group": "Pointer light",
+      "default": true
+    },
+    {
+      "key": "spillStrength",
+      "kind": "number",
+      "label": "Glow strength (%)",
+      "group": "Top edge",
+      "default": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "spillDepth",
+      "kind": "number",
+      "label": "Glow depth (px)",
+      "group": "Top edge",
+      "default": 16,
+      "min": 0,
+      "max": 140,
+      "step": 1
+    },
+    {
+      "key": "beamBlur",
+      "kind": "number",
+      "label": "Glow blur (px)",
+      "group": "Top edge",
+      "default": 0,
+      "min": 0,
+      "max": 32,
+      "step": 1
+    },
+    {
+      "key": "beamGrain",
+      "kind": "number",
+      "label": "Glow grain (%)",
+      "group": "Top edge",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "lineOpacity",
+      "kind": "number",
+      "label": "Line opacity (%)",
+      "group": "Top edge",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "lineThickness",
+      "kind": "number",
+      "label": "Line thickness (px)",
+      "group": "Top edge",
+      "default": 1,
+      "min": 0,
+      "max": 6,
+      "step": 1
+    },
+    {
+      "key": "beamPalette",
+      "kind": "select",
+      "label": "Beam colours",
+      "group": "Top edge",
+      "default": "halo",
+      "options": [
+        {
+          "value": "halo",
+          "label": "Match halo"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        }
+      ]
+    },
+    {
+      "key": "beamStart",
+      "kind": "color",
+      "label": "Start colour",
+      "group": "Top edge",
+      "default": "#f54e00"
+    },
+    {
+      "key": "beamEnd",
+      "kind": "color",
+      "label": "End colour",
+      "group": "Top edge",
+      "default": "#a051e1"
+    },
+    {
+      "key": "pointerTint",
+      "kind": "select",
+      "label": "Colour source",
+      "group": "Pointer light",
+      "default": "halo",
+      "options": [
+        {
+          "value": "halo",
+          "label": "Halo colours"
+        },
+        {
+          "value": "custom",
+          "label": "Custom colour"
+        }
+      ]
+    },
+    {
+      "key": "pointerColor",
+      "kind": "color",
+      "label": "Custom colour",
+      "group": "Pointer light",
+      "default": "#ff9f45"
+    },
+    {
+      "key": "pointerRadius",
+      "kind": "number",
+      "label": "Surface radius (px)",
+      "group": "Pointer light",
+      "default": 580,
+      "min": 60,
+      "max": 1000,
+      "step": 10
+    },
+    {
+      "key": "pointerStrength",
+      "kind": "number",
+      "label": "Surface intensity (%)",
+      "group": "Pointer light",
+      "default": 6,
+      "min": 0,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "key": "edgeRadius",
+      "kind": "number",
+      "label": "Edge radius (px)",
+      "group": "Pointer light",
+      "default": 340,
+      "min": 40,
+      "max": 900,
+      "step": 10
+    },
+    {
+      "key": "edgeStrength",
+      "kind": "number",
+      "label": "Edge intensity (%)",
+      "group": "Pointer light",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "letterRadius",
+      "kind": "number",
+      "label": "Wordmark radius (%)",
+      "group": "Pointer light",
+      "default": 85,
+      "min": 10,
+      "max": 180,
+      "step": 1
+    },
+    {
+      "key": "letterStrength",
+      "kind": "number",
+      "label": "Wordmark intensity (%)",
+      "group": "Pointer light",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "pointerFade",
+      "kind": "number",
+      "label": "Fade duration (ms)",
+      "group": "Pointer light",
+      "default": 650,
+      "min": 0,
+      "max": 1500,
+      "step": 10
+    },
+    {
+      "key": "wordmarkInk",
+      "kind": "number",
+      "label": "Wordmark contrast (%)",
+      "group": "Typography",
+      "default": 14,
+      "min": 5,
+      "max": 85,
+      "step": 1
+    },
+    {
+      "key": "textFont",
+      "kind": "select",
+      "label": "Text typeface",
+      "group": "Typography",
+      "default": "inter",
+      "options": [
+        {
+          "value": "inter",
+          "label": "Inter"
+        },
+        {
+          "value": "system",
+          "label": "System sans"
+        },
+        {
+          "value": "serif",
+          "label": "Serif"
+        },
+        {
+          "value": "mono",
+          "label": "Monospace"
+        }
+      ]
+    },
+    {
+      "key": "wordFont",
+      "kind": "select",
+      "label": "Wordmark typeface",
+      "group": "Typography",
+      "default": "inter",
+      "options": [
+        {
+          "value": "inter",
+          "label": "Inter"
+        },
+        {
+          "value": "system",
+          "label": "System sans"
+        },
+        {
+          "value": "serif",
+          "label": "Serif"
+        },
+        {
+          "value": "mono",
+          "label": "Monospace"
+        }
+      ]
+    },
+    {
+      "key": "linkSize",
+      "kind": "number",
+      "label": "Link size (px)",
+      "group": "Typography",
+      "default": 14,
+      "min": 11,
+      "max": 22,
+      "step": 1
+    },
+    {
+      "key": "headingSize",
+      "kind": "number",
+      "label": "Heading size (px)",
+      "group": "Typography",
+      "default": 14,
+      "min": 11,
+      "max": 28,
+      "step": 1
+    },
+    {
+      "key": "headingWeight",
+      "kind": "number",
+      "label": "Heading weight",
+      "group": "Typography",
+      "default": 600,
+      "min": 400,
+      "max": 800,
+      "step": 50
+    },
+    {
+      "key": "brandSize",
+      "kind": "number",
+      "label": "Brand size (px)",
+      "group": "Typography",
+      "default": 14,
+      "min": 11,
+      "max": 30,
+      "step": 1
+    },
+    {
+      "key": "taglineSize",
+      "kind": "number",
+      "label": "Tagline size (px)",
+      "group": "Typography",
+      "default": 13,
+      "min": 10,
+      "max": 22,
+      "step": 1
+    },
+    {
+      "key": "railSize",
+      "kind": "number",
+      "label": "Bottom rail size (px)",
+      "group": "Typography",
+      "default": 14,
+      "min": 10,
+      "max": 22,
+      "step": 1
+    },
+    {
+      "key": "wordScale",
+      "kind": "number",
+      "label": "Wordmark width (%)",
+      "group": "Typography",
+      "default": 100,
+      "min": 45,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "wordWeight",
+      "kind": "number",
+      "label": "Wordmark weight",
+      "group": "Typography",
+      "default": 600,
+      "min": 300,
+      "max": 900,
+      "step": 50
+    },
+    {
+      "key": "wordTracking",
+      "kind": "number",
+      "label": "Wordmark tracking (1/100 em)",
+      "group": "Typography",
+      "default": -6,
+      "min": -12,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "key": "radius",
+      "kind": "number",
+      "label": "Card radius (px)",
+      "group": "Layout",
+      "default": 28,
+      "min": 0,
+      "max": 72,
+      "step": 1
+    },
+    {
+      "key": "maxWidth",
+      "kind": "number",
+      "label": "Maximum card width (px)",
+      "group": "Layout",
+      "default": 1360,
+      "min": 640,
+      "max": 1800,
+      "step": 10
+    },
+    {
+      "key": "inset",
+      "kind": "number",
+      "label": "Card padding (%)",
+      "group": "Layout",
+      "default": 100,
+      "min": 40,
+      "max": 140,
+      "step": 1
+    },
+    {
+      "key": "spaceAbove",
+      "kind": "number",
+      "label": "Space above (px)",
+      "group": "Layout",
+      "default": 140,
+      "min": 0,
+      "max": 240,
+      "step": 2
+    },
+    {
+      "key": "linkGap",
+      "kind": "number",
+      "label": "Link spacing (px)",
+      "group": "Layout",
+      "default": 12,
+      "min": 4,
+      "max": 32,
+      "step": 1
+    },
+    {
+      "key": "speed",
+      "kind": "number",
+      "label": "Entrance speed (%)",
+      "group": "Motion",
+      "default": 100,
+      "min": 40,
+      "max": 180,
+      "step": 1
+    },
+    {
+      "key": "entrance",
+      "kind": "boolean",
+      "label": "Reveal on entry",
+      "group": "Motion",
+      "default": true
+    },
+    {
+      "key": "drift",
+      "kind": "boolean",
+      "label": "Animate glow",
+      "group": "Motion",
+      "default": true
+    },
+    {
+      "key": "haloEntryMs",
+      "kind": "number",
+      "label": "Halo entrance (ms)",
+      "group": "Motion",
+      "default": 2400,
+      "min": 0,
+      "max": 5000,
+      "step": 50
+    },
+    {
+      "key": "haloDelay",
+      "kind": "number",
+      "label": "Halo delay (ms)",
+      "group": "Motion",
+      "default": 0,
+      "min": 0,
+      "max": 2000,
+      "step": 25
+    },
+    {
+      "key": "wordEntryMs",
+      "kind": "number",
+      "label": "Wordmark entrance (ms)",
+      "group": "Motion",
+      "default": 1600,
+      "min": 0,
+      "max": 5000,
+      "step": 50
+    },
+    {
+      "key": "wordDelay",
+      "kind": "number",
+      "label": "Wordmark delay (ms)",
+      "group": "Motion",
+      "default": 0,
+      "min": 0,
+      "max": 2000,
+      "step": 25
+    },
+    {
+      "key": "wordRise",
+      "kind": "number",
+      "label": "Wordmark rise (%)",
+      "group": "Motion",
+      "default": 45,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "wordBlur",
+      "kind": "number",
+      "label": "Entrance blur (px)",
+      "group": "Motion",
+      "default": 14,
+      "min": 0,
+      "max": 40,
+      "step": 1
+    },
+    {
+      "key": "driftPeriod",
+      "kind": "number",
+      "label": "Drift cycle (s)",
+      "group": "Motion",
+      "default": 19,
+      "min": 3,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "key": "driftDistance",
+      "kind": "number",
+      "label": "Drift distance (%)",
+      "group": "Motion",
+      "default": 100,
+      "min": 0,
+      "max": 200,
+      "step": 5
+    },
+    {
+      "key": "breathPeriod",
+      "kind": "number",
+      "label": "Breathing cycle (s)",
+      "group": "Motion",
+      "default": 11,
+      "min": 2,
+      "max": 40,
+      "step": 1
+    }
+  ],
+  "assets": [
+    {
+      "path": "assets/arclen-wordmark.svg",
+      "contentType": "image/svg+xml",
+      "rights": {
+        "kind": "original",
+        "attribution": "Official Arclen wordmark. Arclen branding is owned by Arclen."
+      }
+    },
+    {
+      "path": "assets/inter.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "license": "SIL OFL 1.1",
+        "attribution": "Copyright 2020 The Inter Project Authors."
+      }
+    },
+    {
+      "path": "assets/Inter-OFL.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "license": "SIL OFL 1.1",
+        "attribution": "Copyright 2020 The Inter Project Authors."
+      }
+    },
+    {
+      "path": "assets/grain.png",
+      "contentType": "image/png",
+      "rights": {
+        "kind": "original",
+        "attribution": "Deterministic grain generated for Arclen UI."
+      }
+    },
+    {
+      "path": "LICENSE",
+      "rights": {
+        "kind": "licensed",
+        "license": "MIT",
+        "attribution": "Cameron Rickerby"
+      }
+    }
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Show the wordmark and light in their settled positions and disable decorative motion.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Ember Rose",
+      "settings": {}
+    },
+    {
+      "name": "Arclen UI",
+      "settings": {
+        "flame": "#a051e1"
+      }
+    },
+    {
+      "name": "Ember",
+      "settings": {
+        "accent": "#ff9f45",
+        "flame": "#e8551c"
+      }
+    },
+    {
+      "name": "Indigo",
+      "settings": {
+        "accent": "#c0acff",
+        "flame": "#6946ef"
+      }
+    },
+    {
+      "name": "Glacier",
+      "settings": {
+        "accent": "#a4eeff",
+        "flame": "#267d94"
+      }
+    }
+  ]
+}

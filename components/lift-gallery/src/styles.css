@@ -1,0 +1,105 @@
+@font-face {
+  font-family: Lift Inter;
+  src: url('../assets/inter-medium-latin.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+.lift-gallery {
+  --ease: cubic-bezier(.22,1,.36,1);
+  width: 100%;
+  height: 100vh;
+  max-height: 100%;
+  position: relative;
+  overflow: hidden;
+  container: lift / size;
+  isolation: isolate;
+  outline-offset: -4px;
+  color: var(--ink);
+  background: var(--paper);
+  font: 500 16px/1.35 "Lift Inter", Arial, sans-serif;
+  transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+.lift-gallery *, .lift-gallery {box-sizing: border-box}
+.lift-copy {position:absolute; left:5.2%; top:50%; width:52%; transform:translateY(-35%); z-index:2; pointer-events:none}
+.lift-headings {display:grid; min-height:1em; font-size:calc(18.48cqw * var(--title-scale))}
+.lift-title {
+  grid-area:1/1; min-width:0; margin:-.12em 0; padding:.12em .11em .12em 0;
+  overflow:hidden; overflow-wrap:anywhere; perspective:900px;
+  font:inherit; font-size:clamp(14px,calc(5em / var(--letters)),1em); line-height:1; letter-spacing:-.1em; color:inherit;
+}
+.lift-title span, .lift-digit > span {display:inline-block; backface-visibility:hidden; transform-origin:50% 60%}
+.lift-title span {white-space:pre}
+.lift-title[data-entering] span {animation:lift-arrive calc(var(--duration)*.65) var(--ease) calc(var(--duration)*.0346154*var(--i)) both}
+.lift-title[data-leaving] span {animation:lift-leave calc(var(--duration)*.38) var(--ease) calc(var(--duration)*.0138462*var(--i)) both}
+@keyframes lift-arrive {from {transform:translateY(calc(var(--sign)*115%)) rotateX(calc(var(--sign)*-65deg)); opacity:0}}
+@keyframes lift-leave {to {transform:translateY(calc(var(--sign)*-115%)) rotateX(calc(var(--sign)*65deg)); opacity:0}}
+.lift-gallery[data-title-motion="fade"] .lift-title[data-entering] span {animation:lift-fade-in calc(var(--duration)*.65) var(--ease) both}
+.lift-gallery[data-title-motion="fade"] .lift-title[data-leaving] span {animation:lift-fade-out calc(var(--duration)*.38) var(--ease) both}
+@keyframes lift-fade-in {from {opacity:0}}
+@keyframes lift-fade-out {to {opacity:0}}
+.lift-controls {display:flex; align-items:center; gap:12px; margin-top:5.5cqh}
+.lift-arrow {
+  position:relative; display:grid; place-items:center; flex:none; width:calc(110px * var(--nav-scale)); height:calc(110px * var(--nav-scale)); padding:0;
+  border:1px solid currentColor; border-radius:50%; color:inherit; background:transparent; isolation:isolate;
+  overflow:hidden; cursor:pointer; pointer-events:auto; -webkit-tap-highlight-color:transparent;
+  transition:transform .25s,color .35s,border-color .35s;
+}
+.lift-glyph {display:grid; place-items:center; width:24px; height:24px}
+.lift-glyph::after {content:""; width:11px; height:11px; border:solid currentColor; border-width:0 1.75px 1.75px 0; transform:translateY(-2.5px) rotate(45deg)}
+.lift-arrow[data-direction="-1"] .lift-glyph {transform:rotate(180deg)}
+.lift-arrow::before {content:""; position:absolute; inset:-1px; z-index:-1; border-radius:50%; background:var(--ink); transform:translateY(105%); transition:transform .45s var(--ease)}
+.lift-arrow:focus-visible {color:var(--paper); border-color:var(--ink); outline:2px solid var(--ink); outline-offset:5px}
+.lift-arrow:focus-visible::before {transform:none}
+@media (hover:hover) {
+  .lift-arrow:not(:disabled):hover {color:var(--paper); border-color:var(--ink)}
+  .lift-arrow:not(:disabled):hover::before {transform:none}
+}
+.lift-arrow:active {transform:scale(.93)}
+.lift-arrow:disabled {opacity:.35; cursor:default}
+.lift-pagination {display:flex; align-items:center; gap:.6em; margin-left:clamp(8px,2cqw,32px); font-size:clamp(16px,2cqw,26px); font-variant-numeric:tabular-nums; letter-spacing:-.025em}
+.lift-gallery[data-counter="false"] .lift-pagination {display:none}
+.lift-divider {opacity:.4}
+.lift-total {opacity:.55}
+.lift-digit {display:grid; min-width:1ch; text-align:center; overflow:hidden; perspective:300px}
+.lift-digit > span {grid-area:1/1}
+.lift-digit [data-entering] {animation:lift-count-in calc(var(--duration)*.65) var(--ease) both}
+.lift-digit [data-leaving] {animation:lift-count-out calc(var(--duration)*.65) var(--ease) both}
+@keyframes lift-count-in {from {transform:translateY(calc(var(--sign)*110%)) rotateX(calc(var(--sign)*-50deg)); opacity:0}}
+@keyframes lift-count-out {to {transform:translateY(calc(var(--sign)*-110%)) rotateX(calc(var(--sign)*50deg)); opacity:0}}
+.lift-photo {
+  overflow:hidden; position:absolute; right:5.2%; top:50%; width:calc(45% * var(--photo-scale)); height:calc(47% * var(--photo-scale)); border-radius:var(--radius);
+  transform:translate(var(--x),calc(var(--y) + var(--drag,0px))) scale(var(--scale)) rotate(var(--tilt));
+  opacity:var(--opacity); filter:blur(var(--blur)); pointer-events:none; user-select:none;
+  transition-property:transform, opacity, filter, box-shadow;
+  transition-duration:var(--duration); transition-timing-function:var(--ease);
+}
+.lift-photo[aria-hidden="false"] {z-index:1; pointer-events:auto; touch-action:pan-x; cursor:grab; box-shadow:0 25px 65px -35px rgb(0 0 0/.28)}
+.lift-photo[data-drag] {--scale:.98!important; cursor:grabbing; transition-duration:0ms}
+.lift-photo img {display:block; width:100%; height:100%; border-radius:inherit; object-fit:cover; --focus-x:var(--fx,50%); --focus-y:var(--fy,var(--crop-y,50%)); object-position:var(--focus-x) var(--focus-y); transform-origin:var(--focus-x) var(--focus-y); transform:scale(var(--zoom,1)); pointer-events:none}
+.lift-photo:is([data-artwork="passage"],[data-artwork="atrium"],[data-artwork="glass"]) img {--crop-y:88%}
+.lift-photo:is([data-artwork="stair"],[data-artwork="inlet"],[data-artwork="shore"]) img {--crop-y:68%}
+.lift-photo[data-crop="upper"] img {--crop-y:15%}
+.lift-photo[data-crop="center"] img {--crop-y:50%}
+.lift-photo[data-crop="lower"] img {--crop-y:85%}
+.lift-status {position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+@media(max-width:809px) {.lift-photo {height:calc(50% * var(--photo-scale))}}
+@container lift (min-width:601px) {
+  .lift-gallery[data-side="left"] .lift-photo {left:5.2%; right:auto}
+  .lift-gallery[data-side="left"] .lift-copy {right:5.2%; left:auto; text-align:right}
+  .lift-gallery[data-side="left"] .lift-controls {justify-content:flex-end}
+}
+@container lift (max-width:600px) {
+  .lift-copy {left:7%; top:14%; width:86%; transform:none}
+  .lift-headings {font-size:calc(clamp(36px,19cqw,112px) * var(--title-scale))}
+  .lift-controls {margin-top:3cqh; gap:10px}
+  .lift-arrow {width:max(44px,calc(52px * var(--nav-scale))); height:max(44px,calc(52px * var(--nav-scale)))}
+  .lift-photo {right:7%; top:69%; width:calc(70% * var(--photo-scale)); height:calc(30% * var(--photo-scale))}
+  .lift-photo[aria-hidden="true"] {opacity:var(--mobile-opacity)}
+  .lift-photo img {--focus-x:var(--mobile-fx,var(--fx,50%)); --focus-y:var(--mobile-fy,var(--fy,var(--crop-y,50%))); transform:scale(var(--mobile-zoom,var(--zoom,1)))}
+}
+.lift-gallery[data-ghosts="false"] .lift-photo[aria-hidden="true"] {opacity:0}
+.lift-gallery[data-still], .lift-gallery[data-still] *, .lift-gallery[data-still] *::before {animation:none!important; transition:none!important}
+@media (prefers-reduced-motion:reduce) {
+  .lift-gallery, .lift-gallery *, .lift-gallery *::before {animation:none!important; transition:none!important}
+}
