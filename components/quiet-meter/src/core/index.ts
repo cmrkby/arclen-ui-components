@@ -244,8 +244,11 @@ export function mount(host: HTMLElement, input: unknown = defaults) {
       const delta = last === undefined ? 0 : Math.max(0, now-last);
       last = now;
       activeTime += delta;
-      progress = reduced?.matches ? target : progress + (target-progress)*(1-Math.exp(-delta/(target===100 ? Math.min(400,Math.max(50,settings.minimumDuration/7)) : 400)));
-      fill.style.width = progress+'%';
+      const smoothing = target === 100 ? Math.min(400,Math.max(50,settings.minimumDuration/7)) : 400;
+      progress = reduced?.matches ? target : progress + (target-progress)*(1-Math.exp(-delta/smoothing));
+      // Pace the visible fill independently of readiness, including pages already in cache.
+      const paced = settings.minimumDuration > 0 && !reduced?.matches ? 100*activeTime/settings.minimumDuration : 100;
+      fill.style.width = Math.min(progress,paced)+'%';
       if (target === 100 && progress >= 99.9 && (reduced?.matches || activeTime >= settings.minimumDuration)) fade();
       else if (!reduced?.matches || target === 100) schedule();
     };
