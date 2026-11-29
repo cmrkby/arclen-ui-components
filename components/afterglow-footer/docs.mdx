@@ -1,0 +1,27 @@
+# Arclen Glow Footer
+
+Arclen Glow Footer places a fitted wordmark beneath a navigation directory. The card uses all available width up to its maximum. At 999px the directory becomes three columns, and at 639px it becomes two.
+
+Each navigation row uses `Group | Label | Destination`. The first occurrence of a group sets its position. Move its rows together to move the whole group. Legal rows use `Label | Destination`. Replace the example paths with routes on your site.
+
+The top-left brand link and oversized wordmark use the official Arclen SVG. Enter a different brand name to show its text in the top-left link. Choose Custom text under Wordmark artwork to enter your own lettering. Both treatments support the gradient and pointer spotlight. Appearance controls change the card, text, edge light, grain and wordmark contrast. The wordmark fits after local fonts load and whenever the container resizes.
+
+The halo enters when the footer is visible. The wordmark rises when a quarter of its wrapper enters view. Pointer movement lights the card and the nearest part of the wordmark. Links have keyboard focus styles. Reduced motion holds the settled composition, and the continuous glow pauses offscreen.
+
+## Customizing the light
+
+Ember Rose pairs an Ember core with a rose outer glow (#f43f5e). The Arclen UI preset pairs an Ember core with a violet outer halo. Choose Ember in the glow presets to restore the original orange pair. Under Halo, move the centre horizontally and vertically, adjust each radius and adjust the overall intensity. The gradient fade controls how far the light spreads. Core and outer colours also tint the wordmark highlight. Under Pointer light, choose a custom colour to separate the pointer treatment from the halo. Surface, edge and wordmark highlights each have their own size and intensity.
+
+Under Background, adjust the backdrop colour, grain and halo blur. Under Top edge, Glow strength sets the spill below the line. Set it to zero for a crisp line alone. Depth, blur and grain shape the spill. Line thickness and opacity adjust the rim independently. Beam colours follow the halo preset until you choose Custom.
+
+## Identity and typography
+
+An empty tagline leaves the original brand lockup in place. Enter a tagline to show it below the brand link. The symbol and copyright each have a visibility switch. Legal links remain available when copyright is hidden.
+
+Text and wordmark typefaces are independent. Adjust the link, heading, brand, tagline and legal text sizes separately. Wordmark width scales either treatment. Wordmark typeface, weight and tracking apply to custom text and refit the lettering to the available width.
+
+## Timing and replay
+
+Halo and wordmark entrances have separate durations and delays. Entrance speed scales the durations. The wordmark rise and blur set its starting pose. The drift cycle and travel distance shape the moving pools of light, while the breathing cycle sets the background pulse.
+
+Call `controller.replay()` on the mounted component to repeat its entrance with the current settings. The footer and wordmark wait for their own visibility thresholds again. With reduced motion or entrance disabled the settled view stays visible.

@@ -1,0 +1,440 @@
+{
+  "id": "quiet-meter",
+  "version": "1.0.0",
+  "tier": "free",
+  "name": "Studio Loader",
+  "category": "Transitions",
+  "description": "A shimmering Arclen mark and a configurable progress bar reveal the page when its content is ready.",
+  "keywords": [
+    "loading",
+    "progress",
+    "preloader",
+    "reveal"
+  ],
+  "settings": [
+    {
+      "key": "logo",
+      "kind": "image",
+      "label": "Custom mark",
+      "default": "",
+      "group": "Mark"
+    },
+    {
+      "key": "markFinish",
+      "kind": "select",
+      "label": "Mark finish",
+      "group": "Mark",
+      "default": "gem",
+      "options": [
+        {
+          "value": "gem",
+          "label": "Gem smoke"
+        },
+        {
+          "value": "sweep",
+          "label": "Silver sweep"
+        }
+      ]
+    },
+    {
+      "key": "gemLighting",
+      "label": "Gem lighting",
+      "kind": "select",
+      "default": "auto",
+      "group": "Gem lighting",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Match surface"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        }
+      ]
+    },
+    {
+      "key": "gemAngle",
+      "label": "Reflection angle (°)",
+      "kind": "number",
+      "default": 203,
+      "group": "Gem lighting",
+      "min": 0,
+      "max": 360,
+      "step": 1
+    },
+    {
+      "key": "gemDistortion",
+      "label": "Interior distortion",
+      "kind": "number",
+      "default": 0.48,
+      "group": "Gem lighting",
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    {
+      "key": "gemShadow",
+      "label": "Shadow colour",
+      "kind": "color",
+      "default": "#898786",
+      "group": "Gem lighting"
+    },
+    {
+      "key": "gemHighlight",
+      "label": "Reflection colour",
+      "kind": "color",
+      "default": "#ffffff",
+      "group": "Gem lighting"
+    },
+    {
+      "key": "gemCore",
+      "label": "Core colour",
+      "kind": "color",
+      "default": "#ffffff",
+      "group": "Gem lighting"
+    },
+    {
+      "key": "gemInnerGlow",
+      "label": "Inner glow",
+      "kind": "number",
+      "default": 0.91,
+      "group": "Gem lighting",
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    {
+      "key": "gemOuterDistortion",
+      "label": "Outer distortion",
+      "kind": "number",
+      "default": 0,
+      "group": "Gem lighting",
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    {
+      "key": "logoSize",
+      "kind": "number",
+      "label": "Mark size (px)",
+      "default": 64,
+      "group": "Mark",
+      "min": 48,
+      "max": 240,
+      "step": 2
+    },
+    {
+      "key": "trackWidth",
+      "kind": "number",
+      "label": "Track width (px)",
+      "default": 280,
+      "group": "Progress bar",
+      "min": 100,
+      "max": 480,
+      "step": 2
+    },
+    {
+      "key": "background",
+      "kind": "color",
+      "label": "Loading surface",
+      "default": "#0a0a0a",
+      "group": "Appearance"
+    },
+    {
+      "key": "ink",
+      "kind": "color",
+      "label": "Mark colour",
+      "default": "#ffffff",
+      "group": "Appearance"
+    },
+    {
+      "key": "minimumDuration",
+      "kind": "number",
+      "label": "Minimum hold (ms)",
+      "default": 800,
+      "group": "Motion",
+      "min": 0,
+      "max": 8000,
+      "step": 100
+    },
+    {
+      "key": "fadeDuration",
+      "kind": "number",
+      "label": "Fade out (ms)",
+      "default": 300,
+      "group": "Motion",
+      "min": 0,
+      "max": 2000,
+      "step": 50
+    },
+    {
+      "key": "siteName",
+      "kind": "text",
+      "label": "Site name",
+      "default": "Arclen Studio",
+      "group": "Content",
+      "maxLength": 64
+    },
+    {
+      "key": "previewState",
+      "kind": "select",
+      "label": "Playback",
+      "default": "play",
+      "group": "Playback",
+      "options": [
+        {
+          "label": "Play on entry",
+          "value": "play"
+        },
+        {
+          "label": "Hold opening frame",
+          "value": "hold"
+        }
+      ]
+    },
+    {
+      "key": "shimmer",
+      "label": "Shimmer logo",
+      "kind": "boolean",
+      "default": true,
+      "group": "Motion"
+    },
+    {
+      "key": "shimmerDuration",
+      "label": "Sweep cycle (ms)",
+      "kind": "number",
+      "default": 2200,
+      "group": "Motion",
+      "min": 600,
+      "max": 6000,
+      "step": 100
+    },
+    {
+      "key": "shimmerStrength",
+      "label": "Shimmer contrast (%)",
+      "kind": "number",
+      "default": 48,
+      "group": "Motion",
+      "min": 0,
+      "max": 90,
+      "step": 1
+    },
+    {
+      "key": "barStyle",
+      "label": "Bar finish",
+      "kind": "select",
+      "default": "silver",
+      "group": "Progress bar",
+      "options": [
+        {
+          "value": "silver",
+          "label": "Silver shine"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "gradient",
+          "label": "Gradient"
+        }
+      ]
+    },
+    {
+      "key": "fillColor",
+      "label": "Fill / gradient start",
+      "kind": "color",
+      "default": "#ff5a1f",
+      "group": "Progress bar"
+    },
+    {
+      "key": "endColor",
+      "label": "Gradient end",
+      "kind": "color",
+      "default": "#ffe1ad",
+      "group": "Progress bar"
+    },
+    {
+      "key": "gradientAngle",
+      "label": "Gradient angle (°)",
+      "kind": "number",
+      "default": 90,
+      "group": "Progress bar",
+      "min": 0,
+      "max": 360,
+      "step": 1
+    },
+    {
+      "key": "trackHeight",
+      "label": "Track height (px)",
+      "kind": "number",
+      "default": 4,
+      "group": "Progress bar",
+      "min": 1,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "key": "trackRadius",
+      "label": "Track radius (px)",
+      "kind": "number",
+      "default": 8,
+      "group": "Progress bar",
+      "min": 0,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "key": "trackColor",
+      "label": "Track colour",
+      "kind": "color",
+      "default": "#303034",
+      "group": "Progress bar"
+    },
+    {
+      "key": "linePalette",
+      "label": "Line colour source",
+      "kind": "select",
+      "default": "gem",
+      "group": "Line shine",
+      "options": [
+        {
+          "value": "gem",
+          "label": "Follow custom gem"
+        },
+        {
+          "value": "silver",
+          "label": "Always silver"
+        }
+      ]
+    },
+    {
+      "key": "shineWidth",
+      "label": "Highlight width (%)",
+      "kind": "number",
+      "default": 8,
+      "group": "Line shine",
+      "min": 2,
+      "max": 30,
+      "step": 1
+    },
+    {
+      "key": "shineStrength",
+      "label": "Highlight strength (%)",
+      "kind": "number",
+      "default": 100,
+      "group": "Line shine",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "shineAngle",
+      "label": "Highlight angle (°)",
+      "kind": "number",
+      "default": 108,
+      "group": "Line shine",
+      "min": 0,
+      "max": 360,
+      "step": 1
+    },
+    {
+      "key": "shineRate",
+      "label": "Sweep speed (%)",
+      "kind": "number",
+      "default": 100,
+      "group": "Line shine",
+      "min": 25,
+      "max": 300,
+      "step": 5
+    },
+    {
+      "key": "gap",
+      "label": "Logo to bar gap (px)",
+      "kind": "number",
+      "default": 28,
+      "group": "Appearance",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    }
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {
+    "@paper-design/shaders": "0.0.80"
+  },
+  "assets": [
+    {
+      "path": "poster.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Captured from the working Studio Loader component."
+      }
+    },
+    {
+      "path": "assets/gem-silver.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen mark rendered from its authored GemSmoke composition with Paper Shaders 0.0.80."
+      }
+    },
+    {
+      "path": "assets/gem-ink.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen mark rendered from its authored GemSmoke composition with Paper Shaders 0.0.80."
+      }
+    },
+    {
+      "path": "assets/gem-mask.png",
+      "contentType": "image/png",
+      "rights": {
+        "kind": "original",
+        "attribution": "Processed Arclen mark for the live GemSmoke material."
+      }
+    },
+    {
+      "path": "assets/Paper-Shaders-LICENSE.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "license": "Apache-2.0",
+        "attribution": "Paper Shaders, copyright 2026 Paper."
+      }
+    },
+    {
+      "path": "assets/Paper-Shaders-NOTICE.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "license": "Apache-2.0",
+        "attribution": "Paper Shaders, copyright 2026 Paper."
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Reveal the page immediately after readiness without smoothing or fade.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "On entry",
+      "settings": {}
+    },
+    {
+      "name": "Opening frame",
+      "settings": {
+        "previewState": "hold"
+      }
+    }
+  ]
+}

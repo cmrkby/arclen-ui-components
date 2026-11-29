@@ -1,0 +1,25 @@
+# Studio Loader
+
+Studio Loader places the Arclen mark above a fine progress line while the document, images and fonts load. The mark and line fade together to reveal the page. Select **Replay entrance** to run the sequence again in the demo.
+
+## Use
+
+Render the React component around your page content. Children stay mounted beneath the overlay. Set the parent height to the area the entrance should cover. Without children, the component shows a small studio masthead and a replay button.
+
+The standalone HTML and vanilla versions include the same working demo. The controller returned by `mount` exposes `replay()`, `pause()`, `resume()`, `update(settings)` and `destroy()`. The host dispatches `quiet-meter:ready` when the overlay is removed.
+
+## Timing and appearance
+
+The first HTML frame includes the vector mark and a 35% fill. The default minimum hold is 800ms and the fade lasts 300ms. On mount, live progress starts at zero. Page readiness, the initial image inventory and font readiness update the target. Image load errors count as completed requests. The bar eases toward that target and fades after it reaches 99.9% and the minimum hold has passed.
+
+The Arclen mark is 64px by default. You can adjust its size or supply a custom image. Silver shine adds a moving reflection to the line. Solid and two-colour gradient finishes are also available. Adjust the angle, track colour, width, height, corner radius and logo spacing. The logo shimmer has separate cycle and contrast controls and respects reduced motion. Custom image files keep their aspect ratio inside the mark box. Use the opening-frame playback setting to hold the mark and its initial 35% line for a static presentation.
+
+## Accessibility
+
+The loading overlay exposes a status to assistive technology. The demo button and custom React page content stay out of the tab order during loading. Reduced motion reveals the page as soon as the document and fonts are ready, with no minimum hold or fade. Offscreen and paused instances suspend progress updates. The poster is available for static embeds.
+
+Gem smoke uses locally rendered frames of the Arclen mark. The loading surface selects the silver or ink composition. Adjust the cycle and contrast in Motion. Select Silver sweep for a single moving highlight. Custom images use the sweep.
+
+Under Gem lighting, choose Custom for live angle, interior distortion, shadow, reflection and core colours. Opening frame keeps the mark on screen as you edit. Custom uses WebGL 2, with the surface-matched artwork as a fallback.
+
+Line shine follows custom Gem lighting by default. The gem shadow and reflection colours shade the metal, and the core colour travels across it. Choose Always silver to keep the line neutral. Adjust highlight width, angle, strength and speed separately. Inner glow and outer distortion are available under custom Gem lighting.

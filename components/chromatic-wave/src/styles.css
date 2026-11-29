@@ -1,0 +1,5 @@
+.cw-field{position:relative;isolation:isolate;overflow:hidden;width:100%;height:100%;min-height:inherit;background:var(--cw-base);pointer-events:none}
+[data-component="chromatic-wave"],[data-arclen-ui="chromatic-wave"]{height:100%;min-height:240px}
+.cw-field canvas,.cw-field::before{position:absolute;inset:0;width:100%;height:100%}
+.cw-field::before{content:"";opacity:var(--cw-strength);background:linear-gradient(var(--cw-angle),var(--cw-wave) var(--cw-start),color-mix(in srgb,var(--cw-tint) var(--cw-mix),var(--cw-wave)) var(--cw-end));mask-image:radial-gradient(ellipse at calc(var(--cw-x) + var(--cw-dx,0%)) calc(var(--cw-y) + var(--cw-dy,0%)),black,transparent var(--cw-radius))}
+.cw-field[data-live]::before{display:none}

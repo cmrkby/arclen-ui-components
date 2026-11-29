@@ -1,0 +1,84 @@
+.qm-stage {
+  position:relative; isolation:isolate; width:100%; height:100vh; max-height:100%; overflow:hidden;
+  background:#0f0f11; color:#f7f7f8; container:quiet-meter / inline-size;
+  font:500 15px/1.3 Arial,Helvetica,sans-serif;
+}
+.qm-stage, .qm-stage * {box-sizing:border-box}
+.qm-site {width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:space-between}
+.qm-site header {
+  background:#131315; width:100%; height:60px; display:flex; align-items:center;
+  padding-inline:24px; gap:9px; font-size:15px; line-height:1; letter-spacing:-.035em;
+}
+.qm-sign {width:20px; height:20px; overflow:hidden; display:grid; place-items:center}
+.qm-sign .qm-mark {width:100%;height:100%;object-fit:contain}
+.qm-replay {
+  align-self:flex-end; margin:0 20px 20px; padding:0 16px; min-height:44px; border:1px solid #49494e;
+  border-radius:999px; color:inherit; background:#19191c; font:inherit; font-size:13px; cursor:pointer;
+}
+.qm-replay:hover {background:#29292c}
+.qm-replay:focus-visible {outline:2px solid currentColor; outline-offset:3px}
+.qm-overlay {
+  position:absolute; inset:0; z-index:2; display:grid; place-items:center;
+  background:var(--qm-paper); color:var(--qm-ink); opacity:1; transition:opacity var(--qm-fade) ease;
+}
+.qm-overlay.qm-exiting {opacity:0; pointer-events:none}
+.qm-stack {display:flex; flex-direction:column; align-items:center; gap:var(--qm-gap); max-width:calc(100% - 32px); position:absolute}
+.qm-overlay .qm-mark {display:block; width:var(--qm-size); height:var(--qm-size); object-fit:contain}
+.qm-track {width:var(--qm-width); max-width:100%; height:var(--qm-height); border-radius:var(--qm-radius); overflow:hidden; background:var(--qm-track)}
+.qm-fill {height:100%; border-radius:inherit; background:var(--qm-fill)}
+.qm-custom {position:relative; isolation:isolate}
+.qm-custom .qm-runtime {position:absolute; inset:0; z-index:1; pointer-events:none}
+.qm-custom .qm-stage {background:transparent}
+.qm-custom .qm-site {display:none}
+.qm-custom .qm-overlay {pointer-events:auto}
+@container quiet-meter (max-width:809.98px) {
+  .qm-site header {height:48px; padding-inline:16px; gap:6px}
+  .qm-sign {width:16px; height:16px}
+
+}
+@media (prefers-reduced-motion:reduce) {.qm-overlay {transition:none}}
+
+.qm-logo {position:relative}
+.qm-logo[data-shimmer=true] > .qm-mark {opacity:var(--qm-base)}
+.qm-glint {
+  position:absolute; inset:0; pointer-events:none;
+  mask-image:linear-gradient(112deg,
+    transparent 33%, rgb(0 0 0 / .16) 40%, rgb(0 0 0 / .52) 46%,
+    black 49%, black 50%, rgb(0 0 0 / .34) 52%, transparent 56%,
+    rgb(0 0 0 / .2) 59%, transparent 64%);
+  mask-size:240% 100%; mask-repeat:no-repeat;
+  animation:qm-sweep var(--qm-cycle) cubic-bezier(.33,0,.25,1) infinite;
+}
+@keyframes qm-sweep {0%,5% {mask-position:100% 0} 79%,100% {mask-position:0% 0}}
+.qm-stage[data-paused] .qm-glint {animation-play-state:paused}
+@media (prefers-reduced-motion:reduce) {
+  .qm-glint {display:none;animation:none}
+  .qm-logo[data-shimmer=true] > .qm-mark {opacity:1}
+}
+
+.qm-fill[data-finish="silver"] {position:relative;overflow:hidden}
+.qm-fill[data-finish="silver"]::after {
+  content:"";position:absolute;inset:0;
+  opacity:var(--qm-shine-strength);
+  background:linear-gradient(var(--qm-shine-angle),transparent calc(50% - var(--qm-shine-width)),var(--qm-shine-color) 49%,var(--qm-shine-color) 50%,transparent calc(50% + var(--qm-shine-width))) 100% 0 / 300% 100%;
+  animation:qm-silver-sweep var(--qm-shine-cycle) cubic-bezier(.33,0,.25,1) infinite;
+}
+@keyframes qm-silver-sweep {0%,17% {background-position:100% 0} 91%,100% {background-position:0% 0}}
+.qm-stage[data-paused] .qm-fill::after {animation-play-state:paused}
+@media (prefers-reduced-motion:reduce) {.qm-fill[data-finish="silver"]::after {animation:none;background-position:50% 0}}
+
+.qm-gem {position:absolute;inset:0;overflow:hidden;opacity:var(--qm-reflection);pointer-events:none}
+.qm-gem img {
+  display:block;width:4800%;max-width:none;height:100%;filter:contrast(var(--qm-contrast));
+  animation:qm-reflection var(--qm-cycle) steps(47,end) infinite alternate;
+}
+@keyframes qm-reflection { to {transform:translateX(-97.91666667%)} }
+.qm-stage[data-paused] .qm-gem img {animation-play-state:paused}
+.qm-logo[data-gem=true] > .qm-mark {opacity:1}
+.qm-logo:has(.qm-gem:is([data-art-ready],[data-live])) > .qm-mark {opacity:calc(1 - var(--qm-reflection))}
+.qm-gem > img:not([src]) {visibility:hidden}
+@media(prefers-reduced-motion:reduce){.qm-gem img{animation:none}}
+
+
+.qm-live-surface {position:absolute;left:50%;top:50%;width:150%;height:114%;transform:translate(-50%,-50%);filter:contrast(var(--qm-contrast))}
+.qm-gem[data-live] > img {visibility:hidden;animation:none}

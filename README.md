@@ -6,6 +6,12 @@ Source for the free components in the [Arclen UI library](https://arclenui.dev/c
 
 | Component | Package |
 | --- | --- |
+| Folio Stack | [`components/lift-gallery`](components/lift-gallery) |
+| Index Wheel | [`components/index-wheel`](components/index-wheel) |
+| Studio Loader | [`components/quiet-meter`](components/quiet-meter) |
+| Arclen Glow Footer | [`components/afterglow-footer`](components/afterglow-footer) |
+| Chromatic Wave | [`components/chromatic-wave`](components/chromatic-wave) |
+| Ripple Grid | [`components/ripple-grid`](components/ripple-grid) |
 | Tension Slider | [`components/tension-slider`](components/tension-slider) |
 | Quick Find | [`components/quick-find`](components/quick-find) |
 | Action Composer | [`components/action-composer`](components/action-composer) |

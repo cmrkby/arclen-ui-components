@@ -1,0 +1,385 @@
+{
+  "id": "lift-gallery",
+  "version": "1.0.0",
+  "tier": "free",
+  "name": "Folio Stack",
+  "category": "Galleries",
+  "description": "A vertical photographic carousel with rolling letters and a color field that changes with each slide.",
+  "keywords": [
+    "gallery",
+    "photography",
+    "carousel",
+    "vertical",
+    "architecture",
+    "landscape",
+    "illustration"
+  ],
+  "settings": [
+    {
+      "key": "slides",
+      "kind": "string-list",
+      "label": "Slides",
+      "group": "Content",
+      "default": [
+        "{\"title\":\"Seam\",\"artwork\":\"passage\",\"image\":\"\",\"alt\":\"A tiny pedestrian walks beneath cyan and dark teal walls beside thin copper-lit seams.\",\"background\":\"#164957\",\"ink\":\"#F5EDE2\"}",
+        "{\"title\":\"Haze\",\"artwork\":\"stair\",\"image\":\"\",\"alt\":\"A coral lightbox floats in sea-green fog with a small silhouette below.\",\"background\":\"#99B5A9\",\"ink\":\"#192B28\"}",
+        "{\"title\":\"Bend\",\"artwork\":\"grove\",\"image\":\"\",\"alt\":\"Vermilion and golden curved walls flank a rain-slick plaza with slender streetlights.\",\"background\":\"#ECAB31\",\"ink\":\"#2B1B12\"}",
+        "{\"title\":\"Kiosk\",\"artwork\":\"atrium\",\"image\":\"\",\"alt\":\"An amber kiosk and pedestrians stand beneath towering blue walls at dusk.\",\"background\":\"#154C76\",\"ink\":\"#F3E8D4\"}",
+        "{\"title\":\"Trace\",\"artwork\":\"glass\",\"image\":\"\",\"alt\":\"An umbrella is silhouetted beside a thin red seam reflected on wet pavement.\",\"background\":\"#213846\",\"ink\":\"#F3E7DE\"}"
+      ],
+      "minItems": 1,
+      "maxItems": 16,
+      "maxItemLength": 4096
+    },
+    {
+      "key": "photoSide",
+      "label": "Photo side on desktop",
+      "group": "Layout",
+      "kind": "select",
+      "default": "right",
+      "options": [
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        }
+      ]
+    },
+    {
+      "key": "photoScale",
+      "label": "Photo scale (%)",
+      "group": "Layout",
+      "kind": "number",
+      "default": 100,
+      "min": 72,
+      "max": 112,
+      "step": 1
+    },
+    {
+      "key": "titleScale",
+      "label": "Title scale (%)",
+      "group": "Layout",
+      "kind": "number",
+      "default": 100,
+      "min": 70,
+      "max": 115,
+      "step": 1
+    },
+    {
+      "key": "crop",
+      "label": "Vertical crop",
+      "group": "Artwork",
+      "kind": "select",
+      "default": "artwork",
+      "options": [
+        {
+          "value": "artwork",
+          "label": "Artwork focal point"
+        },
+        {
+          "value": "upper",
+          "label": "Upper"
+        },
+        {
+          "value": "center",
+          "label": "Centre"
+        },
+        {
+          "value": "lower",
+          "label": "Lower"
+        }
+      ]
+    },
+    {
+      "key": "radius",
+      "kind": "number",
+      "label": "Photo radius",
+      "group": "Artwork",
+      "default": 16,
+      "min": 0,
+      "max": 48,
+      "step": 1
+    },
+    {
+      "key": "ghosts",
+      "kind": "boolean",
+      "label": "Show neighboring photos",
+      "group": "Artwork",
+      "default": true
+    },
+    {
+      "key": "previousPeek",
+      "kind": "number",
+      "label": "Previous photo reveal (%)",
+      "group": "Artwork",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "nextPeek",
+      "kind": "number",
+      "label": "Next photo reveal (%)",
+      "group": "Artwork",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "neighborScale",
+      "kind": "number",
+      "label": "Neighbour scale (%)",
+      "group": "Artwork",
+      "default": 87,
+      "min": 55,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "neighborOpacity",
+      "kind": "number",
+      "label": "Neighbour opacity (%)",
+      "group": "Artwork",
+      "default": 65,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "mobileNeighborOpacity",
+      "kind": "number",
+      "label": "Mobile neighbour opacity (%)",
+      "group": "Artwork",
+      "default": 12,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "neighborOffset",
+      "kind": "number",
+      "label": "Neighbour horizontal offset (px)",
+      "group": "Artwork",
+      "default": -25,
+      "min": -80,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "key": "neighborTilt",
+      "label": "Neighbour tilt (°)",
+      "group": "Artwork",
+      "kind": "number",
+      "default": 12,
+      "min": 0,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "key": "neighborBlur",
+      "label": "Neighbour blur (px)",
+      "group": "Artwork",
+      "kind": "number",
+      "default": 20,
+      "min": 0,
+      "max": 36,
+      "step": 1
+    },
+    {
+      "key": "navSize",
+      "label": "Arrow size (%)",
+      "group": "Navigation",
+      "kind": "number",
+      "default": 100,
+      "min": 75,
+      "max": 115,
+      "step": 1
+    },
+    {
+      "key": "showCounter",
+      "kind": "boolean",
+      "label": "Show slide counter",
+      "group": "Navigation",
+      "default": true
+    },
+    {
+      "key": "titleMotion",
+      "label": "Title transition",
+      "group": "Motion",
+      "kind": "select",
+      "default": "roll",
+      "options": [
+        {
+          "value": "roll",
+          "label": "Rolling letters"
+        },
+        {
+          "value": "fade",
+          "label": "Crossfade"
+        }
+      ]
+    },
+    {
+      "key": "duration",
+      "kind": "number",
+      "label": "Slide duration (ms)",
+      "group": "Motion",
+      "default": 1300,
+      "min": 0,
+      "max": 2400,
+      "step": 50
+    }
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "assets": [
+    {
+      "path": "assets/passage.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen image artwork, 2026."
+      },
+      "gallery": true
+    },
+    {
+      "path": "assets/stair.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen image artwork, 2026."
+      },
+      "gallery": true
+    },
+    {
+      "path": "assets/grove.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen image artwork, 2026."
+      },
+      "gallery": true
+    },
+    {
+      "path": "assets/atrium.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen image artwork, 2026."
+      },
+      "gallery": true
+    },
+    {
+      "path": "assets/glass.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen image artwork, 2026."
+      },
+      "gallery": true
+    },
+    {
+      "path": "assets/ridge.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen image artwork, 2026."
+      },
+      "gallery": true
+    },
+    {
+      "path": "assets/inlet.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen image artwork, 2026."
+      },
+      "gallery": true
+    },
+    {
+      "path": "assets/pass.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen image artwork, 2026."
+      },
+      "gallery": true
+    },
+    {
+      "path": "assets/shore.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen image artwork, 2026."
+      },
+      "gallery": true
+    },
+    {
+      "path": "assets/terraces.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Original Arclen image artwork, 2026."
+      },
+      "gallery": true
+    },
+    {
+      "path": "assets/inter-medium-latin.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Inter Project Authors. See assets/OFL-Inter.txt.",
+        "license": "OFL-1.1"
+      }
+    },
+    {
+      "path": "assets/OFL-Inter.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Inter Project Authors.",
+        "license": "OFL-1.1"
+      }
+    },
+    {
+      "path": "poster.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Captured from Folio Stack."
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Slides change immediately and drag feedback is disabled.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "City in Colour",
+      "settings": {}
+    },
+    {
+      "name": "Japanese Graphic Landscapes",
+      "settings": {
+        "slides": [
+          "{\"title\":\"Ridge\",\"artwork\":\"ridge\",\"image\":\"\",\"alt\":\"A red sun sinks behind a snow-striped peak above a lone climber.\",\"background\":\"#C6BEB2\",\"ink\":\"#262321\"}",
+          "{\"title\":\"Inlet\",\"artwork\":\"inlet\",\"image\":\"\",\"alt\":\"A red skiff floats beside a pale boathouse beneath blue pines.\",\"background\":\"#E2C69F\",\"ink\":\"#103753\"}",
+          "{\"title\":\"Pass\",\"artwork\":\"pass\",\"image\":\"\",\"alt\":\"A vermilion trail winds up a wooded ridge toward a small shelter.\",\"background\":\"#B5BDAC\",\"ink\":\"#22322D\"}",
+          "{\"title\":\"Shore\",\"artwork\":\"shore\",\"image\":\"\",\"alt\":\"A red sun hangs beside a windswept pine and dark shoreline houses.\",\"background\":\"#BDBAB3\",\"ink\":\"#292624\"}",
+          "{\"title\":\"Terraces\",\"artwork\":\"terraces\",\"image\":\"\",\"alt\":\"A pale farm lane curves through rust-red terraces beneath a dark mountain.\",\"background\":\"#B9442B\",\"ink\":\"#FFF6E7\"}"
+        ]
+      }
+    }
+  ]
+}
