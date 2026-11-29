@@ -16,7 +16,12 @@ export interface WaveSettings {
   wave: string;
 }
 
-// Render at CSS pixel resolution, independently of the text layer.
+// The wave contains broad colour gradients. Bound the fragment work as the host grows.
+export function waveBufferSize(width:number,height:number):[number,number] {
+  const scale=Math.min(1,Math.sqrt(160_000/(width*height)));
+  return [Math.max(1,Math.floor(width*scale)),Math.max(1,Math.floor(height*scale))];
+}
+
 export function createWave(canvas:HTMLCanvasElement) {
   const gl=canvas.getContext('webgl2',{alpha:true,antialias:false,depth:false,preserveDrawingBuffer:false});
   if(!gl)return null;
@@ -186,7 +191,9 @@ void main() {
   const u=Object.fromEntries(['u_resolution','u_time','u_colors','u_colors_length','u_waveSpeed','u_waveFreqX','u_waveFreqY','u_seed','u_blendAmount','u_maskSoftness','u_waveAngle','u_waveAmplitude','offset','zoom','tintColor','tintMix','tintAngle','tintCentre','tintWidth'].map(k=>[k,uniform(k)]));
   let last:WaveSettings|undefined;
   return {draw(s:WaveSettings,time:number){
-    const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+    const width=canvas.clientWidth,height=canvas.clientHeight;
+    if(!width||!height)return;
+    const [w,h]=waveBufferSize(width,height);
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
     gl.viewport(0,0,w,h);
     if(last!==s){
