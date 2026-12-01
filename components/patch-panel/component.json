@@ -1,0 +1,438 @@
+{
+  "id": "patch-panel",
+  "name": "Patch Panel",
+  "version": "1.0.0",
+  "category": "Diagrams",
+  "description": "Eight AI logos connect to a central hub with animated signals. Switch between branching paths and parallel columns.",
+  "tier": "free",
+  "keywords": [
+    "network",
+    "diagram",
+    "integration",
+    "pulse"
+  ],
+  "settings": [
+    {
+      "key": "ground",
+      "label": "Background",
+      "kind": "color",
+      "default": "#171717",
+      "group": "Palette"
+    },
+    {
+      "key": "badge",
+      "label": "Badge surface",
+      "kind": "color",
+      "default": "#232323",
+      "group": "Palette"
+    },
+    {
+      "key": "ink",
+      "label": "Symbols and controls",
+      "kind": "color",
+      "default": "#f6f3ee",
+      "group": "Palette"
+    },
+    {
+      "key": "track",
+      "label": "Connections",
+      "kind": "color",
+      "default": "#484341",
+      "group": "Palette"
+    },
+    {
+      "key": "signal",
+      "label": "Travelling pulse",
+      "kind": "color",
+      "default": "#f54e00",
+      "group": "Palette"
+    },
+    {
+      "key": "blendSignal",
+      "label": "Blend pulse colours",
+      "kind": "boolean",
+      "default": true,
+      "group": "Palette"
+    },
+    {
+      "key": "signalEnd",
+      "label": "Pulse end colour",
+      "kind": "color",
+      "default": "#a48aff",
+      "group": "Palette"
+    },
+    {
+      "key": "ring",
+      "label": "Hub rings",
+      "kind": "color",
+      "default": "#a48aff",
+      "group": "Palette"
+    },
+    {
+      "key": "layout",
+      "label": "Opening layout",
+      "kind": "select",
+      "default": "branch",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "branch",
+          "label": "Branch"
+        },
+        {
+          "value": "columns",
+          "label": "Columns"
+        }
+      ]
+    },
+    {
+      "key": "framing",
+      "label": "Diagram framing",
+      "kind": "select",
+      "default": "crop",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "crop",
+          "label": "Centered crop"
+        },
+        {
+          "value": "fit",
+          "label": "Fit to width"
+        }
+      ]
+    },
+    {
+      "key": "boardWidth",
+      "label": "Artboard width (px)",
+      "kind": "number",
+      "default": 1076,
+      "group": "Layout",
+      "min": 480,
+      "max": 1600,
+      "step": 1
+    },
+    {
+      "key": "nodeSize",
+      "label": "Node diameter (px)",
+      "kind": "number",
+      "default": 68,
+      "group": "Layout",
+      "min": 40,
+      "max": 96,
+      "step": 1
+    },
+    {
+      "key": "hubSize",
+      "label": "Hub diameter (px)",
+      "kind": "number",
+      "default": 104,
+      "group": "Layout",
+      "min": 56,
+      "max": 160,
+      "step": 1
+    },
+    {
+      "key": "showControls",
+      "label": "Show layout switch",
+      "kind": "boolean",
+      "default": true,
+      "group": "Controls"
+    },
+    {
+      "key": "branchLabel",
+      "label": "Branch label",
+      "kind": "text",
+      "default": "Branch",
+      "group": "Controls",
+      "maxLength": 30
+    },
+    {
+      "key": "columnLabel",
+      "label": "Column label",
+      "kind": "text",
+      "default": "Columns",
+      "group": "Controls",
+      "maxLength": 30
+    },
+    {
+      "key": "hubLogoScale",
+      "label": "Centre logo size (%)",
+      "kind": "number",
+      "default": 100,
+      "min": 40,
+      "max": 150,
+      "step": 1,
+      "group": "Artwork"
+    },
+    {
+      "key": "outerLogoScale",
+      "label": "Outer logo size (%)",
+      "kind": "number",
+      "default": 100,
+      "min": 40,
+      "max": 150,
+      "step": 1,
+      "group": "Artwork"
+    },
+    {
+      "key": "hubMark",
+      "label": "Hub symbol",
+      "kind": "select",
+      "default": "arclen",
+      "group": "Artwork",
+      "options": [
+        {
+          "value": "arclen",
+          "label": "Arclen UI"
+        },
+        {
+          "value": "cube",
+          "label": "Cube"
+        }
+      ]
+    },
+    {
+      "key": "hubImage",
+      "label": "Hub symbol",
+      "kind": "image",
+      "default": "",
+      "group": "Artwork",
+      "maxLength": 262144
+    },
+    {
+      "key": "node1",
+      "label": "Perplexity logo",
+      "kind": "image",
+      "default": "",
+      "group": "Artwork",
+      "maxLength": 262144
+    },
+    {
+      "key": "node2",
+      "label": "ChatGPT logo",
+      "kind": "image",
+      "default": "",
+      "group": "Artwork",
+      "maxLength": 262144
+    },
+    {
+      "key": "node3",
+      "label": "Grok logo",
+      "kind": "image",
+      "default": "",
+      "group": "Artwork",
+      "maxLength": 262144
+    },
+    {
+      "key": "node4",
+      "label": "Claude logo",
+      "kind": "image",
+      "default": "",
+      "group": "Artwork",
+      "maxLength": 262144
+    },
+    {
+      "key": "node5",
+      "label": "Google Gemini logo",
+      "kind": "image",
+      "default": "",
+      "group": "Artwork",
+      "maxLength": 262144
+    },
+    {
+      "key": "node6",
+      "label": "Qwen logo",
+      "kind": "image",
+      "default": "",
+      "group": "Artwork",
+      "maxLength": 262144
+    },
+    {
+      "key": "node7",
+      "label": "DeepSeek logo",
+      "kind": "image",
+      "default": "",
+      "group": "Artwork",
+      "maxLength": 262144
+    },
+    {
+      "key": "node8",
+      "label": "Mistral logo",
+      "kind": "image",
+      "default": "",
+      "group": "Artwork",
+      "maxLength": 262144
+    },
+    {
+      "key": "play",
+      "label": "Play motion",
+      "kind": "boolean",
+      "default": true,
+      "group": "Motion"
+    },
+    {
+      "key": "signalDirection",
+      "label": "Signal direction",
+      "kind": "select",
+      "default": "inward",
+      "group": "Motion",
+      "options": [
+        {
+          "value": "inward",
+          "label": "Toward hub"
+        },
+        {
+          "value": "outward",
+          "label": "Away from hub"
+        },
+        {
+          "value": "both",
+          "label": "Both ways"
+        }
+      ]
+    },
+    {
+      "key": "speed",
+      "label": "Signal speed (%)",
+      "kind": "number",
+      "default": 100,
+      "group": "Motion",
+      "min": 25,
+      "max": 250,
+      "step": 5
+    },
+    {
+      "key": "stagger",
+      "label": "Signal stagger (ms)",
+      "kind": "number",
+      "default": 300,
+      "group": "Motion",
+      "min": 0,
+      "max": 1000,
+      "step": 10
+    },
+    {
+      "key": "dashLength",
+      "label": "Signal length",
+      "kind": "number",
+      "default": 18,
+      "group": "Motion",
+      "min": 3,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "key": "lineWidth",
+      "label": "Line weight",
+      "kind": "number",
+      "default": 2,
+      "group": "Motion",
+      "min": 1,
+      "max": 6,
+      "step": 0.5
+    },
+    {
+      "key": "showRings",
+      "label": "Show hub rings",
+      "kind": "boolean",
+      "default": true,
+      "group": "Motion"
+    },
+    {
+      "key": "ringPeriod",
+      "label": "Ring cycle (ms)",
+      "kind": "number",
+      "default": 3000,
+      "group": "Motion",
+      "min": 1000,
+      "max": 8000,
+      "step": 50
+    }
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "assets": [
+    {
+      "path": "LICENSE",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen, MIT."
+      }
+    },
+    {
+      "path": "assets/lobe-icons-license.txt",
+      "rights": {
+        "kind": "licensed",
+        "license": "MIT",
+        "attribution": "Provider artwork by LobeHub. Brand marks belong to their respective owners."
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Shows the connections and their symbols without moving pulses or expanding rings.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Arclen UI",
+      "settings": {
+        "hubMark": "arclen"
+      }
+    },
+    {
+      "name": "Chalk circuit",
+      "settings": {
+        "ground": "#fdfcf9",
+        "badge": "#ffffff",
+        "ink": "#080808",
+        "track": "#dfded8",
+        "signal": "#080808",
+        "ring": "#080808",
+        "branchLabel": "VERSION 1",
+        "columnLabel": "VERSION 2",
+        "dashLength": 10,
+        "blendSignal": false,
+        "hubMark": "arclen"
+      }
+    },
+    {
+      "name": "Night shift",
+      "settings": {
+        "ground": "#17171b",
+        "badge": "#23232a",
+        "ink": "#efeaf8",
+        "track": "#484451",
+        "signal": "#f49054",
+        "ring": "#aa95ea",
+        "branchLabel": "VERSION 1",
+        "columnLabel": "VERSION 2",
+        "dashLength": 10,
+        "blendSignal": false,
+        "hubMark": "arclen"
+      }
+    },
+    {
+      "name": "Violet current",
+      "settings": {
+        "ground": "#f4f0fa",
+        "badge": "#fffaff",
+        "ink": "#432566",
+        "track": "#c9bfd9",
+        "signal": "#8752d6",
+        "ring": "#996bc3",
+        "branchLabel": "VERSION 1",
+        "columnLabel": "VERSION 2",
+        "dashLength": 10,
+        "blendSignal": false,
+        "hubMark": "arclen",
+        "layout": "columns"
+      }
+    }
+  ]
+}

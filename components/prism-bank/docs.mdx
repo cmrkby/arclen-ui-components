@@ -1,0 +1,18 @@
+# Prism Bank
+
+A bank of blurred colour rises from the lower edge and holds its shape. Each column has its own blur, so the columns blend while their edges remain visible. Choose a spectrum, change the ground colour, or adjust the number, height and softness of the columns.
+
+## Use
+
+Give the container a height, then import `PrismBank` and pass settings as React props. The standalone HTML bundle also runs offline. The artwork is generated locally with SVG. The field fills the container edge to edge and resizes with it.
+
+Rise time controls the entrance in milliseconds. Once holds the finished image, Loop repeats after the selected hold (2.4 seconds by default), and Still displays the full shape immediately. The vanilla controller exposes `replay()`, `pause()`, `resume()` and `destroy()`. Reduced motion and JavaScript-disabled rendering both show the finished light. The image has an accessible label.
+
+
+## Art direction
+
+Choose a spectrum, rotate its hue or lower saturation for a monochrome field. Anchor edge flips the field and its entrance. Peak position moves the crest horizontally, edge height sets the height of the outer columns relative to the crest, and column width changes how the blurred edges overlap. Start delay, rise curve and loop hold control the entrance and its pacing.
+
+Each palette has eight editable colour stops, ordered from the anchored base to the fading tip. Editing a stop creates a custom spectrum using the current colours. Peak accent adds three independently editable colours around the tallest column and follows the peak position.
+
+Gradient balance moves the interior colour stops toward the base or the tip. Tip opacity sets how much colour remains at the outer edge. Brightness adjusts the columns independently of the ground.

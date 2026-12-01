@@ -1,0 +1,455 @@
+{
+  "id": "prism-bank",
+  "version": "1.0.0",
+  "name": "Prism Bank",
+  "tier": "free",
+  "category": "Backgrounds",
+  "description": "Soft columns of spectral colour rise together and settle into a bank of light.",
+  "keywords": [
+    "gradient",
+    "light",
+    "horizon",
+    "spectrum"
+  ],
+  "settings": [
+    {
+      "key": "palette",
+      "label": "Palette",
+      "kind": "select",
+      "default": "ultraviolet",
+      "group": "Palette",
+      "options": [
+        {
+          "value": "daylight",
+          "label": "Daylight",
+          "swatches": [
+            "#340b05",
+            "#0358f7",
+            "#5092c7",
+            "#e1ecfe",
+            "#ffd400",
+            "#fa3d1d",
+            "#fd02f5",
+            "#ffc0fd"
+          ]
+        },
+        {
+          "value": "ultraviolet",
+          "label": "Ultraviolet",
+          "swatches": [
+            "#0c0827",
+            "#302579",
+            "#5e6cca",
+            "#b9e4f5",
+            "#c6b8ff",
+            "#8646fd",
+            "#e852fa",
+            "#e6cbff"
+          ]
+        },
+        {
+          "value": "ember",
+          "label": "Ember",
+          "swatches": [
+            "#331318",
+            "#77303d",
+            "#ae4756",
+            "#eed4bd",
+            "#ffab45",
+            "#f76729",
+            "#f94161",
+            "#ffd4ad"
+          ]
+        },
+        {
+          "value": "tidal",
+          "label": "Tidal",
+          "swatches": [
+            "#071e24",
+            "#0c4857",
+            "#107888",
+            "#2bb5ab",
+            "#76ddbe",
+            "#c2f0db",
+            "#64c1bd",
+            "#5bb4c1"
+          ]
+        },
+        {
+          "value": "opal",
+          "label": "Opal",
+          "swatches": [
+            "#ece0d8",
+            "#f3ccca",
+            "#edbcd0",
+            "#d3bde2",
+            "#b9cadf",
+            "#d1e7df",
+            "#f8dfc5",
+            "#fff6ec"
+          ]
+        },
+        {
+          "value": "kiln",
+          "label": "Kiln",
+          "swatches": [
+            "#301520",
+            "#661e29",
+            "#a23225",
+            "#df5020",
+            "#f78431",
+            "#ffc25e",
+            "#ffe6ad",
+            "#f79a5d"
+          ]
+        },
+        {
+          "value": "cinder",
+          "label": "Cinder",
+          "swatches": [
+            "#000000",
+            "#080808",
+            "#171717",
+            "#333333",
+            "#646464",
+            "#a6a6a6",
+            "#dbdbdb",
+            "#ffffff"
+          ]
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        }
+      ]
+    },
+    {
+      "key": "paper",
+      "label": "Ground",
+      "kind": "color",
+      "default": "#ffffff",
+      "group": "Palette"
+    },
+    {
+      "key": "baseColor",
+      "label": "Base",
+      "kind": "color",
+      "default": "#0c0827",
+      "group": "Spectrum colours"
+    },
+    {
+      "key": "lowShadow",
+      "label": "Deep shadow",
+      "kind": "color",
+      "default": "#302579",
+      "group": "Spectrum colours"
+    },
+    {
+      "key": "upperShadow",
+      "label": "Shadow",
+      "kind": "color",
+      "default": "#5e6cca",
+      "group": "Spectrum colours"
+    },
+    {
+      "key": "midColor",
+      "label": "Midtone",
+      "kind": "color",
+      "default": "#b9e4f5",
+      "group": "Spectrum colours"
+    },
+    {
+      "key": "upperMid",
+      "label": "Upper midtone",
+      "kind": "color",
+      "default": "#c6b8ff",
+      "group": "Spectrum colours"
+    },
+    {
+      "key": "highlightColor",
+      "label": "Highlight",
+      "kind": "color",
+      "default": "#8646fd",
+      "group": "Spectrum colours"
+    },
+    {
+      "key": "crestColor",
+      "label": "Crest",
+      "kind": "color",
+      "default": "#e852fa",
+      "group": "Spectrum colours"
+    },
+    {
+      "key": "tipColor",
+      "label": "Fading tip",
+      "kind": "color",
+      "default": "#e6cbff",
+      "group": "Spectrum colours"
+    },
+    {
+      "key": "accentPeak",
+      "label": "Accent the peak",
+      "kind": "boolean",
+      "default": false,
+      "group": "Peak accent"
+    },
+    {
+      "key": "peakShadow",
+      "label": "Peak shadow",
+      "kind": "color",
+      "default": "#b25a14",
+      "group": "Peak accent"
+    },
+    {
+      "key": "peakMid",
+      "label": "Peak midtone",
+      "kind": "color",
+      "default": "#ffa216",
+      "group": "Peak accent"
+    },
+    {
+      "key": "peakLight",
+      "label": "Peak light",
+      "kind": "color",
+      "default": "#ffcc36",
+      "group": "Peak accent"
+    },
+    {
+      "key": "hue",
+      "label": "Hue rotation (°)",
+      "kind": "number",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "step": 1,
+      "group": "Palette"
+    },
+    {
+      "key": "saturation",
+      "label": "Saturation (%)",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 180,
+      "step": 1,
+      "group": "Palette"
+    },
+    {
+      "key": "brightness",
+      "label": "Brightness (%)",
+      "kind": "number",
+      "default": 100,
+      "min": 25,
+      "max": 180,
+      "step": 1,
+      "group": "Palette"
+    },
+    {
+      "key": "colorBalance",
+      "label": "Gradient balance",
+      "kind": "number",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "step": 1,
+      "group": "Palette"
+    },
+    {
+      "key": "tipOpacity",
+      "label": "Tip opacity (%)",
+      "kind": "number",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "group": "Palette"
+    },
+    {
+      "key": "columns",
+      "label": "Columns",
+      "kind": "number",
+      "default": 25,
+      "min": 7,
+      "max": 41,
+      "step": 2,
+      "group": "Shape"
+    },
+    {
+      "key": "peak",
+      "label": "Peak height",
+      "kind": "number",
+      "default": 98,
+      "min": 45,
+      "max": 100,
+      "step": 1,
+      "group": "Shape"
+    },
+    {
+      "key": "softness",
+      "label": "Softness",
+      "kind": "number",
+      "default": 15,
+      "min": 2,
+      "max": 26,
+      "step": 1,
+      "group": "Shape"
+    },
+    {
+      "key": "edge",
+      "label": "Anchor edge",
+      "kind": "select",
+      "default": "bottom",
+      "options": [
+        "bottom",
+        "top"
+      ],
+      "group": "Shape"
+    },
+    {
+      "key": "peakPosition",
+      "label": "Peak position (%)",
+      "kind": "number",
+      "default": 50,
+      "min": 10,
+      "max": 90,
+      "step": 1,
+      "group": "Shape"
+    },
+    {
+      "key": "shoulder",
+      "label": "Edge height (%)",
+      "kind": "number",
+      "default": 55,
+      "min": 15,
+      "max": 100,
+      "step": 1,
+      "group": "Shape"
+    },
+    {
+      "key": "overlap",
+      "label": "Column width (%)",
+      "kind": "number",
+      "default": 123,
+      "min": 60,
+      "max": 160,
+      "step": 1,
+      "group": "Shape"
+    },
+    {
+      "key": "duration",
+      "label": "Rise time (ms)",
+      "kind": "number",
+      "default": 1100,
+      "min": 300,
+      "max": 3000,
+      "step": 50,
+      "group": "Playback"
+    },
+    {
+      "key": "playback",
+      "label": "Playback",
+      "kind": "select",
+      "default": "once",
+      "group": "Playback",
+      "options": [
+        "once",
+        "loop",
+        "still"
+      ]
+    },
+    {
+      "key": "easing",
+      "label": "Rise curve",
+      "kind": "select",
+      "default": "swift",
+      "options": [
+        "swift",
+        "smooth",
+        "linear"
+      ],
+      "group": "Playback"
+    },
+    {
+      "key": "delay",
+      "label": "Start delay (ms)",
+      "kind": "number",
+      "default": 0,
+      "min": 0,
+      "max": 2000,
+      "step": 50,
+      "group": "Playback"
+    },
+    {
+      "key": "hold",
+      "label": "Loop hold (ms)",
+      "kind": "number",
+      "default": 2400,
+      "min": 300,
+      "max": 6000,
+      "step": 50,
+      "group": "Playback"
+    }
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "assets": [
+    {
+      "path": "LICENSE",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen, MIT."
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Immediately displays the settled composition.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Ultraviolet",
+      "settings": {}
+    },
+    {
+      "name": "Daylight",
+      "settings": {
+        "palette": "daylight"
+      }
+    },
+    {
+      "name": "Tidal glass",
+      "settings": {
+        "palette": "tidal",
+        "paper": "#071e24"
+      }
+    },
+    {
+      "name": "Opal veil",
+      "settings": {
+        "palette": "opal",
+        "paper": "#faf6f0",
+        "edge": "top",
+        "columns": 19,
+        "peak": 62,
+        "peakPosition": 58,
+        "shoulder": 74,
+        "softness": 24,
+        "overlap": 148,
+        "duration": 1650,
+        "easing": "smooth"
+      }
+    },
+    {
+      "name": "Kiln glow",
+      "settings": {
+        "palette": "kiln",
+        "paper": "#171217"
+      }
+    }
+  ]
+}

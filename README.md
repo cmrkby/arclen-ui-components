@@ -6,6 +6,14 @@ Source for the free components in the [Arclen UI library](https://arclenui.dev/c
 
 | Component | Package |
 | --- | --- |
+| Prism Bank | [`components/prism-bank`](components/prism-bank) |
+| Wet Proof Text | [`components/wet-proof`](components/wet-proof) |
+| Orbit Relay | [`components/orbit-relay`](components/orbit-relay) |
+| Patch Panel | [`components/patch-panel`](components/patch-panel) |
+| Edition Index | [`components/edition-index`](components/edition-index) |
+| Oblique Type | [`components/oblique-type`](components/oblique-type) |
+| Meniscus Links | [`components/meniscus-links`](components/meniscus-links) |
+| Pocket Reel | [`components/pocket-reel`](components/pocket-reel) |
 | Folio Stack | [`components/lift-gallery`](components/lift-gallery) |
 | Index Wheel | [`components/index-wheel`](components/index-wheel) |
 | Studio Loader | [`components/quiet-meter`](components/quiet-meter) |

@@ -1,0 +1,536 @@
+{
+  "id": "edition-index",
+  "version": "1.0.0",
+  "tier": "free",
+  "name": "Edition Index",
+  "category": "Image Slideshows",
+  "description": "A visual timeline with expanding milestone cards and a year ruler that follows the scroll.",
+  "keywords": [
+    "timeline",
+    "milestones",
+    "history",
+    "artwork",
+    "scroll",
+    "section"
+  ],
+  "settings": [
+    {
+      "key": "ground",
+      "label": "Background",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#141414"
+    },
+    {
+      "key": "ink",
+      "label": "Card text",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#ffffff"
+    },
+    {
+      "key": "muted",
+      "label": "Year labels",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#858583"
+    },
+    {
+      "key": "rule",
+      "label": "Ruler line",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#3e3e3c"
+    },
+    {
+      "key": "marker",
+      "label": "Selected year",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#f1f0ec"
+    },
+    {
+      "key": "cardWidth",
+      "label": "Open card width (px)",
+      "kind": "number",
+      "group": "Cards",
+      "default": 380,
+      "min": 240,
+      "max": 600,
+      "step": 1
+    },
+    {
+      "key": "cardHeight",
+      "label": "Card height (px)",
+      "kind": "number",
+      "group": "Cards",
+      "default": 430,
+      "min": 220,
+      "max": 660,
+      "step": 1
+    },
+    {
+      "key": "stripWidth",
+      "label": "Closed card width (px)",
+      "kind": "number",
+      "group": "Cards",
+      "default": 72,
+      "min": 32,
+      "max": 110,
+      "step": 1
+    },
+    {
+      "key": "gap",
+      "label": "Card spacing (px)",
+      "kind": "number",
+      "group": "Cards",
+      "default": 12,
+      "min": 2,
+      "max": 32,
+      "step": 1
+    },
+    {
+      "key": "radius",
+      "label": "Corner radius (px)",
+      "kind": "number",
+      "group": "Cards",
+      "default": 14,
+      "min": 0,
+      "max": 42,
+      "step": 1
+    },
+    {
+      "key": "copyPosition",
+      "label": "Text position",
+      "kind": "select",
+      "default": "bottom",
+      "options": [
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        },
+        {
+          "value": "top",
+          "label": "Top"
+        }
+      ],
+      "group": "Typography"
+    },
+    {
+      "key": "textAlign",
+      "label": "Text alignment",
+      "kind": "select",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "group": "Typography"
+    },
+    {
+      "key": "yearSize",
+      "label": "Card year size (px)",
+      "kind": "number",
+      "default": 34,
+      "min": 18,
+      "max": 56,
+      "step": 1,
+      "group": "Typography"
+    },
+    {
+      "key": "titleSize",
+      "label": "Title size (px)",
+      "kind": "number",
+      "default": 16,
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "group": "Typography"
+    },
+    {
+      "key": "captionSize",
+      "label": "Caption size (px)",
+      "kind": "number",
+      "default": 13,
+      "min": 11,
+      "max": 22,
+      "step": 1,
+      "group": "Typography"
+    },
+    {
+      "key": "copyInset",
+      "label": "Text padding (px)",
+      "kind": "number",
+      "default": 20,
+      "min": 4,
+      "max": 44,
+      "step": 1,
+      "group": "Typography"
+    },
+    {
+      "key": "showYear",
+      "label": "Show year on card",
+      "kind": "boolean",
+      "default": true,
+      "group": "Typography"
+    },
+    {
+      "key": "showTitle",
+      "label": "Show title",
+      "kind": "boolean",
+      "default": true,
+      "group": "Typography"
+    },
+    {
+      "key": "showCaption",
+      "label": "Show caption",
+      "kind": "boolean",
+      "group": "Typography",
+      "default": true
+    },
+    {
+      "key": "brightness",
+      "label": "Brightness (%)",
+      "kind": "number",
+      "default": 100,
+      "min": 40,
+      "max": 160,
+      "step": 1,
+      "group": "Images"
+    },
+    {
+      "key": "saturation",
+      "label": "Saturation (%)",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 180,
+      "step": 1,
+      "group": "Images"
+    },
+    {
+      "key": "contrast",
+      "label": "Contrast (%)",
+      "kind": "number",
+      "default": 100,
+      "min": 60,
+      "max": 160,
+      "step": 1,
+      "group": "Images"
+    },
+    {
+      "key": "scrim",
+      "label": "Text shading (%)",
+      "kind": "number",
+      "group": "Images",
+      "default": 55,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "gradientCoverage",
+      "label": "Shaded area (%)",
+      "kind": "number",
+      "default": 55,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "group": "Images"
+    },
+    {
+      "key": "veil",
+      "label": "Dim closed cards (%)",
+      "kind": "number",
+      "group": "Images",
+      "default": 55,
+      "min": 0,
+      "max": 90,
+      "step": 1
+    },
+    {
+      "key": "showRuler",
+      "label": "Show year ruler",
+      "kind": "boolean",
+      "group": "Year ruler",
+      "default": true
+    },
+    {
+      "key": "rulerPosition",
+      "label": "Ruler position",
+      "kind": "select",
+      "default": "below",
+      "options": [
+        {
+          "value": "below",
+          "label": "Below cards"
+        },
+        {
+          "value": "above",
+          "label": "Above cards"
+        }
+      ],
+      "group": "Year ruler"
+    },
+    {
+      "key": "rulerSpacing",
+      "label": "Year spacing (px)",
+      "kind": "number",
+      "group": "Year ruler",
+      "default": 96,
+      "min": 60,
+      "max": 150,
+      "step": 1
+    },
+    {
+      "key": "rulerGap",
+      "label": "Gap between cards and ruler (px)",
+      "kind": "number",
+      "default": 28,
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "group": "Year ruler"
+    },
+    {
+      "key": "tickSubdivisions",
+      "label": "Divisions per year interval",
+      "kind": "number",
+      "default": 4,
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "group": "Year ruler"
+    },
+    {
+      "key": "duration",
+      "label": "Scroll duration (ms)",
+      "kind": "number",
+      "group": "Scroll motion",
+      "default": 1100,
+      "min": 120,
+      "max": 2200,
+      "step": 1
+    },
+    {
+      "key": "parallax",
+      "label": "Image shift (%)",
+      "kind": "number",
+      "group": "Scroll motion",
+      "default": 6,
+      "min": 0,
+      "max": 18,
+      "step": 1
+    },
+    {
+      "key": "transitionSqueeze",
+      "label": "Card squeeze (%)",
+      "kind": "number",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "group": "Scroll motion"
+    },
+    {
+      "key": "entrance",
+      "label": "Entrance duration (ms)",
+      "kind": "number",
+      "group": "Entrance",
+      "default": 1100,
+      "min": 0,
+      "max": 1800,
+      "step": 1
+    },
+    {
+      "key": "entranceTravel",
+      "label": "Slide distance (px)",
+      "kind": "number",
+      "default": 56,
+      "min": 0,
+      "max": 128,
+      "step": 1,
+      "group": "Entrance"
+    },
+    {
+      "key": "stagger",
+      "label": "Delay between cards (ms)",
+      "kind": "number",
+      "group": "Entrance",
+      "default": 70,
+      "min": 0,
+      "max": 160,
+      "step": 1
+    },
+    {
+      "key": "openingItem",
+      "label": "Starting milestone",
+      "kind": "number",
+      "group": "Content",
+      "default": 1,
+      "min": 1,
+      "max": 16,
+      "step": 1
+    },
+    {
+      "key": "milestones",
+      "kind": "string-list",
+      "group": "Content",
+      "label": "Milestones",
+      "default": [
+        "{\"year\":\"2014\",\"title\":\"Low water\",\"caption\":\"\",\"artwork\":\"edition-1\",\"image\":\"\",\"alt\":\"A dark wooded headland reflected in pale winter water.\"}",
+        "{\"year\":\"2016\",\"title\":\"Thaw\",\"caption\":\"\",\"artwork\":\"edition-2\",\"image\":\"\",\"alt\":\"Yellow and rust-coloured trees reflected along a silvery shore.\"}",
+        "{\"year\":\"2018\",\"title\":\"Wind line\",\"caption\":\"\",\"artwork\":\"edition-3\",\"image\":\"\",\"alt\":\"A lone walker leans into the wind beneath an orange sky.\"}",
+        "{\"year\":\"2020\",\"title\":\"High summer\",\"caption\":\"\",\"artwork\":\"edition-4\",\"image\":\"\",\"alt\":\"Orange trees and dark evergreens reflected in deep teal water.\"}",
+        "{\"year\":\"2022\",\"title\":\"Rain crossing\",\"caption\":\"\",\"artwork\":\"edition-5\",\"image\":\"\",\"alt\":\"Two figures cross a rain-soaked shore beneath a dark cliff.\"}",
+        "{\"year\":\"2025\",\"title\":\"Last light\",\"caption\":\"\",\"artwork\":\"edition-6\",\"image\":\"\",\"alt\":\"A solitary figure faces the ember sunset across violet water.\"}"
+      ],
+      "minItems": 1,
+      "maxItems": 16,
+      "maxItemLength": 180000
+    }
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "assets": [
+    {
+      "path": "LICENSE",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen, MIT."
+      }
+    },
+    {
+      "path": "assets/OFL-Inter.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "license": "SIL Open Font License 1.1",
+        "attribution": "Inter project authors. See the accompanying OFL notice."
+      }
+    },
+    {
+      "path": "assets/inter-400-latin.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "license": "SIL Open Font License 1.1",
+        "attribution": "Inter project authors. See the accompanying OFL notice."
+      }
+    },
+    {
+      "path": "assets/inter-500-latin.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "license": "SIL Open Font License 1.1",
+        "attribution": "Inter project authors. See the accompanying OFL notice."
+      }
+    },
+    {
+      "path": "assets/edition-1.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Pigment Almanac. Original artwork generated for Arclen UI, November 2026."
+      }
+    },
+    {
+      "path": "assets/edition-2.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Pigment Almanac. Original artwork generated for Arclen UI, November 2026."
+      }
+    },
+    {
+      "path": "assets/edition-3.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Pigment Almanac. Original artwork generated for Arclen UI, November 2026."
+      }
+    },
+    {
+      "path": "assets/edition-4.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Pigment Almanac. Original artwork generated for Arclen UI, November 2026."
+      }
+    },
+    {
+      "path": "assets/edition-5.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Pigment Almanac. Original artwork generated for Arclen UI, November 2026."
+      }
+    },
+    {
+      "path": "assets/edition-6.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Pigment Almanac. Original artwork generated for Arclen UI, November 2026."
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Cards appear fully settled. Selecting a milestone moves directly to it.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Darkroom",
+      "settings": {
+        "ground": "#141414",
+        "ink": "#ffffff",
+        "muted": "#858583",
+        "rule": "#3e3e3c",
+        "marker": "#f1f0ec"
+      }
+    },
+    {
+      "name": "Newsprint",
+      "settings": {
+        "ground": "#faf8f3",
+        "ink": "#ffffff",
+        "muted": "#65615b",
+        "rule": "#b6afa3",
+        "marker": "#25211e"
+      }
+    },
+    {
+      "name": "Carbon blue",
+      "settings": {
+        "ground": "#141d2d",
+        "ink": "#ffffff",
+        "muted": "#9aaac0",
+        "rule": "#41516b",
+        "marker": "#ffc695"
+      }
+    }
+  ]
+}

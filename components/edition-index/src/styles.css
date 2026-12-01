@@ -1,0 +1,57 @@
+@font-face{font-family:"Edition Index Inter";src:url("../assets/inter-400-latin.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Edition Index Inter";src:url("../assets/inter-500-latin.woff2") format("woff2");font-style:normal;font-weight:500;font-display:swap}
+:where([data-arclen-ui="edition-index"]){height:min(100svh,900px)}
+.ei-scroll{position:relative;width:100%;height:100%;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;overflow-anchor:none;background:var(--ei-ground);color:var(--ei-ink);font:400 14px/1.4 "Edition Index Inter",Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;isolation:isolate;touch-action:pan-y pinch-zoom}
+.ei-scroll::-webkit-scrollbar{display:none}
+.ei-scroll *,.ei-scroll *::before,.ei-scroll *::after{box-sizing:border-box}
+.ei-stage{position:sticky;top:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:var(--ei-gap);overflow:hidden;container-type:inline-size}
+.ei-scroll [hidden]{display:none}
+.ei-track{position:relative;width:100%;height:var(--ei-height);flex:none}
+.ei-card,.ei-year{appearance:none;background:transparent;color:inherit;font:inherit;text-align:left;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ei-card{position:absolute;top:0;left:50%;width:var(--ei-width);height:100%;transform:translateX(var(--ei-left));clip-path:inset(var(--ei-y) var(--ei-x) round var(--ei-corner));outline:none}
+.ei-card:focus-visible .ei-enter::after{content:"";position:absolute;inset:2px;border:2px solid var(--ei-marker);border-radius:inherit;pointer-events:none}
+.ei-enter,.ei-image,.ei-veil{position:absolute;inset:0;display:block}
+.ei-enter{overflow:hidden;border-radius:var(--ei-radius);background:var(--ei-ground);isolation:isolate}
+.ei-image{width:114%;left:-7%;right:auto;transform:translateX(var(--ei-pan)) scale(var(--ei-zoom))}
+.ei-image img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(var(--ei-brightness)) saturate(var(--ei-saturation)) contrast(var(--ei-contrast));object-position:var(--ei-fx) var(--ei-fy);transform:scale(var(--ei-fz));transform-origin:var(--ei-fx) var(--ei-fy);pointer-events:none;user-select:none}
+@container(max-width:639px){
+  .ei-image img{object-position:var(--ei-mx) var(--ei-my);transform:scale(var(--ei-mz));transform-origin:var(--ei-mx) var(--ei-my)}
+}
+.ei-shade{position:absolute;bottom:0;left:0;width:100%;height:var(--ei-coverage);background:linear-gradient(to top,rgb(0 0 0 / var(--ei-scrim)),transparent);opacity:var(--ei-shade)}
+.ei-veil{background:var(--ei-ground);opacity:var(--ei-veil)}
+.ei-copy{text-align:var(--ei-align);position:absolute;left:var(--ei-pad);bottom:calc(var(--ei-pad) - 2px);width:calc((100% - 2 * var(--ei-pad))/var(--ei-scale));transform:scale(var(--ei-scale));transform-origin:bottom left;overflow-wrap:anywhere;opacity:var(--ei-show);pointer-events:none}
+.ei-scroll[data-copy-position="top"] .ei-copy{top:calc(var(--ei-pad) - 2px);bottom:auto;transform-origin:top left}
+.ei-scroll[data-copy-position="top"] .ei-shade{top:0;bottom:auto;transform:rotate(180deg)}
+.ei-copy span{display:block}
+.ei-date[hidden]+.ei-title,.ei-date[hidden]+.ei-title[hidden]+.ei-caption{margin-top:0}
+.ei-date{font-size:var(--ei-year-size);line-height:1;letter-spacing:-.03em;font-weight:500;transform:translateY(calc((1 - var(--ei-show))*22px))}
+.ei-title{margin-top:6px;font-size:var(--ei-title-size);line-height:1.3;letter-spacing:-.01em;font-weight:500;transform:translateY(calc((1 - var(--ei-show))*30px))}
+.ei-caption{margin-top:4px;font-size:var(--ei-caption-size);line-height:1.5;opacity:.78;transform:translateY(calc((1 - var(--ei-show))*38px))}
+.ei-ruler{position:relative;align-self:center;width:min(100%,calc(7 * var(--ei-step)));height:46px;flex:none;overflow:hidden;color:var(--ei-muted);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ei-ticks{position:absolute;left:50%;top:0;bottom:0;display:flex;align-items:stretch;transform:translateX(calc((-.5 - var(--ei-progress))*var(--ei-step)))}
+.ei-year{position:relative;flex:none;width:var(--ei-step);height:46px;display:grid;justify-items:center;align-items:start;padding-top:20px;color:var(--ei-muted);font-size:12px;font-variant-numeric:tabular-nums;font-weight:500;line-height:18px;white-space:nowrap}
+.ei-year span{max-width:95%;padding:0 6px;overflow:hidden;text-overflow:ellipsis;border-radius:4px}
+.ei-year::before{content:"";position:absolute;top:2px;left:50%;width:1px;height:10px;background:currentColor}
+.ei-year:not(:last-child)::after{content:"";position:absolute;top:2px;left:50%;width:100%;height:5px;pointer-events:none;border-top:1px solid var(--ei-rule);background:repeating-linear-gradient(to right,transparent 0 calc(var(--ei-step)/var(--ei-divisions) - 1px),var(--ei-rule) 0 calc(var(--ei-step)/var(--ei-divisions)))}
+.ei-year[aria-current="step"]{color:var(--ei-marker)}
+.ei-year[aria-current="step"] span{background:color-mix(in srgb,var(--ei-marker) 12%,var(--ei-ground))}
+.ei-year:focus-visible{outline:none}
+.ei-year:focus-visible span{outline:2px solid var(--ei-marker);outline-offset:1px}
+@media(hover:hover){.ei-year:hover{color:var(--ei-ink)}}
+.ei-marker{position:absolute;top:0;left:50%;width:3px;height:16px;border-radius:2px;background:var(--ei-marker);transform:translateX(-50%);pointer-events:none}
+.ei-scroll[data-ruler-position="above"] .ei-ruler{order:-1}
+.ei-scroll[data-ruler-position="above"] .ei-year{align-items:end;padding:0 0 20px}
+.ei-scroll[data-ruler-position="above"] .ei-year::before,.ei-scroll[data-ruler-position="above"] .ei-year::after{top:auto;bottom:2px}
+.ei-scroll[data-ruler-position="above"] .ei-year::after{border-top:0;border-bottom:1px solid var(--ei-rule)}
+.ei-scroll[data-ruler-position="above"] .ei-marker{top:auto;bottom:0}
+.ei-entrance .ei-enter{animation:ei-body-in var(--ei-entrance) cubic-bezier(.16,1,.3,1) calc(var(--ei-i)*var(--ei-stagger)) backwards,ei-body-fade var(--ei-fade) ease calc(var(--ei-i)*var(--ei-stagger)) backwards}
+.ei-entrance .ei-ruler{animation:ei-body-fade calc(var(--ei-entrance)*.8182) ease calc(var(--ei-entrance)*.4091) backwards}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference){
+  .ei-pending .ei-enter,.ei-pending .ei-ruler{visibility:hidden}
+}
+.ei-stage[data-paused="true"] :is(.ei-ruler,.ei-enter){animation-play-state:paused}
+@keyframes ei-body-in{from{transform:translateY(min(var(--ei-travel),42%))}to{transform:translateY(0)}}
+@keyframes ei-body-fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  .ei-entrance .ei-enter,.ei-entrance .ei-ruler{animation:none}
+}

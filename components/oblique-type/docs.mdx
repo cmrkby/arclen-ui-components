@@ -1,0 +1,23 @@
+# Oblique Type
+
+Scroll the paragraph into view to light the words along a diagonal. Scroll back to dim them. Each word stays in its typeset position as its ink changes.
+
+## Use
+
+Give the component a height for its scroll viewport. Visitors can swipe, use a wheel, or focus the paragraph region and use the keyboard. The React component accepts the same settings as Customize.
+
+A reveal angle of 0° reads left to right. At 45° the light travels down and right. Larger word overlap values brighten more words together. Adjust the unlit opacity separately from the two ink colors.
+
+Reduced motion shows the words at full contrast. The paragraph is exposed as one continuous passage to screen readers.
+
+## Typography and layout
+
+Enter a line break to start a new line and a blank line to separate passages. Choose Geist, a system serif or a system monospace. Letter case changes the display while the accessible passage keeps the original wording. Desktop and phone sizes are independent. Word spacing is a percentage of the current type size.
+
+Paragraph position places the text block within its gutter. Alignment sets the lines inside the block. A side padding of zero uses the responsive gutter. A phone opening position of −1 follows the desktop opening position.
+
+## Ink and scroll
+
+Gradient ink samples a color for each word using its position on the page. The two ink colors and the gradient angle define the settled appearance. The reveal angle controls when those words light up. Reading order and reverse reading order follow the sequence of words across line breaks.
+
+Start sets the viewport height at which the top of the passage begins to reveal. Finish sets where the bottom of the passage reaches full ink. The scroll area adapts to the finish setting. Word fade adjusts the brightness curve within each word’s turn.

@@ -1,0 +1,407 @@
+{
+  "id": "wet-proof",
+  "version": "1.0.0",
+  "name": "Wet Proof Text",
+  "tier": "free",
+  "category": "Typography",
+  "description": "A serif headline dries one word at a time. Touch a word to draw the ink out again.",
+  "keywords": [
+    "type",
+    "ink",
+    "word reveal",
+    "print"
+  ],
+  "settings": [
+    {
+      "key": "headline",
+      "label": "Headline",
+      "kind": "text",
+      "default": "Each drop leaves a trace.",
+      "group": "Copy",
+      "maxLength": 180
+    },
+    {
+      "key": "showCaption",
+      "label": "Show caption",
+      "kind": "boolean",
+      "default": true,
+      "group": "Copy"
+    },
+    {
+      "key": "caption",
+      "label": "Caption",
+      "kind": "text",
+      "default": "Touch a word to wet the ink.",
+      "group": "Copy",
+      "maxLength": 100
+    },
+    {
+      "key": "face",
+      "label": "Typeface",
+      "kind": "select",
+      "default": "geist-serif",
+      "options": [
+        {
+          "value": "geist-serif",
+          "label": "Geist Serif"
+        },
+        {
+          "value": "serif",
+          "label": "Noto Serif"
+        },
+        {
+          "value": "sans",
+          "label": "DM Sans"
+        }
+      ],
+      "group": "Typography"
+    },
+    {
+      "key": "alignment",
+      "label": "Alignment",
+      "kind": "select",
+      "default": "center",
+      "options": [
+        "left",
+        "center",
+        "right"
+      ],
+      "group": "Typography"
+    },
+    {
+      "key": "scale",
+      "label": "Type scale (%)",
+      "kind": "number",
+      "default": 100,
+      "min": 65,
+      "max": 145,
+      "step": 1,
+      "group": "Typography"
+    },
+    {
+      "key": "tracking",
+      "label": "Tracking (em)",
+      "kind": "number",
+      "default": -0.03,
+      "min": -0.08,
+      "max": 0.12,
+      "step": 0.01,
+      "group": "Typography"
+    },
+    {
+      "key": "lineHeight",
+      "label": "Line height (%)",
+      "kind": "number",
+      "default": 105,
+      "min": 80,
+      "max": 180,
+      "step": 1,
+      "group": "Typography"
+    },
+    {
+      "key": "wordGap",
+      "label": "Word spacing (em)",
+      "kind": "number",
+      "default": 0.24,
+      "min": 0.05,
+      "max": 1,
+      "step": 0.01,
+      "group": "Typography"
+    },
+    {
+      "key": "inset",
+      "label": "Side inset (px)",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 180,
+      "step": 1,
+      "group": "Layout"
+    },
+    {
+      "key": "captionGap",
+      "label": "Caption gap (px)",
+      "kind": "number",
+      "default": 62,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "group": "Layout"
+    },
+    {
+      "key": "captionSize",
+      "label": "Caption size (px)",
+      "kind": "number",
+      "default": 24,
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "group": "Layout"
+    },
+    {
+      "key": "captionOpacity",
+      "label": "Caption opacity (%)",
+      "kind": "number",
+      "default": 55,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "group": "Layout"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "kind": "color",
+      "default": "#ffffff",
+      "group": "Palette"
+    },
+    {
+      "key": "ink",
+      "label": "Ink",
+      "kind": "color",
+      "default": "#111111",
+      "group": "Palette"
+    },
+    {
+      "key": "strength",
+      "label": "Bleed strength",
+      "kind": "number",
+      "default": 1,
+      "min": 0.2,
+      "max": 1.6,
+      "step": 0.1,
+      "group": "Ink"
+    },
+    {
+      "key": "softness",
+      "label": "Wet ink softness (%)",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 160,
+      "step": 1,
+      "group": "Ink"
+    },
+    {
+      "key": "breakup",
+      "label": "Edge distortion (%)",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 180,
+      "step": 1,
+      "group": "Ink"
+    },
+    {
+      "key": "respond",
+      "label": "Re-wet on interaction",
+      "kind": "boolean",
+      "default": true,
+      "group": "Ink"
+    },
+    {
+      "key": "fibre",
+      "label": "Paper grain",
+      "kind": "number",
+      "default": 9,
+      "min": 2,
+      "max": 24,
+      "step": 1,
+      "group": "Ink"
+    },
+    {
+      "key": "rewetTime",
+      "label": "Re-wet time (ms)",
+      "kind": "number",
+      "default": 1100,
+      "min": 200,
+      "max": 3000,
+      "step": 50,
+      "group": "Ink"
+    },
+    {
+      "key": "rewetStrength",
+      "label": "Re-wet intensity (%)",
+      "kind": "number",
+      "default": 55,
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "group": "Ink"
+    },
+    {
+      "key": "dryTime",
+      "label": "Drying time (ms)",
+      "kind": "number",
+      "default": 1600,
+      "min": 400,
+      "max": 3200,
+      "step": 50,
+      "group": "Playback"
+    },
+    {
+      "key": "stagger",
+      "label": "Word stagger (ms)",
+      "kind": "number",
+      "default": 140,
+      "min": 0,
+      "max": 400,
+      "step": 10,
+      "group": "Playback"
+    },
+    {
+      "key": "playback",
+      "label": "Playback",
+      "kind": "select",
+      "default": "once",
+      "group": "Playback",
+      "options": [
+        "once",
+        "loop",
+        "still"
+      ]
+    },
+    {
+      "key": "order",
+      "label": "Reveal order",
+      "kind": "select",
+      "default": "forward",
+      "options": [
+        "forward",
+        "reverse",
+        "together"
+      ],
+      "group": "Playback"
+    },
+    {
+      "key": "delay",
+      "label": "Start delay (ms)",
+      "kind": "number",
+      "default": 200,
+      "min": 0,
+      "max": 1800,
+      "step": 25,
+      "group": "Playback"
+    },
+    {
+      "key": "hold",
+      "label": "Loop hold (ms)",
+      "kind": "number",
+      "default": 2300,
+      "min": 300,
+      "max": 6000,
+      "step": 50,
+      "group": "Playback"
+    }
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "assets": [
+    {
+      "path": "LICENSE",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen, MIT."
+      }
+    },
+    {
+      "path": "assets/DM-Sans-OFL.txt",
+      "rights": {
+        "kind": "licensed",
+        "license": "SIL Open Font License 1.1",
+        "attribution": "DM Sans project authors. See the included OFL notice."
+      }
+    },
+    {
+      "path": "assets/Noto-Serif-OFL.txt",
+      "rights": {
+        "kind": "licensed",
+        "license": "SIL Open Font License 1.1",
+        "attribution": "Noto Serif project authors. See the included OFL notice."
+      }
+    },
+    {
+      "path": "assets/noto-serif.woff2",
+      "rights": {
+        "kind": "licensed",
+        "license": "SIL Open Font License 1.1",
+        "attribution": "Noto Serif project authors. See the included OFL notice."
+      }
+    },
+    {
+      "path": "assets/dm-sans.woff2",
+      "rights": {
+        "kind": "licensed",
+        "license": "SIL Open Font License 1.1",
+        "attribution": "DM Sans project authors. See the included OFL notice."
+      }
+    },
+    {
+      "path": "assets/geist-serif-regular.woff2",
+      "rights": {
+        "kind": "licensed",
+        "license": "SIL Open Font License 1.1",
+        "attribution": "Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)"
+      }
+    },
+    {
+      "path": "assets/OFL-Geist-Serif.txt",
+      "rights": {
+        "kind": "licensed",
+        "license": "SIL Open Font License 1.1",
+        "attribution": "Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)"
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Immediately displays the settled composition.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Carbon",
+      "settings": {
+        "face": "geist-serif"
+      }
+    },
+    {
+      "name": "Carbon night",
+      "settings": {
+        "face": "geist-serif",
+        "paper": "#191817",
+        "ink": "#f3ede3"
+      }
+    },
+    {
+      "name": "Wine on cream",
+      "settings": {
+        "paper": "#f7f0dc",
+        "ink": "#64223b",
+        "face": "geist-serif"
+      }
+    },
+    {
+      "name": "Cobalt broadside",
+      "settings": {
+        "face": "geist-serif",
+        "alignment": "left",
+        "scale": 116,
+        "tracking": -0.06,
+        "paper": "#f1eee3",
+        "ink": "#1939a8",
+        "inset": 48,
+        "captionGap": 30,
+        "fibre": 15,
+        "strength": 1.2,
+        "order": "reverse",
+        "stagger": 100,
+        "rewetTime": 1500
+      }
+    }
+  ]
+}

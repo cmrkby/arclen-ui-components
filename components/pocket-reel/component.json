@@ -1,0 +1,487 @@
+{
+  "id": "pocket-reel",
+  "name": "Pocket Reel",
+  "version": "1.0.0",
+  "tier": "free",
+  "category": "Components",
+  "description": "A pocket-sized photo gallery with a polished handset and a ring of photographs you can drag through.",
+  "keywords": [
+    "gallery",
+    "carousel",
+    "phone",
+    "video"
+  ],
+  "settings": [
+    {
+      "key": "items",
+      "label": "Slides",
+      "kind": "string-list",
+      "default": [
+        "{\"title\":\"Salt Air\",\"alt\":\"A figure in a charcoal raincoat faces the fog over a salt marsh.\",\"type\":\"image\",\"artwork\":\"slide-1\",\"src\":\"\"}",
+        "{\"title\":\"Switchback\",\"type\":\"image\",\"alt\":\"A red maple stands over a winding road through misty cedars.\",\"artwork\":\"slide-2\",\"src\":\"\"}",
+        "{\"title\":\"Tidal Line\",\"type\":\"image\",\"alt\":\"A red train rounds a curved viaduct above dark seawater.\",\"artwork\":\"slide-3\",\"src\":\"\"}",
+        "{\"title\":\"Red Meridian\",\"alt\":\"A vermilion sun hangs above harbor cranes and a ferry wake.\",\"type\":\"image\",\"artwork\":\"slide-4\",\"src\":\"\"}",
+        "{\"title\":\"Ember Tide\",\"alt\":\"An astronaut in an ivory suit stands on wet volcanic sand facing an ember-lit ridge.\",\"type\":\"image\",\"artwork\":\"slide-5\",\"src\":\"\"}",
+        "{\"title\":\"Ash Ridge\",\"alt\":\"Low cloud crosses a volcanic ridge above red shrubs.\",\"type\":\"image\",\"artwork\":\"slide-6\",\"src\":\"\"}",
+        "{\"title\":\"Wind Signal\",\"alt\":\"A lone figure holds a red signal pennant on a breakwater.\",\"type\":\"image\",\"artwork\":\"slide-7\",\"src\":\"\"}",
+        "{\"title\":\"Last Light\",\"alt\":\"Copper sunset shows through the spruce trunks across an inlet.\",\"type\":\"image\",\"artwork\":\"slide-8\",\"src\":\"\"}"
+      ],
+      "group": "Content",
+      "minItems": 1,
+      "maxItems": 16,
+      "maxItemLength": 3145728
+    },
+    {
+      "key": "openingItem",
+      "label": "Opening slide",
+      "kind": "number",
+      "default": 1,
+      "group": "Content",
+      "min": 1,
+      "max": 16,
+      "step": 1
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "kind": "color",
+      "default": "#ffffff",
+      "group": "Palette"
+    },
+    {
+      "key": "belly",
+      "label": "Ambient halo",
+      "kind": "color",
+      "default": "#aab4d2",
+      "group": "Palette"
+    },
+    {
+      "key": "frame",
+      "label": "Metal band",
+      "kind": "color",
+      "default": "#131925",
+      "group": "Palette"
+    },
+    {
+      "key": "highlight",
+      "label": "Polished edge",
+      "kind": "color",
+      "default": "#526079",
+      "group": "Palette"
+    },
+    {
+      "key": "bezel",
+      "label": "Glass bezel",
+      "kind": "color",
+      "default": "#050506",
+      "group": "Palette"
+    },
+    {
+      "key": "shellFinish",
+      "kind": "select",
+      "label": "Handset finish",
+      "group": "Handset",
+      "default": "mist-blue",
+      "options": [
+        {
+          "value": "mist-blue",
+          "label": "Mist Blue"
+        },
+        {
+          "value": "cosmic-orange",
+          "label": "Cosmic Orange"
+        },
+        {
+          "value": "cloud-white",
+          "label": "Cloud White"
+        },
+        {
+          "value": "metal",
+          "label": "Adjustable metal"
+        }
+      ]
+    },
+    {
+      "key": "shellImage",
+      "kind": "image",
+      "label": "Shell overlay",
+      "group": "Handset",
+      "default": "",
+      "maxLength": 3145728,
+      "description": "Upload a portrait PNG or WebP with a transparent screen."
+    },
+    {
+      "key": "deviceSize",
+      "label": "Handset size (%)",
+      "kind": "number",
+      "default": 82,
+      "group": "Handset",
+      "min": 50,
+      "max": 96,
+      "step": 1
+    },
+    {
+      "key": "bezelWidth",
+      "label": "Screen inset (%)",
+      "kind": "number",
+      "default": 5,
+      "group": "Handset",
+      "min": 3,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "key": "glare",
+      "label": "Glass reflection",
+      "kind": "boolean",
+      "default": false,
+      "group": "Handset"
+    },
+    {
+      "key": "island",
+      "label": "Camera island",
+      "kind": "boolean",
+      "default": true,
+      "group": "Handset"
+    },
+    {
+      "key": "homeBar",
+      "label": "Home indicator",
+      "kind": "boolean",
+      "default": true,
+      "group": "Handset"
+    },
+    {
+      "key": "cardWidth",
+      "label": "Side card width (%)",
+      "kind": "number",
+      "default": 80,
+      "group": "Card stack",
+      "min": 40,
+      "max": 120,
+      "step": 1
+    },
+    {
+      "key": "cardHeight",
+      "label": "Side card height (%)",
+      "kind": "number",
+      "default": 80,
+      "group": "Card stack",
+      "min": 40,
+      "max": 105,
+      "step": 1
+    },
+    {
+      "key": "radius",
+      "label": "Side card radius (px)",
+      "kind": "number",
+      "default": 22,
+      "group": "Card stack",
+      "min": 0,
+      "max": 50,
+      "step": 1
+    },
+    {
+      "key": "span",
+      "label": "Cards per side",
+      "kind": "number",
+      "default": 3,
+      "group": "Card stack",
+      "min": 1,
+      "max": 6,
+      "step": 1
+    },
+    {
+      "key": "overlap",
+      "label": "Card overlap (%)",
+      "kind": "number",
+      "default": 12,
+      "group": "Card stack",
+      "min": -30,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "key": "depth",
+      "label": "Scale loss per card (%)",
+      "kind": "number",
+      "default": 8,
+      "group": "Card stack",
+      "min": 0,
+      "max": 18,
+      "step": 1
+    },
+    {
+      "key": "shade",
+      "label": "Outer card shade (%)",
+      "kind": "number",
+      "default": 45,
+      "group": "Card stack",
+      "min": 0,
+      "max": 95,
+      "step": 1
+    },
+    {
+      "key": "edgeFade",
+      "label": "Fade outer edges",
+      "kind": "boolean",
+      "default": true,
+      "group": "Card stack"
+    },
+    {
+      "key": "grid",
+      "label": "Dot grid",
+      "kind": "boolean",
+      "default": false,
+      "group": "Backdrop"
+    },
+    {
+      "key": "halo",
+      "label": "Halo strength (%)",
+      "kind": "number",
+      "default": 0,
+      "group": "Backdrop",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "autoplay",
+      "label": "Automatic advance",
+      "kind": "boolean",
+      "default": false,
+      "group": "Playback"
+    },
+    {
+      "key": "interval",
+      "label": "Hold after settling (ms)",
+      "kind": "number",
+      "default": 3200,
+      "group": "Playback",
+      "min": 700,
+      "max": 20000,
+      "step": 1
+    },
+    {
+      "key": "pauseOnHover",
+      "label": "Pause on hover or focus",
+      "kind": "boolean",
+      "default": true,
+      "group": "Playback"
+    },
+    {
+      "key": "sideVideos",
+      "label": "Play side card videos",
+      "kind": "boolean",
+      "default": true,
+      "group": "Playback"
+    },
+    {
+      "key": "entrance",
+      "label": "Fan out on entry",
+      "kind": "boolean",
+      "default": true,
+      "group": "Motion"
+    },
+    {
+      "key": "entranceTime",
+      "label": "Fan-out duration (ms)",
+      "kind": "number",
+      "default": 1050,
+      "group": "Motion",
+      "min": 100,
+      "max": 2500,
+      "step": 1
+    },
+    {
+      "key": "stagger",
+      "label": "Pair delay (ms)",
+      "kind": "number",
+      "default": 85,
+      "group": "Motion",
+      "min": 0,
+      "max": 240,
+      "step": 1
+    },
+    {
+      "key": "stiffness",
+      "label": "Spring stiffness",
+      "kind": "number",
+      "default": 110,
+      "group": "Motion",
+      "min": 45,
+      "max": 360,
+      "step": 1
+    },
+    {
+      "key": "lean",
+      "label": "Turn lean (°)",
+      "kind": "number",
+      "default": 6,
+      "group": "Motion",
+      "min": 0,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "key": "wipe",
+      "label": "Screen transition",
+      "kind": "select",
+      "default": "liquid",
+      "group": "Motion",
+      "options": [
+        {
+          "label": "Liquid iris",
+          "value": "liquid"
+        },
+        {
+          "label": "Clean iris",
+          "value": "circle"
+        },
+        {
+          "label": "Crossfade",
+          "value": "fade"
+        }
+      ]
+    },
+    {
+      "key": "wheel",
+      "label": "Scroll navigation",
+      "kind": "select",
+      "default": "both",
+      "group": "Navigation",
+      "options": [
+        {
+          "label": "Both axes",
+          "value": "both"
+        },
+        {
+          "label": "Horizontal only",
+          "value": "horizontal"
+        },
+        {
+          "label": "Off",
+          "value": "off"
+        }
+      ]
+    },
+    {
+      "key": "showControls",
+      "label": "Show arrows",
+      "kind": "boolean",
+      "default": true,
+      "group": "Navigation"
+    }
+  ],
+  "assets": [
+    {
+      "path": "assets/slide-1.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI"
+      }
+    },
+    {
+      "path": "assets/slide-2.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI"
+      }
+    },
+    {
+      "path": "assets/slide-3.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI"
+      }
+    },
+    {
+      "path": "assets/slide-4.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI"
+      }
+    },
+    {
+      "path": "assets/slide-5.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI"
+      }
+    },
+    {
+      "path": "assets/slide-6.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI"
+      }
+    },
+    {
+      "path": "assets/slide-7.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI"
+      }
+    },
+    {
+      "path": "assets/slide-8.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI"
+      }
+    }
+  ],
+  "dependencies": {},
+  "poster": "poster.webp",
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "motion": {
+    "reducedMotion": "Show a settled stack with immediate manual navigation and still video frames.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Ink studio",
+      "settings": {
+        "ground": "#ffffff",
+        "belly": "#aab4d2",
+        "frame": "#131925",
+        "highlight": "#526079",
+        "bezel": "#050506"
+      }
+    },
+    {
+      "name": "Silver print",
+      "settings": {
+        "ground": "#efede8",
+        "belly": "#b0a79b",
+        "frame": "#87898d",
+        "highlight": "#f1f3f5",
+        "bezel": "#202124",
+        "shellFinish": "metal"
+      }
+    },
+    {
+      "name": "Midnight",
+      "settings": {
+        "ground": "#0f0f0f",
+        "belly": "#766695",
+        "frame": "#27222f",
+        "highlight": "#a199b6",
+        "bezel": "#060507",
+        "shellFinish": "metal"
+      }
+    }
+  ]
+}

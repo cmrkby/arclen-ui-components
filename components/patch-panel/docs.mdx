@@ -1,0 +1,17 @@
+# Patch Panel
+
+Perplexity, ChatGPT, Grok, Claude, Google Gemini, Qwen, DeepSeek and Mistral send short signals into a central hub. The first layout uses branching connections. The second arranges the terminals in two columns and reduces the badges to 85 percent of their opening size. Both switches work with touch, Enter or Space.
+
+## Customize
+
+The Arclen UI starting look uses the Arclen mark on charcoal. Each pulse changes from ember to violet as it approaches the hub. Choose a starting look, then adjust the background, badge surface, symbols, connection lines, moving signals and rings independently. Upload PNG, JPEG, WebP or GIF artwork for the hub or any terminal. Clear an upload to restore its default mark.
+
+Centered crop preserves the scale of the diagram on narrow screens. Fit to width brings every terminal into view. Give the host a height to vertically center the diagram and its controls. You can rename or hide the layout switch.
+
+The two Artwork size sliders scale the centre logo and outer logos independently inside their badges. At 100%, the Arclen mark keeps its smaller default size.
+
+Signal direction defaults to Toward hub. Away from hub reverses each route, and Both ways sends pulses in both directions on every connection. Signal speed sets how quickly each pulse travels. Stagger sets the delay between adjacent routes. The two hub rings share a cycle with a half-period offset. Motion pauses outside the viewport and while the page is hidden. Reduced motion keeps the diagram still and switches layouts immediately.
+
+## Installation
+
+Use the named React export `PatchPanel`, the `Component` alias or the standalone HTML bundle. React accepts settings as props plus `className`, `style` and `paused`. For a plain DOM host, call `mount(host, settings)` and destroy the returned controller when you remove the component.
