@@ -1,0 +1,846 @@
+{
+  "id": "meniscus-links",
+  "name": "Meniscus Links",
+  "version": "1.0.0",
+  "description": "Clear and frosted glass links with a refracting rim and a highlight that follows the pointer.",
+  "settings": [
+    {
+      "key": "composition",
+      "label": "Show links",
+      "kind": "select",
+      "default": "pair",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "pair",
+          "label": "Both links"
+        },
+        {
+          "value": "clear",
+          "label": "Clear only"
+        },
+        {
+          "value": "frosted",
+          "label": "Frosted only"
+        }
+      ]
+    },
+    {
+      "key": "layout",
+      "label": "Direction",
+      "kind": "select",
+      "default": "column",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "column",
+          "label": "Vertical"
+        },
+        {
+          "value": "row",
+          "label": "Horizontal"
+        }
+      ]
+    },
+    {
+      "key": "clearLabel",
+      "label": "Clear label",
+      "kind": "text",
+      "default": "Click me",
+      "group": "Content"
+    },
+    {
+      "key": "clearHref",
+      "label": "Clear destination",
+      "kind": "text",
+      "default": "/",
+      "group": "Content"
+    },
+    {
+      "key": "frostLabel",
+      "label": "Frosted label",
+      "kind": "text",
+      "default": "Hover me",
+      "group": "Content"
+    },
+    {
+      "key": "frostHref",
+      "label": "Frosted destination",
+      "kind": "text",
+      "default": "/",
+      "group": "Content"
+    },
+    {
+      "key": "newTab",
+      "label": "Open in a new tab",
+      "kind": "boolean",
+      "default": true,
+      "group": "Content"
+    },
+    {
+      "key": "icon",
+      "label": "Icon",
+      "kind": "select",
+      "default": "chevron",
+      "group": "Typography",
+      "options": [
+        {
+          "value": "chevron",
+          "label": "Chevron"
+        },
+        {
+          "value": "arrow",
+          "label": "Arrow"
+        },
+        {
+          "value": "external",
+          "label": "External arrow"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "key": "stageStyle",
+      "label": "Backdrop",
+      "kind": "select",
+      "default": "grain",
+      "group": "Backdrop",
+      "options": [
+        {
+          "value": "dots",
+          "label": "Dot grid"
+        },
+        {
+          "value": "grain",
+          "label": "Fine paper grain"
+        },
+        {
+          "value": "plain",
+          "label": "Soft gradient"
+        },
+        {
+          "value": "transparent",
+          "label": "Transparent"
+        }
+      ]
+    },
+    {
+      "key": "ground",
+      "label": "Ground light",
+      "kind": "color",
+      "default": "#dedfe1",
+      "group": "Palette"
+    },
+    {
+      "key": "groundEnd",
+      "label": "Ground shade",
+      "kind": "color",
+      "default": "#b5b7bb",
+      "group": "Palette"
+    },
+    {
+      "key": "dot",
+      "label": "Dots",
+      "kind": "color",
+      "default": "#52565c",
+      "group": "Palette"
+    },
+    {
+      "key": "ink",
+      "label": "Label",
+      "kind": "color",
+      "default": "#26282d",
+      "group": "Palette"
+    },
+    {
+      "key": "glass",
+      "label": "Glass tint",
+      "kind": "color",
+      "default": "#ffffff",
+      "group": "Palette"
+    },
+    {
+      "key": "glint",
+      "label": "Rim light",
+      "kind": "color",
+      "default": "#ffffff",
+      "group": "Palette"
+    },
+    {
+      "key": "gap",
+      "label": "Link gap (px)",
+      "kind": "number",
+      "default": 60,
+      "group": "Layout",
+      "min": 0,
+      "max": 120,
+      "step": 1
+    },
+    {
+      "key": "width",
+      "label": "Width (px)",
+      "kind": "number",
+      "default": 244,
+      "group": "Geometry",
+      "min": 100,
+      "max": 420,
+      "step": 1
+    },
+    {
+      "key": "height",
+      "label": "Height (px)",
+      "kind": "number",
+      "default": 72,
+      "group": "Geometry",
+      "min": 44,
+      "max": 112,
+      "step": 1
+    },
+    {
+      "key": "radius",
+      "label": "Corners (px)",
+      "kind": "number",
+      "default": 80,
+      "group": "Geometry",
+      "min": 4,
+      "max": 120,
+      "step": 1
+    },
+    {
+      "key": "size",
+      "label": "Label size (px)",
+      "kind": "number",
+      "default": 18,
+      "group": "Typography",
+      "min": 12,
+      "max": 30,
+      "step": 1
+    },
+    {
+      "key": "weight",
+      "label": "Label weight",
+      "kind": "number",
+      "default": 600,
+      "group": "Typography",
+      "min": 400,
+      "max": 800,
+      "step": 50
+    },
+    {
+      "key": "iconSize",
+      "label": "Icon size (px)",
+      "kind": "number",
+      "default": 18,
+      "group": "Typography",
+      "min": 12,
+      "max": 32,
+      "step": 1
+    },
+    {
+      "key": "dotSpacing",
+      "label": "Dot spacing (px)",
+      "kind": "number",
+      "default": 36,
+      "group": "Backdrop",
+      "min": 12,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "key": "dotOpacity",
+      "label": "Dot opacity (%)",
+      "kind": "number",
+      "default": 22,
+      "group": "Backdrop",
+      "min": 0,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "key": "grainSize",
+      "label": "Grain size",
+      "kind": "number",
+      "default": 1.5,
+      "min": 0.5,
+      "max": 6,
+      "step": 0.25,
+      "group": "Backdrop"
+    },
+    {
+      "key": "grainStrength",
+      "label": "Grain strength (%)",
+      "kind": "number",
+      "default": 25,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "group": "Backdrop"
+    },
+    {
+      "key": "clearBlur",
+      "label": "Clear blur (px)",
+      "kind": "number",
+      "default": 2.5,
+      "group": "Glass",
+      "min": 0,
+      "max": 12,
+      "step": 0.1
+    },
+    {
+      "key": "frostBlur",
+      "label": "Frosted blur (px)",
+      "kind": "number",
+      "default": 11.5,
+      "group": "Glass",
+      "min": 0,
+      "max": 25,
+      "step": 0.1
+    },
+    {
+      "key": "frostTint",
+      "label": "Frosted tint (%)",
+      "kind": "number",
+      "default": 30,
+      "group": "Glass",
+      "min": 0,
+      "max": 85,
+      "step": 1
+    },
+    {
+      "key": "refraction",
+      "label": "Edge refraction (%)",
+      "kind": "number",
+      "default": 65,
+      "group": "Glass",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "shoulder",
+      "label": "Shoulder width (px)",
+      "kind": "number",
+      "default": 10,
+      "group": "Glass",
+      "min": 2,
+      "max": 22,
+      "step": 1
+    },
+    {
+      "key": "lightFollow",
+      "label": "Light tracking (%)",
+      "kind": "number",
+      "default": 75,
+      "group": "Motion",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "tilt",
+      "label": "Pointer tilt (\u00b0)",
+      "kind": "number",
+      "default": 0.75,
+      "group": "Motion",
+      "min": 0,
+      "max": 12,
+      "step": 0.05
+    },
+    {
+      "key": "press",
+      "label": "Press depth (px)",
+      "kind": "number",
+      "default": 1.8,
+      "group": "Motion",
+      "min": 0,
+      "max": 6,
+      "step": 0.1
+    },
+    {
+      "key": "clearIcon",
+      "label": "Clear icon",
+      "kind": "select",
+      "default": "inherit",
+      "group": "Content",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Use shared icon"
+        },
+        {
+          "value": "chevron",
+          "label": "Chevron"
+        },
+        {
+          "value": "arrow",
+          "label": "Arrow"
+        },
+        {
+          "value": "external",
+          "label": "External arrow"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "key": "clearTarget",
+      "label": "Clear destination tab",
+      "kind": "select",
+      "default": "inherit",
+      "group": "Content",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Use shared target"
+        },
+        {
+          "value": "same",
+          "label": "Same tab"
+        },
+        {
+          "value": "new",
+          "label": "New tab"
+        }
+      ]
+    },
+    {
+      "key": "frostIcon",
+      "label": "Frosted icon",
+      "kind": "select",
+      "default": "inherit",
+      "group": "Content",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Use shared icon"
+        },
+        {
+          "value": "chevron",
+          "label": "Chevron"
+        },
+        {
+          "value": "arrow",
+          "label": "Arrow"
+        },
+        {
+          "value": "external",
+          "label": "External arrow"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "key": "frostTarget",
+      "label": "Frosted destination tab",
+      "kind": "select",
+      "default": "inherit",
+      "group": "Content",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Use shared target"
+        },
+        {
+          "value": "same",
+          "label": "Same tab"
+        },
+        {
+          "value": "new",
+          "label": "New tab"
+        }
+      ]
+    },
+    {
+      "key": "iconPosition",
+      "label": "Icon position",
+      "kind": "select",
+      "default": "right",
+      "group": "Typography",
+      "options": [
+        {
+          "value": "left",
+          "label": "Before label"
+        },
+        {
+          "value": "right",
+          "label": "After label"
+        }
+      ]
+    },
+    {
+      "key": "mobileLayout",
+      "label": "Phone direction",
+      "kind": "select",
+      "default": "inherit",
+      "group": "Phone layout",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Use desktop direction"
+        },
+        {
+          "value": "column",
+          "label": "Vertical"
+        },
+        {
+          "value": "row",
+          "label": "Horizontal"
+        }
+      ]
+    },
+    {
+      "key": "iconGap",
+      "label": "Icon gap (px)",
+      "kind": "number",
+      "default": 10,
+      "group": "Typography",
+      "min": 0,
+      "max": 36,
+      "step": 1
+    },
+    {
+      "key": "tracking",
+      "label": "Letter spacing (\u2030 em)",
+      "kind": "number",
+      "default": -15,
+      "group": "Typography",
+      "min": -70,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "mobileWidth",
+      "label": "Phone width (px, 0 inherits)",
+      "kind": "number",
+      "default": 0,
+      "group": "Phone layout",
+      "min": 0,
+      "max": 420,
+      "step": 1
+    },
+    {
+      "key": "mobileGap",
+      "label": "Phone gap (px, \u22121 inherits)",
+      "kind": "number",
+      "default": -1,
+      "group": "Phone layout",
+      "min": -1,
+      "max": 120,
+      "step": 1
+    },
+    {
+      "key": "rimWidth",
+      "label": "Rim thickness (px)",
+      "kind": "number",
+      "default": 1.25,
+      "group": "Glass",
+      "min": 0,
+      "max": 5,
+      "step": 0.25
+    },
+    {
+      "key": "reflectionStrength",
+      "label": "Reflection strength (%)",
+      "kind": "number",
+      "default": 100,
+      "group": "Glass",
+      "min": 0,
+      "max": 200,
+      "step": 1
+    },
+    {
+      "key": "clearTint",
+      "label": "Clear tint (%)",
+      "kind": "number",
+      "default": 4.5,
+      "group": "Glass",
+      "min": 0,
+      "max": 80,
+      "step": 0.5
+    },
+    {
+      "key": "hoverClarity",
+      "label": "Clear blur reduction on hover (%)",
+      "kind": "number",
+      "default": 88,
+      "group": "Glass",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "hoverLift",
+      "label": "Hover lift (px)",
+      "kind": "number",
+      "default": 0.65,
+      "group": "Motion",
+      "min": 0,
+      "max": 8,
+      "step": 0.05
+    },
+    {
+      "key": "springSpeed",
+      "label": "Spring speed (%)",
+      "kind": "number",
+      "default": 100,
+      "group": "Motion",
+      "min": 25,
+      "max": 250,
+      "step": 5
+    },
+    {
+      "key": "clearCustomSize",
+      "label": "Use custom size",
+      "kind": "boolean",
+      "default": false,
+      "group": "Clear size"
+    },
+    {
+      "key": "clearWidth",
+      "label": "Width (px)",
+      "kind": "number",
+      "default": 244,
+      "group": "Clear size",
+      "min": 100,
+      "max": 420,
+      "step": 1
+    },
+    {
+      "key": "clearHeight",
+      "label": "Height (px)",
+      "kind": "number",
+      "default": 72,
+      "group": "Clear size",
+      "min": 44,
+      "max": 112,
+      "step": 1
+    },
+    {
+      "key": "clearRadius",
+      "label": "Corners (px)",
+      "kind": "number",
+      "default": 80,
+      "group": "Clear size",
+      "min": 4,
+      "max": 120,
+      "step": 1
+    },
+    {
+      "key": "clearCustomFinish",
+      "label": "Use custom finish",
+      "kind": "boolean",
+      "default": false,
+      "group": "Clear finish"
+    },
+    {
+      "key": "clearInk",
+      "label": "Label",
+      "kind": "color",
+      "default": "#26282d",
+      "group": "Clear finish"
+    },
+    {
+      "key": "clearGlass",
+      "label": "Glass tint",
+      "kind": "color",
+      "default": "#ffffff",
+      "group": "Clear finish"
+    },
+    {
+      "key": "clearGlint",
+      "label": "Rim light",
+      "kind": "color",
+      "default": "#ffffff",
+      "group": "Clear finish"
+    },
+    {
+      "key": "frostCustomSize",
+      "label": "Use custom size",
+      "kind": "boolean",
+      "default": false,
+      "group": "Frosted size"
+    },
+    {
+      "key": "frostWidth",
+      "label": "Width (px)",
+      "kind": "number",
+      "default": 244,
+      "group": "Frosted size",
+      "min": 100,
+      "max": 420,
+      "step": 1
+    },
+    {
+      "key": "frostHeight",
+      "label": "Height (px)",
+      "kind": "number",
+      "default": 72,
+      "group": "Frosted size",
+      "min": 44,
+      "max": 112,
+      "step": 1
+    },
+    {
+      "key": "frostRadius",
+      "label": "Corners (px)",
+      "kind": "number",
+      "default": 80,
+      "group": "Frosted size",
+      "min": 4,
+      "max": 120,
+      "step": 1
+    },
+    {
+      "key": "frostCustomFinish",
+      "label": "Use custom finish",
+      "kind": "boolean",
+      "default": false,
+      "group": "Frosted finish"
+    },
+    {
+      "key": "frostInk",
+      "label": "Label",
+      "kind": "color",
+      "default": "#26282d",
+      "group": "Frosted finish"
+    },
+    {
+      "key": "frostGlass",
+      "label": "Glass tint",
+      "kind": "color",
+      "default": "#ffffff",
+      "group": "Frosted finish"
+    },
+    {
+      "key": "frostGlint",
+      "label": "Rim light",
+      "kind": "color",
+      "default": "#ffffff",
+      "group": "Frosted finish"
+    }
+  ],
+  "tier": "free",
+  "category": "Buttons",
+  "keywords": [
+    "button",
+    "links",
+    "optics",
+    "glass"
+  ],
+  "assets": [
+    {
+      "path": "assets/manrope-latin.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "license": "SIL Open Font License 1.1",
+        "attribution": "Copyright 2018 The Manrope Project Authors. See the bundled OFL notice."
+      }
+    },
+    {
+      "path": "assets/OFL-Manrope.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "license": "SIL Open Font License 1.1",
+        "attribution": "Copyright 2018 The Manrope Project Authors. See the bundled OFL notice."
+      }
+    }
+  ],
+  "dependencies": {},
+  "poster": "poster.webp",
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "motion": {
+    "reducedMotion": "Keep the glass stationary and use the native focus ring.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Fine paper",
+      "settings": {
+        "ground": "#dedfe1",
+        "groundEnd": "#b5b7bb",
+        "dot": "#52565c",
+        "ink": "#26282d",
+        "glass": "#ffffff",
+        "glint": "#ffffff",
+        "stageStyle": "grain"
+      }
+    },
+    {
+      "name": "Arclen Ember",
+      "settings": {
+        "ground": "#0f0f0f",
+        "groundEnd": "#0f0f0f",
+        "dot": "#acabca",
+        "ink": "#faf7ff",
+        "glass": "#000000",
+        "glint": "#f54e00",
+        "stageStyle": "grain",
+        "rimWidth": 1.25,
+        "reflectionStrength": 100,
+        "refraction": 65,
+        "shoulder": 10,
+        "clearBlur": 2.5,
+        "clearTint": 4.5,
+        "frostBlur": 11.5,
+        "frostTint": 30
+      }
+    },
+    {
+      "name": "Amber haze",
+      "settings": {
+        "ground": "#f5ddb6",
+        "groundEnd": "#be9978",
+        "dot": "#775a49",
+        "ink": "#382c29",
+        "glass": "#fff5e1",
+        "glint": "#fff9ee",
+        "stageStyle": "dots"
+      }
+    },
+    {
+      "name": "Split tone",
+      "settings": {
+        "ground": "#eee6dc",
+        "groundEnd": "#c6b8af",
+        "dot": "#756868",
+        "ink": "#3a2c36",
+        "glass": "#fff1dd",
+        "glint": "#fff4de",
+        "clearCustomSize": true,
+        "clearWidth": 286,
+        "clearHeight": 76,
+        "clearRadius": 22,
+        "frostCustomSize": true,
+        "frostWidth": 190,
+        "frostHeight": 54,
+        "frostRadius": 27,
+        "clearCustomFinish": true,
+        "clearInk": "#4a2e20",
+        "clearGlass": "#ff9859",
+        "clearGlint": "#ffe1a8",
+        "frostCustomFinish": true,
+        "frostInk": "#39274d",
+        "frostGlass": "#b99eea",
+        "frostGlint": "#f4e6ff",
+        "clearTint": 23,
+        "frostTint": 54,
+        "stageStyle": "dots"
+      }
+    }
+  ]
+}

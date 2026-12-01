@@ -1,0 +1,26 @@
+@font-face { font-family: 'WetProof Geist Serif'; src: url('../assets/geist-serif-regular.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: WetProofSerif; src: url('../assets/noto-serif.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: WetProofSans; src: url('../assets/dm-sans.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+
+.aui-wet-proof { width: 100%; height: 100%; min-height: 1px; overflow: auto; container-type: size; background: var(--wp-paper); color: var(--wp-ink); }
+.aui-wet-proof__sheet { box-sizing: border-box; min-height: 100%; padding: min(200px,24cqh) min(var(--wp-inset),28cqw); container-type: inline-size; }
+.aui-wet-proof__heading { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: var(--wp-word-gap); font: 400 calc(clamp(36px,9cqw,120px) * var(--wp-scale))/var(--wp-line-height) WetProofSerif, Georgia, serif; letter-spacing: var(--wp-tracking); text-align: center; }
+.aui-wet-proof__word { display: inline-flex; white-space: nowrap; padding: .06em 0; }
+.aui-wet-proof__caption { margin: calc(min(62px,8cqh) * var(--wp-caption-scale)) calc(-1 * min(var(--wp-inset),28vw)) 0; font: 400 var(--wp-caption-size)/1.2 WetProofSans, Arial, sans-serif; text-align: center; opacity: var(--wp-caption-opacity); }
+.aui-wet-proof__filters { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+.aui-wet-proof__heading:focus-visible { outline: 1px dashed currentColor; outline-offset: 7px; }
+.aui-wet-proof[data-face="sans"] .aui-wet-proof__heading { font-family: WetProofSans, Arial, sans-serif; }
+.aui-wet-proof[data-align="left"] .aui-wet-proof__heading { justify-content: flex-start; }
+.aui-wet-proof[data-align="right"] .aui-wet-proof__heading { justify-content: flex-end; }
+.aui-wet-proof[data-align="left"] .aui-wet-proof__caption,
+.aui-wet-proof[data-align="right"] .aui-wet-proof__caption { margin-inline: 0; }
+.aui-wet-proof[data-align="left"] .aui-wet-proof__caption { text-align: left; }
+.aui-wet-proof[data-align="right"] .aui-wet-proof__caption { text-align: right; }
+
+@container (max-width: 480px) {
+  .aui-wet-proof__sheet { padding-inline: min(var(--wp-inset), 6cqw); }
+  .aui-wet-proof__word { display: inline-block; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .aui-wet-proof__caption { margin-inline: 0; overflow-wrap: anywhere; }
+}
+
+.aui-wet-proof[data-face="geist-serif"] .aui-wet-proof__heading { font-family: 'WetProof Geist Serif', Georgia, serif; }

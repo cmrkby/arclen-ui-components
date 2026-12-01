@@ -1,0 +1,450 @@
+{
+  "id": "oblique-type",
+  "name": "Oblique Type",
+  "version": "1.0.0",
+  "description": "A scroll-driven paragraph that lights up diagonally as you move through it.",
+  "settings": [
+    {
+      "key": "copy",
+      "kind": "text",
+      "label": "Paragraph",
+      "default": "At low tide the harbour gives up its secrets. A length of rope, the ribs of a boat, a doorstep worn smooth by feet that once crossed here every day.",
+      "group": "Content"
+    },
+    {
+      "key": "fontFamily",
+      "label": "Typeface",
+      "default": "geist",
+      "kind": "select",
+      "group": "Typography",
+      "options": [
+        {
+          "value": "geist",
+          "label": "Geist"
+        },
+        {
+          "value": "serif",
+          "label": "System serif"
+        },
+        {
+          "value": "mono",
+          "label": "System mono"
+        }
+      ]
+    },
+    {
+      "key": "textCase",
+      "label": "Letter case",
+      "default": "original",
+      "kind": "select",
+      "group": "Typography",
+      "options": [
+        {
+          "value": "original",
+          "label": "As written"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        }
+      ]
+    },
+    {
+      "key": "ground",
+      "kind": "color",
+      "label": "Ground",
+      "default": "#000000",
+      "group": "Palette"
+    },
+    {
+      "key": "dim",
+      "kind": "color",
+      "label": "Unlit words",
+      "default": "#878787",
+      "group": "Palette"
+    },
+    {
+      "key": "ink",
+      "kind": "color",
+      "label": "Lit words",
+      "default": "#dfdfdf",
+      "group": "Palette"
+    },
+    {
+      "key": "inkStyle",
+      "label": "Ink finish",
+      "default": "solid",
+      "kind": "select",
+      "group": "Palette",
+      "options": [
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "gradient",
+          "label": "Gradient"
+        }
+      ]
+    },
+    {
+      "key": "inkEnd",
+      "label": "Gradient end",
+      "default": "#ff774a",
+      "kind": "color",
+      "group": "Palette"
+    },
+    {
+      "key": "gradientAngle",
+      "label": "Gradient angle (°)",
+      "default": 30,
+      "kind": "number",
+      "group": "Palette",
+      "min": -180,
+      "max": 180,
+      "step": 1
+    },
+    {
+      "key": "size",
+      "kind": "number",
+      "label": "Desktop size (px)",
+      "default": 54,
+      "group": "Typography",
+      "min": 24,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "mobileSize",
+      "kind": "number",
+      "label": "Phone size (px)",
+      "default": 29,
+      "group": "Typography",
+      "min": 16,
+      "max": 50,
+      "step": 1
+    },
+    {
+      "key": "weight",
+      "kind": "number",
+      "label": "Weight",
+      "default": 700,
+      "group": "Typography",
+      "min": 400,
+      "max": 900,
+      "step": 50
+    },
+    {
+      "key": "leading",
+      "kind": "number",
+      "label": "Line height (%)",
+      "default": 110,
+      "group": "Typography",
+      "min": 90,
+      "max": 155,
+      "step": 1
+    },
+    {
+      "key": "tracking",
+      "kind": "number",
+      "label": "Tracking (‰ em)",
+      "default": -20,
+      "group": "Typography",
+      "min": -70,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "key": "wordSpacing",
+      "label": "Word spacing (% of type size)",
+      "default": 25,
+      "kind": "number",
+      "group": "Typography",
+      "min": 0,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "key": "measure",
+      "kind": "number",
+      "label": "Paragraph width (px)",
+      "default": 827,
+      "group": "Layout",
+      "min": 300,
+      "max": 1200,
+      "step": 1
+    },
+    {
+      "key": "alignment",
+      "kind": "select",
+      "label": "Alignment",
+      "default": "left",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "key": "placement",
+      "label": "Paragraph position",
+      "default": "center",
+      "kind": "select",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "key": "gutter",
+      "label": "Desktop side padding (0 = auto)",
+      "default": 0,
+      "kind": "number",
+      "group": "Layout",
+      "min": 0,
+      "max": 160,
+      "step": 1
+    },
+    {
+      "key": "mobileGutter",
+      "label": "Phone side padding (0 = auto)",
+      "default": 0,
+      "kind": "number",
+      "group": "Layout",
+      "min": 0,
+      "max": 72,
+      "step": 1
+    },
+    {
+      "key": "inset",
+      "kind": "number",
+      "label": "Opening position (% of frame)",
+      "default": 78,
+      "group": "Layout",
+      "min": 10,
+      "max": 90,
+      "step": 1
+    },
+    {
+      "key": "mobileInset",
+      "label": "Phone opening position (−1 = inherit)",
+      "default": -1,
+      "kind": "number",
+      "group": "Layout",
+      "min": -1,
+      "max": 95,
+      "step": 1
+    },
+    {
+      "key": "angle",
+      "kind": "number",
+      "label": "Reveal angle (°)",
+      "default": 45,
+      "group": "Scroll reveal",
+      "min": -180,
+      "max": 180,
+      "step": 1
+    },
+    {
+      "key": "revealOrder",
+      "label": "Word order",
+      "default": "directional",
+      "kind": "select",
+      "group": "Scroll reveal",
+      "options": [
+        {
+          "value": "directional",
+          "label": "Across the page"
+        },
+        {
+          "value": "reading",
+          "label": "Reading order"
+        },
+        {
+          "value": "reverse",
+          "label": "Reverse reading order"
+        }
+      ]
+    },
+    {
+      "key": "easing",
+      "label": "Word fade",
+      "default": "linear",
+      "kind": "select",
+      "group": "Scroll reveal",
+      "options": [
+        {
+          "value": "linear",
+          "label": "Linear"
+        },
+        {
+          "value": "ease-in",
+          "label": "Ease in"
+        },
+        {
+          "value": "ease-out",
+          "label": "Ease out"
+        },
+        {
+          "value": "smooth",
+          "label": "Ease in and out"
+        }
+      ]
+    },
+    {
+      "key": "spread",
+      "kind": "number",
+      "label": "Word overlap (%)",
+      "default": 29,
+      "group": "Scroll reveal",
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "startAnchor",
+      "label": "Start at viewport (%)",
+      "default": 85,
+      "kind": "number",
+      "group": "Scroll reveal",
+      "min": 51,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "endAnchor",
+      "label": "Finish at viewport (%)",
+      "default": 40,
+      "kind": "number",
+      "group": "Scroll reveal",
+      "min": 0,
+      "max": 50,
+      "step": 1
+    },
+    {
+      "key": "floor",
+      "kind": "number",
+      "label": "Unlit opacity (%)",
+      "default": 15,
+      "group": "Scroll reveal",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    }
+  ],
+  "tier": "free",
+  "category": "Components",
+  "keywords": [
+    "typography",
+    "scroll",
+    "text",
+    "reveal"
+  ],
+  "assets": [
+    {
+      "path": "assets/geist-latin.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "license": "SIL Open Font License 1.1",
+        "attribution": "Geist project authors. See the bundled OFL notice."
+      }
+    },
+    {
+      "path": "assets/OFL-Geist.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "license": "SIL Open Font License 1.1",
+        "attribution": "Geist project authors. See the bundled OFL notice."
+      }
+    }
+  ],
+  "dependencies": {},
+  "poster": "poster.webp",
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "motion": {
+    "reducedMotion": "Show the paragraph at full contrast.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Graphite",
+      "settings": {
+        "ground": "#000000",
+        "dim": "#878787",
+        "ink": "#dfdfdf"
+      }
+    },
+    {
+      "name": "Newsprint",
+      "settings": {
+        "ground": "#f4f1e9",
+        "dim": "#9c978c",
+        "ink": "#26241f",
+        "angle": 0
+      }
+    },
+    {
+      "name": "Ember wash",
+      "settings": {
+        "ground": "#180e0a",
+        "dim": "#987962",
+        "ink": "#ffae7b",
+        "angle": -45
+      }
+    },
+    {
+      "name": "Violet ember",
+      "settings": {
+        "ground": "#100d18",
+        "dim": "#6b6075",
+        "ink": "#c4a3ff",
+        "inkStyle": "gradient",
+        "inkEnd": "#ff854d",
+        "gradientAngle": 18
+      }
+    },
+    {
+      "name": "Letterpress",
+      "settings": {
+        "ground": "#ece6d9",
+        "dim": "#948e81",
+        "ink": "#312b25",
+        "fontFamily": "serif",
+        "weight": 600,
+        "revealOrder": "reading",
+        "easing": "smooth"
+      }
+    }
+  ]
+}

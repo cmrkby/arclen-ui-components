@@ -1,0 +1,125 @@
+.or-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  container-type: inline-size;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--or-ground);
+  color: var(--or-ink);
+  --or-axis: 0deg;
+  --or-turn: cubic-bezier(.4,0,.2,1);
+  --or-spring: linear(0, .12 4%, .39 9%, .68 15%, .89 21%, 1.005 27%, 1.04 33.3%, 1.025 43%, 1.004 55%, .998 68%, 1);
+}
+/* The in-flow spacer gives a pasted embed height when its host has none.
+   A sized host still determines the stage, including short catalogue cards. */
+.or-stage::before {content:"";display:block;height:clamp(280px,65vh,680px);pointer-events:none}
+.or-stage, .or-stage * {box-sizing:border-box}
+.or-stage[data-axis="vertical"] {--or-axis:90deg}
+.or-anchor,.or-axis,.or-pin,.or-keep,.or-arm {position:absolute;width:0;height:0}
+.or-anchor {top:var(--or-y);left:var(--or-x);transform:scale(var(--or-scale))}
+.or-axis {transform:rotate(var(--or-axis));transition:transform var(--or-layout-time) var(--or-turn);pointer-events:none}
+.or-capsule {
+  position:absolute;
+  left:0;top:0;
+  width:var(--or-length);height:var(--or-thickness);
+  transform:translate(-50%,-50%);
+  border:1px solid var(--or-capsule-border);
+  border-radius:999px;
+  background:linear-gradient(152deg,color-mix(in srgb,var(--or-surface) var(--or-glass),transparent),color-mix(in srgb,var(--or-surface) var(--or-glass-end),transparent));
+  box-shadow:var(--or-capsule-shadow);
+  overflow:hidden;
+  transition:width var(--or-layout-time) var(--or-turn),height var(--or-layout-time) var(--or-turn);
+}
+.or-stage[data-axis="vertical"] .or-capsule {width:var(--or-thickness);height:var(--or-length)}
+.or-ray {position:absolute;inset:0;border-radius:inherit;opacity:0;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--or-active-glow,var(--or-light)) 24%,transparent),transparent 65%)}
+.or-stage[data-sweep="a"] .or-ray {animation:or-ray-a var(--or-sweep) ease-out}
+.or-stage[data-sweep="b"] .or-ray {animation:or-ray-b var(--or-sweep) ease-out}
+@keyframes or-ray-a {
+  0% {transform:translate(22%,16%);opacity:0}
+  26% {opacity:var(--or-strength)}
+  100% {transform:translate(-28%,-16%);opacity:0}
+}
+@keyframes or-ray-b {
+  0% {transform:translate(22%,16%);opacity:0}
+  26% {opacity:var(--or-strength)}
+  100% {transform:translate(-28%,-16%);opacity:0}
+}
+.or-rim {
+  position:absolute;width:1600px;height:1600px;left:calc(var(--or-offset) - var(--or-radius) - 800px);top:-800px;
+  mask-image:conic-gradient(from 270deg,transparent 21deg,#000 108deg 216deg,transparent 295deg);
+}
+.or-track {
+  position:absolute;top:50%;left:50%;width:calc(2 * var(--or-radius));height:calc(2 * var(--or-radius));
+  transform:translate(-50%,-50%);border-radius:50%;border:1px solid color-mix(in srgb,var(--or-edge) var(--or-track-opacity),transparent);opacity:var(--or-track)
+}
+.or-arm {left:50%;top:50%;transform:rotate(var(--or-angle));transition:transform var(--or-duration) var(--or-curve)}
+.or-pin {left:var(--or-radius)}
+.or-keep {transform:rotate(calc(0deg - var(--or-angle) - var(--or-axis)));transition:transform var(--or-duration) var(--or-curve)}
+.or-stage .or-node,.or-stage .or-hub {
+  position:absolute;appearance:none;margin:0;color:var(--or-ink);
+  display:grid;place-items:center;cursor:pointer;border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--or-edge) 5%,transparent);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--or-edge) 3%,var(--or-surface)),var(--or-surface) 52%,color-mix(in srgb,var(--or-edge) 1.5%,var(--or-surface)));
+  box-shadow:inset 0 2px 3px color-mix(in srgb,var(--or-edge) 4%,transparent),inset 0 -2px 5px #00000014,0 3px 8px #0000000b;
+  -webkit-tap-highlight-color:transparent;
+}
+.or-stage .or-hub {
+  width:120px;height:120px;left:calc(-1 * var(--or-offset));top:0;padding:0;transform:translate(-50%,-50%);
+  transition:top var(--or-layout-time) var(--or-turn), left var(--or-layout-time) var(--or-turn);
+}
+.or-stage[data-axis="vertical"] .or-hub {left:0;top:calc(-1 * var(--or-offset))}
+.or-hub span {display:block;width:var(--or-hub);height:var(--or-hub)}
+.or-hub svg,.or-art svg,.or-art img {display:block;width:100%;height:100%}
+.or-hub svg {fill:currentColor}
+.or-hub:focus-visible,.or-node:focus-visible {outline:2px solid var(--or-ink);outline-offset:4px}
+.or-stage .or-node {
+  pointer-events:auto;width:var(--or-size);height:var(--or-size);padding:var(--or-pad);
+  transform:translate(-50%,-50%);color:var(--or-accent);
+  transition:width var(--or-duration) var(--or-curve),height var(--or-duration) var(--or-curve),padding var(--or-duration) var(--or-curve);
+}
+.or-arm:not(.or-active) .or-node {opacity:var(--or-neighbor)}
+.or-art {display:block;width:var(--or-logo);aspect-ratio:1;overflow:hidden}
+.or-art span {display:block;width:100%;height:100%;transform:translate(calc((var(--or-x) - 50%) * 2),calc((var(--or-y) - 50%) * 2)) scale(var(--or-zoom));transform-origin:var(--or-x) var(--or-y)}
+.or-art img {object-fit:contain}
+@container(max-width:600px) {
+  .or-anchor {transform:scale(var(--or-phone-scale))}
+  .or-art span {transform:translate(calc((var(--or-mx) - 50%) * 2),calc((var(--or-my) - 50%) * 2)) scale(var(--or-mz));transform-origin:var(--or-mx) var(--or-my)}
+}
+.or-status {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.or-stage[data-suspended="true"] .or-ray {animation-play-state:paused}
+@media(prefers-reduced-motion:reduce) {
+  .or-stage *, .or-stage[data-sweep] .or-ray {transition:none!important;animation:none!important}
+}
+
+.or-hub::before,.or-hub::after {
+  content:"";position:absolute;pointer-events:none;border-radius:50%;opacity:0;
+}
+.or-hub::before {
+  inset:0;
+  background:conic-gradient(from 20deg,transparent 0 36%,var(--or-active-glow,var(--or-light)) 49%,var(--or-ink) 53%,transparent 66%);
+  mask-image:radial-gradient(closest-side,transparent calc(100% - var(--or-halo-width)),#000 calc(100% - var(--or-halo-width) + 1px));
+}
+.or-hub::after {
+  inset:-1px;
+  box-shadow:-4px 1px var(--or-halo-blur) -3px var(--or-active-glow,var(--or-light)),inset -2px 1px 6px -3px var(--or-active-glow,var(--or-light));
+}
+.or-stage[data-sweep="a"] .or-hub::before,.or-stage[data-sweep="a"] .or-hub::after {animation:or-halo-a var(--or-sweep) ease-out}
+.or-stage[data-sweep="b"] .or-hub::before,.or-stage[data-sweep="b"] .or-hub::after {animation:or-halo-b var(--or-sweep) ease-out}
+@keyframes or-halo-a {
+  0% {opacity:0;transform:rotate(-70deg)}
+  32% {opacity:var(--or-strength)}
+  100% {opacity:0;transform:rotate(150deg)}
+}
+@keyframes or-halo-b {
+  0% {opacity:0;transform:rotate(-70deg)}
+  32% {opacity:var(--or-strength)}
+  100% {opacity:0;transform:rotate(150deg)}
+}
+.or-stage[data-suspended="true"] .or-hub::before,.or-stage[data-suspended="true"] .or-hub::after {animation-play-state:paused}
+@media(prefers-reduced-motion:reduce) {
+  .or-stage[data-sweep] .or-hub::before,.or-stage[data-sweep] .or-hub::after {animation:none}
+}
+
+.or-stage[data-opening] :is(.or-arm,.or-keep,.or-node){transition:none}

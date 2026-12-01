@@ -1,0 +1,459 @@
+{
+  "id": "orbit-relay",
+  "version": "1.0.0",
+  "tier": "free",
+  "name": "Orbit Relay",
+  "category": "Carousels",
+  "description": "A ring of marks turns through a glass capsule. Each handoff sends a soft sweep of light across the hub.",
+  "keywords": [
+    "logo",
+    "carousel",
+    "orbit",
+    "integrations",
+    "motion"
+  ],
+  "settings": [
+    {
+      "key": "startingLogo",
+      "label": "Starting logo",
+      "kind": "number",
+      "group": "Content",
+      "default": 1,
+      "min": 1,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "key": "logos",
+      "label": "Orbit logos",
+      "kind": "string-list",
+      "group": "Content",
+      "default": [
+        "{\"label\":\"Perplexity\",\"artwork\":\"perplexity\",\"image\":\"\",\"accent\":\"#618e91\"}",
+        "{\"label\":\"ChatGPT\",\"artwork\":\"chatgpt\",\"image\":\"\",\"accent\":\"#5caa91\"}",
+        "{\"label\":\"Grok\",\"artwork\":\"grok\",\"image\":\"\",\"accent\":\"#969399\"}",
+        "{\"label\":\"Claude\",\"artwork\":\"claude\",\"image\":\"\",\"accent\":\"#d47a55\"}",
+        "{\"label\":\"Google Gemini\",\"artwork\":\"googlegemini\",\"image\":\"\",\"accent\":\"#668ee8\"}",
+        "{\"label\":\"Qwen\",\"artwork\":\"qwen\",\"image\":\"\",\"accent\":\"#947bea\"}",
+        "{\"label\":\"DeepSeek\",\"artwork\":\"deepseek\",\"image\":\"\",\"accent\":\"#537cf1\"}",
+        "{\"label\":\"Mistral\",\"artwork\":\"mistral\",\"image\":\"\",\"accent\":\"#e69b35\"}"
+      ],
+      "minItems": 1,
+      "maxItems": 24,
+      "maxItemLength": 180000
+    },
+    {
+      "key": "ground",
+      "label": "Background",
+      "kind": "color",
+      "default": "#040408",
+      "group": "Palette"
+    },
+    {
+      "key": "surface",
+      "label": "Disc surface",
+      "kind": "color",
+      "default": "#111116",
+      "group": "Palette"
+    },
+    {
+      "key": "ink",
+      "label": "Hub mark",
+      "kind": "color",
+      "default": "#faf9f4",
+      "group": "Palette"
+    },
+    {
+      "key": "edge",
+      "label": "Rim highlight",
+      "kind": "color",
+      "default": "#ede8da",
+      "group": "Palette"
+    },
+    {
+      "key": "glow",
+      "label": "Sweeping light",
+      "kind": "color",
+      "default": "#b2a2ff",
+      "group": "Palette"
+    },
+    {
+      "key": "logoGlowBlend",
+      "label": "Active logo blend (%)",
+      "description": "At 0%, the halo uses Sweeping light. At 100%, it uses the active logo’s accent.",
+      "group": "Palette",
+      "kind": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 75
+    },
+    {
+      "key": "scale",
+      "label": "Composition size (%)",
+      "kind": "number",
+      "default": 90,
+      "group": "Layout",
+      "min": 40,
+      "max": 125,
+      "step": 1
+    },
+    {
+      "key": "phoneScale",
+      "label": "Phone size multiplier (%)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 100,
+      "min": 50,
+      "max": 150,
+      "step": 1
+    },
+    {
+      "key": "centerX",
+      "label": "Horizontal centre (%)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 50,
+      "min": 20,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "key": "centerY",
+      "label": "Vertical centre (%)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 50,
+      "min": 20,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "key": "radius",
+      "label": "Orbit radius (px)",
+      "kind": "number",
+      "default": 300,
+      "group": "Layout",
+      "min": 210,
+      "max": 440,
+      "step": 1
+    },
+    {
+      "key": "hubScale",
+      "label": "Hub mark size (%)",
+      "kind": "number",
+      "default": 47,
+      "group": "Layout",
+      "min": 20,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "key": "logoScale",
+      "label": "Orbit mark size (%)",
+      "kind": "number",
+      "default": 60,
+      "group": "Layout",
+      "min": 24,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "orientation",
+      "label": "Orbit orientation",
+      "kind": "select",
+      "default": "vertical",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Responsive"
+        },
+        {
+          "value": "horizontal",
+          "label": "Horizontal"
+        },
+        {
+          "value": "vertical",
+          "label": "Vertical"
+        }
+      ]
+    },
+    {
+      "key": "breakpoint",
+      "label": "Vertical below (px)",
+      "kind": "number",
+      "default": 992,
+      "group": "Layout",
+      "min": 320,
+      "max": 1400,
+      "step": 1
+    },
+    {
+      "key": "showTrack",
+      "label": "Show orbit track",
+      "kind": "boolean",
+      "default": true,
+      "group": "Layout"
+    },
+    {
+      "key": "trackOpacity",
+      "label": "Track opacity (%)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "hubGap",
+      "label": "Gap between discs (px)",
+      "kind": "number",
+      "group": "Capsule",
+      "default": 20,
+      "min": 0,
+      "max": 72,
+      "step": 1
+    },
+    {
+      "key": "capsulePadding",
+      "label": "Padding around discs (px)",
+      "kind": "number",
+      "group": "Capsule",
+      "default": 20,
+      "min": 0,
+      "max": 52,
+      "step": 1
+    },
+    {
+      "key": "glassOpacity",
+      "label": "Glass opacity (%)",
+      "kind": "number",
+      "group": "Capsule",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "capsuleEdge",
+      "label": "Capsule edge",
+      "kind": "select",
+      "group": "Capsule",
+      "default": "raised",
+      "options": [
+        {
+          "value": "raised",
+          "label": "Raised"
+        },
+        {
+          "value": "glass",
+          "label": "Glass"
+        }
+      ]
+    },
+    {
+      "key": "rimOpacity",
+      "label": "Capsule rim opacity (%)",
+      "kind": "number",
+      "group": "Capsule",
+      "default": 6,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "neighborOpacity",
+      "label": "Inactive disc opacity (%)",
+      "kind": "number",
+      "group": "Capsule",
+      "default": 100,
+      "min": 10,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "autoplay",
+      "label": "Automatically advance",
+      "kind": "boolean",
+      "default": true,
+      "group": "Motion"
+    },
+    {
+      "key": "pauseOnInteraction",
+      "label": "Pause on hover or focus",
+      "kind": "boolean",
+      "group": "Motion",
+      "default": true
+    },
+    {
+      "key": "direction",
+      "label": "Travel direction",
+      "kind": "select",
+      "default": "forward",
+      "group": "Motion",
+      "options": [
+        {
+          "value": "forward",
+          "label": "Forward"
+        },
+        {
+          "value": "reverse",
+          "label": "Reverse"
+        }
+      ]
+    },
+    {
+      "key": "interval",
+      "label": "Time per logo (ms)",
+      "kind": "number",
+      "default": 2200,
+      "group": "Motion",
+      "min": 800,
+      "max": 8000,
+      "step": 100
+    },
+    {
+      "key": "duration",
+      "label": "Handoff duration (ms)",
+      "kind": "number",
+      "default": 1000,
+      "group": "Motion",
+      "min": 150,
+      "max": 1800,
+      "step": 50
+    },
+    {
+      "key": "easing",
+      "label": "Handoff easing",
+      "kind": "select",
+      "group": "Motion",
+      "default": "spring",
+      "options": [
+        {
+          "value": "spring",
+          "label": "Spring"
+        },
+        {
+          "value": "smooth",
+          "label": "Smooth"
+        },
+        {
+          "value": "linear",
+          "label": "Linear"
+        }
+      ]
+    },
+    {
+      "key": "turnDuration",
+      "label": "Layout turn duration (ms)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 400,
+      "min": 0,
+      "max": 1200,
+      "step": 1
+    },
+    {
+      "key": "sweep",
+      "label": "Light sweep duration (ms)",
+      "kind": "number",
+      "default": 1600,
+      "group": "Halo",
+      "min": 200,
+      "max": 2500,
+      "step": 50
+    },
+    {
+      "key": "glowStrength",
+      "label": "Light strength (%)",
+      "kind": "number",
+      "default": 70,
+      "group": "Halo",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "haloWidth",
+      "label": "Halo rim width (px)",
+      "kind": "number",
+      "group": "Halo",
+      "default": 2,
+      "min": 1,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "key": "haloBlur",
+      "label": "Outer glow blur (px)",
+      "kind": "number",
+      "group": "Halo",
+      "default": 16,
+      "min": 2,
+      "max": 54,
+      "step": 1
+    }
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "assets": [
+    {
+      "path": "LICENSE",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen, MIT."
+      }
+    },
+    {
+      "path": "assets/lobe-icons-license.txt",
+      "rights": {
+        "kind": "licensed",
+        "license": "MIT",
+        "attribution": "Provider artwork by LobeHub. Brand marks belong to their respective owners."
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "The orbit holds its opening mark. Manual changes are instant.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Midnight relay",
+      "settings": {
+        "ground": "#040408",
+        "surface": "#111116",
+        "ink": "#faf9f4",
+        "edge": "#ede8da",
+        "glow": "#b2a2ff"
+      }
+    },
+    {
+      "name": "Paper circuit",
+      "settings": {
+        "ground": "#fdfcf9",
+        "surface": "#eeeae4",
+        "ink": "#151416",
+        "edge": "#53494c",
+        "glow": "#b66942"
+      }
+    },
+    {
+      "name": "Violet hour",
+      "settings": {
+        "ground": "#100c1a",
+        "surface": "#242033",
+        "ink": "#faf2ff",
+        "edge": "#dac0f0",
+        "glow": "#ddabff"
+      }
+    }
+  ]
+}

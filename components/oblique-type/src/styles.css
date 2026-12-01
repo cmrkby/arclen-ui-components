@@ -1,0 +1,18 @@
+@font-face{font-family:"Oblique Geist";src:url("../assets/geist-latin.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+:where([data-arclen-ui="oblique-type"]){height:min(100svh,900px)}
+.ot-scroll{position:relative;box-sizing:border-box;width:100%;height:100%;min-height:0;overflow:auto;overflow-x:hidden;scrollbar-width:none;background:var(--ot-ground);color:var(--ot-ink);container-type:size;-webkit-font-smoothing:antialiased}
+.ot-scroll::-webkit-scrollbar{display:none}
+.ot-scroll:focus-visible{outline:2px solid var(--ot-ink);outline-offset:-3px}
+.ot-flow{box-sizing:border-box;padding:var(--ot-inset) var(--ot-gutter) var(--ot-run-out)}
+.ot-copy{max-width:var(--ot-width);margin:0 var(--ot-margin-right) 0 var(--ot-margin-left);font-family:var(--ot-font);text-transform:var(--ot-case);font-size:var(--ot-size);font-weight:var(--ot-weight);line-height:var(--ot-leading);letter-spacing:var(--ot-tracking);text-align:var(--ot-align);overflow-wrap:anywhere}
+.ot-word{display:inline-block;max-width:100%;vertical-align:top;margin-inline-end:var(--ot-word-space)}
+.ot-reader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container(max-width:639px){.ot-copy{font-size:var(--ot-mobile-size)}.ot-flow{padding-inline:var(--ot-mobile-gutter);padding-top:var(--ot-mobile-inset)}}
+@media(prefers-reduced-motion:reduce){.ot-scroll .ot-word{color:var(--ot-word-ink,var(--ot-ink))!important;opacity:1!important}}
+
+@media(scripting:enabled) and (prefers-reduced-motion:no-preference){.ot-word{color:var(--ot-dim);opacity:var(--ot-floor)}}
+
+@media (scripting:none),(prefers-reduced-motion:reduce){
+  .ot-scroll[data-ink="gradient"]:not([data-measured]) .ot-copy{background:linear-gradient(var(--ot-gradient-angle),var(--ot-ink),var(--ot-ink-end));background-clip:text;color:transparent}
+  .ot-scroll[data-ink="gradient"]:not([data-measured]) .ot-word{color:transparent!important}
+}
