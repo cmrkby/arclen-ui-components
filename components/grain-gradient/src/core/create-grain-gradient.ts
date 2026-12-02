@@ -3,7 +3,7 @@ import {geometryFor} from './variant-geometry';
 import {fallbackImage} from './fallback';
 import { VERTEX } from './field-shaders';
 import { colorDepthAt, sampleColor } from './field-geometry';
-import { GRAIN_BOUNDARY_WIDE, GRAIN_BOUNDARY_PORTRAIT } from './field-data';
+import { wideBoundarySamples, portraitBoundarySamples } from './field-data';
 import type { RendererSettings } from './settings';
 
 function backingSize(width: number, height: number, hardwareLimit = 4096) {
@@ -162,8 +162,9 @@ function backingSize(width: number, height: number, hardwareLimit = 4096) {
       const depth=colorDepthAt(phase,settings.seed,cssWidth/cssHeight);gl.uniform2f(uniforms.colorDepth,depth[0],depth[1]);gl.uniform1f(uniforms.bridge,depth[2]);
       gl.uniform2f(uniforms.shoulderDepth,depth[3]/255,depth[4]/255);
       const hostMix=Math.max(0,Math.min(1,(1.6-cssWidth/cssHeight)/1.22));
-      const wideBoundary=sampleColor(phase,settings.seed,GRAIN_BOUNDARY_WIDE),portraitBoundary=sampleColor(phase,settings.seed,GRAIN_BOUNDARY_PORTRAIT);
-      const boundary=wideBoundary.map((v,i)=>v+(portraitBoundary[i]-v)*hostMix);
+      const wide = hostMix < 1 ? sampleColor(phase, settings.seed, wideBoundarySamples()) : undefined;
+      const portrait = hostMix > 0 ? sampleColor(phase, settings.seed, portraitBoundarySamples()) : undefined;
+      const boundary = wide && portrait ? wide.map((value,i) => value + (portrait[i] - value) * hostMix) : (wide ?? portrait)!;
       gl.uniform3fv(uniforms.boundaryLower,boundary.slice(0,123));gl.uniform3fv(uniforms.boundaryUpper,boundary.slice(123));
       gl.drawArrays(gl.TRIANGLES, 0, 3); dirty = false;
       canvas.style.visibility = 'visible'; canvas.setAttribute('data-grain-ready', 'true');

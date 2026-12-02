@@ -1,7 +1,7 @@
 {
   "id": "ricizen-slideshow",
   "name": "Trackside Slideshow",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Two downhill race builds from Rafe Calder × TOR, on the trail and in the studio.",
   "settings": [
     {
@@ -449,8 +449,8 @@
   "poster": "poster.webp",
   "assets": [
     {
-      "path": "assets/red-dust-poster.png",
-      "contentType": "image/png",
+      "path": "assets/red-dust-poster.avif",
+      "contentType": "image/avif",
       "rights": {
         "kind": "licensed",
         "license": "Permission to redistribute with the Arclen UI component",

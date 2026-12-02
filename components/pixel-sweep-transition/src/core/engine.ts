@@ -100,12 +100,10 @@ export function createPageTransition(
     overlay.style.setProperty("--pt-label-color", "#eeeae1");
     return overlay;
   }
-  function cells() {
-    const root = makeOverlay();
-    let cols = 10,
-      rows = 1;
-    cols = s.gridColumns;
-    rows = Math.min(s.gridRows, Math.floor(900 / cols));
+  function gridRows(cols: number) {
+    return Math.min(s.gridRows, Math.floor(900 / cols));
+  }
+  function cells(root: HTMLElement, cols: number, rows: number) {
     const nodes: HTMLElement[] = [];
     for (let y = 0; y < rows; y++)
       for (let x = 0; x < cols; x++) {
@@ -115,21 +113,22 @@ export function createPageTransition(
         root.append(el);
         nodes.push(el);
       }
-    return { root, nodes, cols, rows };
+    return nodes;
   }
   async function reveal() {
     setPhase("revealing");
     if (!canMove()) return;
     const image = host.querySelector<HTMLImageElement>("[data-pt-image]");
-    const { root, nodes, cols, rows } = cells();
+    const root = makeOverlay();
+    const cols = s.gridColumns, rows = gridRows(cols);
+    const mosaic = image && mountThumbnailMosaic(host, root, image, cols, rows);
+    const nodes = mosaic ? [] : cells(root, cols, rows);
     let targets: Element[] = nodes;
     const imageMode = Boolean(image);
     if (image) {
       root.style.zIndex = "0";
       root.style.background = s.pixelBackdrop;
-      const mosaic = mountThumbnailMosaic(host, root, image, cols, rows);
       if (mosaic) {
-        for (const tile of nodes) tile.remove();
         targets = mosaic.targets;
         const layout = () => {
           // Unsupported crop/source changes settle to the real image immediately.
@@ -262,7 +261,8 @@ export function createPageTransition(
     active = new AbortController();
     setPhase("covering");
     if (canMove()) {
-      const { root, nodes } = cells();
+      const root = makeOverlay();
+      const nodes = cells(root, s.gridColumns, gridRows(s.gridColumns));
       host.append(root);
       await Promise.all(
         nodes.map((n, i) =>
