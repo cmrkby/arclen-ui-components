@@ -4,4 +4,4 @@ Grain Gradient is original Arclen work. The procedural shader, grain mixer, cont
 
 The core has no runtime dependencies. React is supplied by the consuming application.
 
-The posters are captures of Grain Gradient's own renderer, encoded as lossless WebP. Their hashes are listed in assets/PROVENANCE.md. No third-party attribution or licence notice is required.
+The posters are captures of Grain Gradient's own renderer, encoded as WebP. Their hashes are listed in assets/PROVENANCE.md. No third-party attribution or licence notice is required.

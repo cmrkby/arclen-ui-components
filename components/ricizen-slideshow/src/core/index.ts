@@ -1,5 +1,5 @@
 import manifest from '../../component.json';
-const redDustPoster = new URL('../../assets/red-dust-poster.png', import.meta.url).href;
+const redDustPoster = new URL('../../assets/red-dust-poster.avif', import.meta.url).href;
 const redDustStudio = new URL('../../assets/red-dust-studio.webp', import.meta.url).href;
 const nightfireAction = new URL('../../assets/nightfire-action.webp', import.meta.url).href;
 const nightfireStudio = new URL('../../assets/nightfire-studio.webp', import.meta.url).href;
@@ -41,12 +41,12 @@ function marquee(s:Settings,i:number){
 }
 const hint=(i:number)=>i===0?'Play video':'Expand image';
 function media(i:number){
-  const layers=posters.map((src,j)=>`<img class="rz-photo" src="${esc(src)}" alt="${alts[j]}" aria-hidden="${i!==j}" data-current="${i===j}" draggable="false">`).join('');
+  const layers=posters.map((src,j)=>`<img class="rz-photo" fetchpriority="${i===j?'high':'low'}" src="${esc(src)}" alt="${alts[j]}" aria-hidden="${i!==j}" data-current="${i===j}" draggable="false">`).join('');
   return '<span class="rz-photos">'+layers+'</span><video class="rz-slide-video" muted loop playsinline preload="metadata" poster="'+esc(redDustPoster)+'" src="'+esc(film)+'"></video>'+
     '<span class="rz-image-hint"><b>↗</b><span>'+hint(i)+'</span></span><span class="rz-close-hint" aria-hidden="true">×　Back to story</span>';
 }
 function rail(s:Settings,active:number){
-  return posters.map((src,i)=>'<button type="button" class="rz-thumb'+(active===i?' rz-thumb-active':'')+'" data-slide="'+i+'" aria-pressed="'+(active===i)+'" aria-label="Show slide '+(i+1)+': '+esc(field(s,i,'heading'))+'"><img src="'+esc(src)+'" alt="" draggable="false"><span class="rz-thumb-index">'+number(i)+'</span></button>').join('');
+  return posters.map((src,i)=>'<button type="button" class="rz-thumb'+(active===i?' rz-thumb-active':'')+'" data-slide="'+i+'" aria-pressed="'+(active===i)+'" aria-label="Show slide '+(i+1)+': '+esc(field(s,i,'heading'))+'"><img fetchpriority="'+(active===i?'high':'low')+'" src="'+esc(src)+'" alt="" draggable="false"><span class="rz-thumb-index">'+number(i)+'</span></button>').join('');
 }
 function controlShadow(strength:number) {
   if (strength === 0) return 'none';
@@ -66,7 +66,7 @@ export function render(input:unknown={}) {
   const css=Object.entries(style(s,i)).map(([k,v])=>k+':'+v).join(';');
   return `<div class="rz-host" data-framing="${s.framing}"><div class="rz-root" style="${css}" role="region" aria-roledescription="carousel" aria-label="Campaign hero slideshow" tabindex="0" data-expanded="false">
     <div class="rz-backplate" aria-hidden="true">
-      ${posters.map((src,j)=>`<img src="${esc(src)}" alt="" draggable="false" data-current="${i===j}">`).join('')}
+      ${posters.map((src,j)=>`<img fetchpriority="${i===j?'high':'low'}" src="${esc(src)}" alt="" draggable="false" data-current="${i===j}">`).join('')}
     </div>
     <div class="rz-marquee" aria-hidden="true">${marquee(s,i)}</div>
     <button type="button" class="rz-image${i===0?' rz-has-video':''}" aria-pressed="false" aria-label="${hint(i)}: ${alts[i]}">${media(i)}</button>

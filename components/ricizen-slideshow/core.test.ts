@@ -9,4 +9,8 @@ describe(manifest.name, () => {
     expect(render(defaults)).toMatch(/<[^>]+>/);
     expect(resolveSettings({[number.key]: Infinity})).toEqual(defaults);
   });
+  it.each(['1','2','3','4'])('prioritizes only the selected photo when slide %s opens',initial=>{
+    const layers=Array.from(render({initial}).matchAll(/<img class="rz-photo" fetchpriority="(high|low)"/g),match=>match[1]);
+    expect(layers).toEqual(['1','2','3','4'].map(slide=>slide===initial?'high':'low'));
+  });
 });
