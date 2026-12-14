@@ -1,0 +1,478 @@
+{
+  "id": "warp-grid",
+  "name": "Warp Grid",
+  "category": "Shaders",
+  "tier": "free",
+  "version": "1.0.0",
+  "description": "A grid of dots and lines that expands or twists around a pointer, a fixed point or an orbit.",
+  "keywords": [
+    "background",
+    "grid",
+    "lens",
+    "twist",
+    "pointer",
+    "shader"
+  ],
+  "settings": [
+    {
+      "key": "lensGround",
+      "label": "Lens background",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#000000"
+    },
+    {
+      "key": "lensInk",
+      "label": "Lens dots",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#f54e00"
+    },
+    {
+      "key": "twistGround",
+      "label": "Twist background",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#000000"
+    },
+    {
+      "key": "twistInk",
+      "label": "Twist dots",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#f54e00"
+    },
+    {
+      "key": "density",
+      "label": "Rows",
+      "kind": "number",
+      "group": "Grid",
+      "default": 23,
+      "min": 12,
+      "max": 36,
+      "step": 1
+    },
+    {
+      "key": "columnWidth",
+      "label": "Cell width (%)",
+      "kind": "number",
+      "group": "Grid",
+      "default": 100,
+      "min": 50,
+      "max": 200,
+      "step": 5
+    },
+    {
+      "key": "dotShape",
+      "label": "Dot shape",
+      "kind": "select",
+      "group": "Dots",
+      "default": "circle",
+      "options": [
+        {
+          "value": "circle",
+          "label": "Circle"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "diamond",
+          "label": "Diamond"
+        }
+      ]
+    },
+    {
+      "key": "dotSize",
+      "label": "Dot size (px)",
+      "kind": "number",
+      "group": "Dots",
+      "default": 3,
+      "min": 0.5,
+      "max": 10,
+      "step": 0.5
+    },
+    {
+      "key": "dotOpacity",
+      "label": "Dot opacity (%)",
+      "kind": "number",
+      "group": "Dots",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "showLines",
+      "label": "Show lines",
+      "group": "Lines",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "lineWidth",
+      "label": "Line width (px)",
+      "kind": "number",
+      "group": "Lines",
+      "default": 0.5,
+      "min": 0.25,
+      "max": 4,
+      "step": 0.25
+    },
+    {
+      "key": "lineOpacity",
+      "label": "Line opacity (%)",
+      "kind": "number",
+      "group": "Lines",
+      "default": 20,
+      "min": 1,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "matchDots",
+      "label": "Match dot colour",
+      "group": "Lines",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "lineColor",
+      "label": "Line colour",
+      "kind": "color",
+      "group": "Lines",
+      "default": "#ffffff"
+    },
+    {
+      "key": "mode",
+      "label": "Opening interaction",
+      "kind": "select",
+      "group": "Interaction",
+      "default": "lens",
+      "options": [
+        {
+          "value": "lens",
+          "label": "Lens"
+        },
+        {
+          "value": "twist",
+          "label": "Twist"
+        }
+      ]
+    },
+    {
+      "key": "showSwitch",
+      "label": "Show mode switch",
+      "kind": "boolean",
+      "group": "Interaction",
+      "default": false
+    },
+    {
+      "key": "playback",
+      "label": "Movement",
+      "kind": "select",
+      "group": "Interaction",
+      "default": "pointer",
+      "options": [
+        {
+          "value": "pointer",
+          "label": "Pointer"
+        },
+        {
+          "value": "fixed",
+          "label": "Fixed point"
+        },
+        {
+          "value": "orbit",
+          "label": "Orbit"
+        }
+      ]
+    },
+    {
+      "key": "pointX",
+      "label": "Centre X (%)",
+      "kind": "number",
+      "group": "Interaction",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "pointY",
+      "label": "Centre Y (%)",
+      "kind": "number",
+      "group": "Interaction",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "period",
+      "label": "Orbit length (s)",
+      "kind": "number",
+      "group": "Interaction",
+      "default": 6,
+      "min": 2,
+      "max": 30,
+      "step": 0.5
+    },
+    {
+      "key": "response",
+      "label": "Response time (ms)",
+      "kind": "number",
+      "group": "Interaction",
+      "default": 100,
+      "min": 40,
+      "max": 450,
+      "step": 10
+    },
+    {
+      "key": "release",
+      "label": "Settle time (ms)",
+      "kind": "number",
+      "group": "Interaction",
+      "default": 100,
+      "min": 40,
+      "max": 900,
+      "step": 10
+    },
+    {
+      "key": "strength",
+      "label": "Deformation (%)",
+      "kind": "number",
+      "group": "Interaction",
+      "default": 100,
+      "min": 0,
+      "max": 150,
+      "step": 5
+    },
+    {
+      "key": "tilt",
+      "label": "Stage tilt (%)",
+      "kind": "number",
+      "group": "Interaction",
+      "default": 100,
+      "min": 0,
+      "max": 150,
+      "step": 5
+    },
+    {
+      "key": "growth",
+      "label": "Dot growth (%)",
+      "kind": "number",
+      "group": "Interaction",
+      "default": 100,
+      "min": 0,
+      "max": 200,
+      "step": 5
+    },
+    {
+      "key": "lensRadius",
+      "label": "Lens radius (%)",
+      "kind": "number",
+      "group": "Lens motion",
+      "default": 17,
+      "min": 4,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "key": "bulge",
+      "label": "Lens bulge (%)",
+      "kind": "number",
+      "group": "Lens motion",
+      "default": 35,
+      "min": -70,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "twistRadius",
+      "label": "Twist radius (%)",
+      "kind": "number",
+      "group": "Twist motion",
+      "default": 24,
+      "min": 4,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "key": "turn",
+      "label": "Twist angle (°)",
+      "kind": "number",
+      "group": "Twist motion",
+      "default": 29,
+      "min": -180,
+      "max": 180,
+      "step": 1
+    },
+    {
+      "key": "switchPosition",
+      "label": "Position",
+      "kind": "select",
+      "group": "Mode switch",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Top left"
+        },
+        {
+          "value": "center",
+          "label": "Top centre"
+        },
+        {
+          "value": "right",
+          "label": "Top right"
+        }
+      ]
+    },
+    {
+      "key": "switchInset",
+      "label": "Edge inset (px)",
+      "kind": "number",
+      "group": "Mode switch",
+      "default": 10,
+      "min": 0,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "key": "lensLabel",
+      "label": "Lens label",
+      "group": "Mode switch",
+      "kind": "text",
+      "default": "Lens",
+      "maxLength": 16
+    },
+    {
+      "key": "twistLabel",
+      "label": "Twist label",
+      "group": "Mode switch",
+      "kind": "text",
+      "default": "Twist",
+      "maxLength": 16
+    },
+    {
+      "key": "switchRadius",
+      "label": "Corner radius (px)",
+      "kind": "number",
+      "group": "Mode switch",
+      "default": 30,
+      "min": 0,
+      "max": 30,
+      "step": 1
+    },
+    {
+      "key": "switchBlur",
+      "label": "Glass blur (px)",
+      "kind": "number",
+      "group": "Mode switch",
+      "default": 8,
+      "min": 0,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "key": "switchSize",
+      "label": "Label size (px)",
+      "kind": "number",
+      "group": "Mode switch",
+      "default": 16,
+      "min": 12,
+      "max": 22,
+      "step": 1
+    },
+    {
+      "key": "switchTrack",
+      "label": "Switch background",
+      "kind": "color",
+      "group": "Mode switch",
+      "default": "#202020"
+    },
+    {
+      "key": "switchOpacity",
+      "label": "Glass opacity (%)",
+      "kind": "number",
+      "group": "Mode switch",
+      "default": 74,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "switchInk",
+      "label": "Switch text",
+      "kind": "color",
+      "group": "Mode switch",
+      "default": "#ffffff"
+    },
+    {
+      "key": "switchFill",
+      "label": "Selected fill",
+      "kind": "color",
+      "group": "Mode switch",
+      "default": "#ffffff"
+    },
+    {
+      "key": "switchActiveInk",
+      "label": "Selected text",
+      "kind": "color",
+      "group": "Mode switch",
+      "default": "#111111"
+    }
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "assets": [],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Pointer and Orbit stay flat. Fixed point keeps its shape. The optional switch remains usable.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Carbon",
+      "settings": {
+        "lensGround": "#000000",
+        "lensInk": "#f54e00",
+        "twistGround": "#000000",
+        "twistInk": "#f54e00"
+      }
+    },
+    {
+      "name": "Ultramarine & sulfur",
+      "settings": {
+        "lensGround": "#002fff",
+        "lensInk": "#ffffff",
+        "twistGround": "#ffd500",
+        "twistInk": "#282828"
+      }
+    },
+    {
+      "name": "Chalk & ink",
+      "settings": {
+        "lensGround": "#18201f",
+        "lensInk": "#e7f1e7",
+        "twistGround": "#e7f1e7",
+        "twistInk": "#18201f"
+      }
+    },
+    {
+      "name": "Plum & coral",
+      "settings": {
+        "lensGround": "#44294e",
+        "lensInk": "#ffd7c4",
+        "twistGround": "#f59a82",
+        "twistInk": "#37223a"
+      }
+    }
+  ]
+}

@@ -6,6 +6,11 @@ Source for the free components in the [Arclen UI library](https://arclenui.dev/c
 
 | Component | Package |
 | --- | --- |
+| Warp Grid | [`components/warp-grid`](components/warp-grid) |
+| Afterdark Card | [`components/afterdark-card`](components/afterdark-card) |
+| Glyph Wake | [`components/glyph-wake`](components/glyph-wake) |
+| Violet Interference | [`components/violet-interference`](components/violet-interference) |
+| Activity Trail | [`components/activity-trail`](components/activity-trail) |
 | Prism Bank | [`components/prism-bank`](components/prism-bank) |
 | Wet Proof Text | [`components/wet-proof`](components/wet-proof) |
 | Orbit Relay | [`components/orbit-relay`](components/orbit-relay) |

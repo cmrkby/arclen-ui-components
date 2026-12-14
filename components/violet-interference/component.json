@@ -1,0 +1,398 @@
+{
+  "id": "violet-interference",
+  "name": "Violet Interference",
+  "category": "Shaders",
+  "tier": "free",
+  "version": "1.0.0",
+  "description": "Ember threads drift across black. Light gathers where the waves meet and fades as they part.",
+  "keywords": [
+    "light",
+    "waves",
+    "interference",
+    "shader"
+  ],
+  "settings": [
+    {
+      "key": "ground",
+      "kind": "color",
+      "group": "Colours",
+      "label": "Field",
+      "default": "#000000"
+    },
+    {
+      "key": "haze",
+      "kind": "color",
+      "group": "Colours",
+      "label": "Haze",
+      "default": "#aa2906"
+    },
+    {
+      "key": "line",
+      "kind": "color",
+      "group": "Colours",
+      "label": "Filaments",
+      "default": "#f54e00"
+    },
+    {
+      "key": "peak",
+      "kind": "color",
+      "group": "Colours",
+      "label": "Crossings",
+      "default": "#ffe4bc"
+    },
+    {
+      "key": "focus",
+      "kind": "number",
+      "group": "Light",
+      "label": "Filament focus (%)",
+      "default": 64,
+      "min": 10,
+      "max": 95,
+      "step": 1
+    },
+    {
+      "key": "intensity",
+      "kind": "number",
+      "group": "Light",
+      "label": "Brightness (%)",
+      "default": 100,
+      "min": 5,
+      "max": 200,
+      "step": 5
+    },
+    {
+      "key": "bloom",
+      "kind": "number",
+      "group": "Light",
+      "label": "Bloom (%)",
+      "default": 82,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "diffusion",
+      "kind": "number",
+      "group": "Light",
+      "label": "Glow spread (%)",
+      "default": 67,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "flare",
+      "kind": "number",
+      "group": "Light",
+      "label": "Peak intensity (%)",
+      "default": 100,
+      "min": 0,
+      "max": 200,
+      "step": 5
+    },
+    {
+      "key": "vignette",
+      "kind": "number",
+      "group": "Light",
+      "label": "Edge fade (%)",
+      "default": 38,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "frequency",
+      "kind": "number",
+      "group": "Waves",
+      "label": "Wave scale (%)",
+      "default": 90,
+      "min": 55,
+      "max": 200,
+      "step": 5
+    },
+    {
+      "key": "density",
+      "kind": "number",
+      "group": "Waves",
+      "label": "Density (%)",
+      "default": 66,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "turbulence",
+      "kind": "number",
+      "group": "Waves",
+      "label": "Turbulence (%)",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "stretch",
+      "kind": "number",
+      "group": "Waves",
+      "label": "Stretch (%)",
+      "default": 100,
+      "min": 50,
+      "max": 200,
+      "step": 5
+    },
+    {
+      "key": "rotation",
+      "kind": "number",
+      "group": "Waves",
+      "label": "Rotation (\u00b0)",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "step": 5
+    },
+    {
+      "key": "offsetX",
+      "kind": "number",
+      "group": "Framing",
+      "label": "Horizontal (%)",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "offsetY",
+      "kind": "number",
+      "group": "Framing",
+      "label": "Vertical (%)",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "phoneCrop",
+      "kind": "boolean",
+      "group": "Phone framing",
+      "label": "Separate framing",
+      "default": false
+    },
+    {
+      "key": "phoneZoom",
+      "kind": "number",
+      "group": "Phone framing",
+      "label": "Zoom (%)",
+      "default": 100,
+      "min": 55,
+      "max": 200,
+      "step": 5
+    },
+    {
+      "key": "phoneX",
+      "kind": "number",
+      "group": "Phone framing",
+      "label": "Phone horizontal (%)",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "phoneY",
+      "kind": "number",
+      "group": "Phone framing",
+      "label": "Phone vertical (%)",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "playing",
+      "kind": "boolean",
+      "group": "Playback",
+      "label": "Play waves",
+      "default": true
+    },
+    {
+      "key": "speed",
+      "kind": "number",
+      "group": "Playback",
+      "label": "Travel speed (%)",
+      "default": 100,
+      "min": 5,
+      "max": 250,
+      "step": 5
+    },
+    {
+      "key": "direction",
+      "kind": "number",
+      "group": "Playback",
+      "label": "Direction (\u00b0)",
+      "default": -25,
+      "min": -180,
+      "max": 180,
+      "step": 5
+    },
+    {
+      "key": "evolution",
+      "kind": "number",
+      "group": "Playback",
+      "label": "Shape change (%)",
+      "default": 65,
+      "min": 0,
+      "max": 150,
+      "step": 5
+    },
+    {
+      "key": "reverse",
+      "kind": "boolean",
+      "group": "Playback",
+      "label": "Reverse travel",
+      "default": false
+    },
+    {
+      "key": "phase",
+      "kind": "number",
+      "group": "Playback",
+      "label": "Opening phase (%)",
+      "default": 36,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "interactive",
+      "kind": "boolean",
+      "group": "Pointer",
+      "label": "Follow pointer",
+      "default": false
+    },
+    {
+      "key": "strength",
+      "kind": "number",
+      "group": "Pointer",
+      "label": "Influence (%)",
+      "default": 55,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "radius",
+      "kind": "number",
+      "group": "Pointer",
+      "label": "Reach (%)",
+      "default": 42,
+      "min": 10,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "smoothing",
+      "kind": "number",
+      "group": "Pointer",
+      "label": "Smoothing (ms)",
+      "default": 130,
+      "min": 0,
+      "max": 1000,
+      "step": 10
+    },
+    {
+      "key": "returnSpeed",
+      "kind": "number",
+      "group": "Pointer",
+      "label": "Return speed (%)",
+      "default": 100,
+      "min": 20,
+      "max": 300,
+      "step": 5
+    }
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "assets": [],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Hold the selected opening phase and turn off pointer distortion.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Arclen Ember",
+      "settings": {
+        "ground": "#000000",
+        "haze": "#aa2906",
+        "line": "#f54e00",
+        "peak": "#ffe4bc"
+      }
+    },
+    {
+      "name": "Ultraviolet",
+      "settings": {
+        "ground": "#000000",
+        "haze": "#792cae",
+        "line": "#ce61ff",
+        "peak": "#fff3ff"
+      }
+    },
+    {
+      "name": "Ember & Violet",
+      "settings": {
+        "ground": "#000000",
+        "haze": "#833cff",
+        "line": "#f54e00",
+        "peak": "#ffddbc"
+      }
+    },
+    {
+      "name": "Arc blue",
+      "settings": {
+        "ground": "#000308",
+        "haze": "#173589",
+        "line": "#297ded",
+        "peak": "#cdefff"
+      }
+    },
+    {
+      "name": "Jade",
+      "settings": {
+        "ground": "#000604",
+        "haze": "#056250",
+        "line": "#27d3a6",
+        "peak": "#e0ffea"
+      }
+    },
+    {
+      "name": "Rose",
+      "settings": {
+        "ground": "#080005",
+        "haze": "#931856",
+        "line": "#ff5e9e",
+        "peak": "#ffe9ea"
+      }
+    },
+    {
+      "name": "Ice",
+      "settings": {
+        "ground": "#010306",
+        "haze": "#344359",
+        "line": "#91aecf",
+        "peak": "#ffffff"
+      }
+    },
+    {
+      "name": "Solar",
+      "settings": {
+        "ground": "#070301",
+        "haze": "#904e14",
+        "line": "#ffab32",
+        "peak": "#fff7cf"
+      }
+    }
+  ]
+}

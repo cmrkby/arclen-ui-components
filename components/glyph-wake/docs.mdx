@@ -1,0 +1,21 @@
+# Glyph Wake
+
+The first frame shows your heading and hint on an empty field. Sweep across the type to draw a trail. Drag for a wider, brighter wake. A click, tap, Space or Enter sends out one pulse. The text stays still. Replay clears the field.
+
+## Choosing a look
+
+Arclen Ember puts orange characters behind white type on black. Carbon uses the original monochrome palette. A starting look changes only the colours. Your colours stay in place when the site theme changes.
+
+Choose Classic for a trail that builds from small marks to circles, Binary for zeros and ones, or Symbols for punctuation. With Custom, type characters in order from faint edges to the strongest part of the trail. Spaces are ignored. An empty set uses Classic. Grid spacing sets the pitch, row height stretches the grid vertically and glyph size changes the marks without moving their centres.
+
+Edit the heading and hint separately. Clear either to hide it. Typography includes a separate font picker for each line. Inter Regular ships with the component. Choosing a Google font loads it online and tries the regular face if the selected variant is unavailable. Inter is the offline fallback. Phone type scale applies when the inner text area is up to 460px wide.
+
+## Motion
+
+Ripple strength affects every gesture. Spread controls how far the wave travels as it fades. Fade time limits the lifetime after input stops. Increase sensitivity to pick up slower movement or increase drag boost to make a press and sweep more distinct. Press strength also sets the keyboard pulse.
+
+Reduced motion leaves hover still. A press places a fixed imprint until the next press or replay. Turn off Enable wake for static text. A vertical swipe can scroll the page.
+
+## Installation
+
+React and HTML include your settings, the canvas renderer, CSS, Inter and its licence. The text remains visible without JavaScript. React fills the viewport by default. Pass a height in style for a shorter hero, or give a native mount an explicit height. Preview size and replay are local to the catalogue.

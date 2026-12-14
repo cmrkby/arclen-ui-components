@@ -1,0 +1,691 @@
+{
+  "id": "afterdark-card",
+  "name": "Afterdark Card",
+  "category": "Cards",
+  "tier": "free",
+  "version": "1.0.0",
+  "description": "Nine soft shapes move through amber and black behind a fixed caption. Set the type, grain and opening frame.",
+  "keywords": [
+    "card",
+    "grain",
+    "gradient",
+    "caption"
+  ],
+  "settings": [
+    {
+      "key": "coal",
+      "label": "Deep tone",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#000000"
+    },
+    {
+      "key": "flame",
+      "label": "Middle tone",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#ff5500"
+    },
+    {
+      "key": "light",
+      "label": "Light tone",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#ff9900"
+    },
+    {
+      "key": "ink",
+      "label": "Caption ink",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#ffffff"
+    },
+    {
+      "key": "shape",
+      "label": "Shape",
+      "kind": "select",
+      "group": "Card",
+      "default": "classic",
+      "options": [
+        {
+          "label": "Original",
+          "value": "classic"
+        },
+        {
+          "label": "Landscape",
+          "value": "wide"
+        },
+        {
+          "label": "Square",
+          "value": "square"
+        },
+        {
+          "label": "Portrait",
+          "value": "portrait"
+        }
+      ]
+    },
+    {
+      "key": "maxWidth",
+      "label": "Max width (px)",
+      "kind": "number",
+      "group": "Card",
+      "default": 534,
+      "min": 240,
+      "max": 960,
+      "step": 2
+    },
+    {
+      "key": "fill",
+      "label": "Frame fill (%)",
+      "kind": "number",
+      "group": "Card",
+      "default": 88,
+      "min": 50,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "radius",
+      "label": "Corner radius (px)",
+      "kind": "number",
+      "group": "Card",
+      "default": 32,
+      "min": 0,
+      "max": 120,
+      "step": 1
+    },
+    {
+      "key": "showCaption",
+      "label": "Show caption",
+      "kind": "boolean",
+      "group": "Caption",
+      "default": true
+    },
+    {
+      "key": "caption",
+      "label": "Caption",
+      "kind": "text",
+      "group": "Caption",
+      "default": "The last light changes shape",
+      "maxLength": 100
+    },
+    {
+      "key": "textCase",
+      "label": "Letter case",
+      "kind": "select",
+      "group": "Caption",
+      "default": "none",
+      "options": [
+        {
+          "label": "As typed",
+          "value": "none"
+        },
+        {
+          "label": "Uppercase",
+          "value": "uppercase"
+        },
+        {
+          "label": "Lowercase",
+          "value": "lowercase"
+        },
+        {
+          "label": "Capitalize",
+          "value": "capitalize"
+        }
+      ]
+    },
+    {
+      "key": "balance",
+      "label": "Balance lines",
+      "kind": "boolean",
+      "group": "Caption",
+      "default": false
+    },
+    {
+      "key": "captionOpacity",
+      "label": "Text opacity (%)",
+      "kind": "number",
+      "group": "Caption",
+      "default": 100,
+      "min": 10,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "shadow",
+      "label": "Text shadow (%)",
+      "kind": "number",
+      "group": "Caption",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "typeface",
+      "label": "Typeface",
+      "kind": "select",
+      "group": "Typography",
+      "default": "geist-serif",
+      "options": [
+        {
+          "label": "Geist Serif",
+          "value": "geist-serif"
+        },
+        {
+          "label": "Asul",
+          "value": "asul"
+        },
+        {
+          "label": "Classic serif",
+          "value": "serif"
+        },
+        {
+          "label": "System sans",
+          "value": "sans"
+        },
+        {
+          "label": "Monospace",
+          "value": "mono"
+        }
+      ]
+    },
+    {
+      "key": "googleFont",
+      "label": "Google Font family",
+      "kind": "text",
+      "group": "Typography",
+      "default": "",
+      "maxLength": 90
+    },
+    {
+      "key": "fontSize",
+      "label": "Type size (px)",
+      "kind": "number",
+      "group": "Typography",
+      "default": 32,
+      "min": 16,
+      "max": 68,
+      "step": 1
+    },
+    {
+      "key": "fontWeight",
+      "label": "Font weight",
+      "kind": "number",
+      "group": "Typography",
+      "default": 400,
+      "min": 100,
+      "max": 900,
+      "step": 100
+    },
+    {
+      "key": "italic",
+      "label": "Italic",
+      "kind": "boolean",
+      "group": "Typography",
+      "default": false
+    },
+    {
+      "key": "leading",
+      "label": "Line height (%)",
+      "kind": "number",
+      "group": "Typography",
+      "default": 110,
+      "min": 95,
+      "max": 155,
+      "step": 1
+    },
+    {
+      "key": "tracking",
+      "label": "Tracking (%)",
+      "kind": "number",
+      "group": "Typography",
+      "default": -2,
+      "min": -6,
+      "max": 12,
+      "step": 1
+    },
+    {
+      "key": "wordSpacing",
+      "label": "Word spacing (%)",
+      "kind": "number",
+      "group": "Typography",
+      "default": 0,
+      "min": -15,
+      "max": 50,
+      "step": 1
+    },
+    {
+      "key": "horizontal",
+      "label": "Horizontal",
+      "kind": "select",
+      "group": "Placement",
+      "default": "right",
+      "options": [
+        {
+          "label": "Right",
+          "value": "right"
+        },
+        {
+          "label": "Centre",
+          "value": "center"
+        },
+        {
+          "label": "Left",
+          "value": "left"
+        }
+      ]
+    },
+    {
+      "key": "vertical",
+      "label": "Vertical",
+      "kind": "select",
+      "group": "Placement",
+      "default": "bottom",
+      "options": [
+        {
+          "label": "Bottom",
+          "value": "bottom"
+        },
+        {
+          "label": "Middle",
+          "value": "center"
+        },
+        {
+          "label": "Top",
+          "value": "top"
+        }
+      ]
+    },
+    {
+      "key": "align",
+      "label": "Text alignment",
+      "kind": "select",
+      "group": "Placement",
+      "default": "left",
+      "options": [
+        {
+          "label": "Left",
+          "value": "left"
+        },
+        {
+          "label": "Centre",
+          "value": "center"
+        },
+        {
+          "label": "Right",
+          "value": "right"
+        }
+      ]
+    },
+    {
+      "key": "captionWidth",
+      "label": "Text width (px)",
+      "kind": "number",
+      "group": "Placement",
+      "default": 242,
+      "min": 140,
+      "max": 502,
+      "step": 1
+    },
+    {
+      "key": "insetX",
+      "label": "Side inset (px)",
+      "kind": "number",
+      "group": "Placement",
+      "default": 17,
+      "min": 0,
+      "max": 128,
+      "step": 1
+    },
+    {
+      "key": "insetY",
+      "label": "Vertical inset (px)",
+      "kind": "number",
+      "group": "Placement",
+      "default": 33,
+      "min": 0,
+      "max": 128,
+      "step": 1
+    },
+    {
+      "key": "phoneScale",
+      "label": "Phone type scale (%)",
+      "kind": "number",
+      "group": "Placement",
+      "default": 100,
+      "min": 70,
+      "max": 160,
+      "step": 1
+    },
+    {
+      "key": "blur",
+      "label": "Softness (px)",
+      "kind": "number",
+      "group": "Colour field",
+      "default": 104,
+      "min": 24,
+      "max": 168,
+      "step": 1
+    },
+    {
+      "key": "scale",
+      "label": "Shape scale (%)",
+      "kind": "number",
+      "group": "Colour field",
+      "default": 100,
+      "min": 60,
+      "max": 140,
+      "step": 1
+    },
+    {
+      "key": "shiftX",
+      "label": "Horizontal shift (%)",
+      "kind": "number",
+      "group": "Colour field",
+      "default": 0,
+      "min": -50,
+      "max": 50,
+      "step": 1
+    },
+    {
+      "key": "shiftY",
+      "label": "Vertical shift (%)",
+      "kind": "number",
+      "group": "Colour field",
+      "default": 0,
+      "min": -50,
+      "max": 50,
+      "step": 1
+    },
+    {
+      "key": "opacity",
+      "label": "Colour density (%)",
+      "kind": "number",
+      "group": "Tone",
+      "default": 78,
+      "min": 40,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "contrast",
+      "label": "Contrast (%)",
+      "kind": "number",
+      "group": "Tone",
+      "default": 200,
+      "min": 80,
+      "max": 260,
+      "step": 1
+    },
+    {
+      "key": "brightness",
+      "label": "Brightness (%)",
+      "kind": "number",
+      "group": "Tone",
+      "default": 100,
+      "min": 50,
+      "max": 160,
+      "step": 1
+    },
+    {
+      "key": "saturation",
+      "label": "Saturation (%)",
+      "kind": "number",
+      "group": "Tone",
+      "default": 100,
+      "min": 0,
+      "max": 200,
+      "step": 1
+    },
+    {
+      "key": "grain",
+      "label": "Grain (%)",
+      "kind": "number",
+      "group": "Grain",
+      "default": 38,
+      "min": 0,
+      "max": 75,
+      "step": 1
+    },
+    {
+      "key": "grainSize",
+      "label": "Grain scale (%)",
+      "kind": "number",
+      "group": "Grain",
+      "default": 100,
+      "min": 60,
+      "max": 250,
+      "step": 5
+    },
+    {
+      "key": "animateGrain",
+      "label": "Animate grain",
+      "kind": "boolean",
+      "group": "Grain",
+      "default": true
+    },
+    {
+      "key": "grainRate",
+      "label": "Changes per 5s",
+      "kind": "number",
+      "group": "Grain",
+      "default": 6,
+      "min": 1,
+      "max": 30,
+      "step": 1
+    },
+    {
+      "key": "playing",
+      "label": "Play the field",
+      "kind": "boolean",
+      "group": "Playback",
+      "default": true
+    },
+    {
+      "key": "period",
+      "label": "Cycle (seconds)",
+      "kind": "number",
+      "group": "Playback",
+      "default": 60,
+      "min": 10,
+      "max": 120,
+      "step": 1
+    },
+    {
+      "key": "start",
+      "label": "Opening frame (%)",
+      "kind": "number",
+      "group": "Playback",
+      "default": 0,
+      "min": 0,
+      "max": 99,
+      "step": 1
+    },
+    {
+      "key": "reverse",
+      "label": "Reverse",
+      "kind": "boolean",
+      "group": "Playback",
+      "default": false
+    },
+    {
+      "key": "path",
+      "label": "Motion path",
+      "kind": "select",
+      "group": "Movement",
+      "default": "wave",
+      "options": [
+        {
+          "label": "Wave",
+          "value": "wave"
+        },
+        {
+          "label": "Orbit",
+          "value": "orbit"
+        },
+        {
+          "label": "Drift",
+          "value": "drift"
+        }
+      ]
+    },
+    {
+      "key": "travelX",
+      "label": "Horizontal travel (px)",
+      "kind": "number",
+      "group": "Movement",
+      "default": 300,
+      "min": 0,
+      "max": 400,
+      "step": 5
+    },
+    {
+      "key": "travelY",
+      "label": "Vertical travel (px)",
+      "kind": "number",
+      "group": "Movement",
+      "default": 150,
+      "min": 0,
+      "max": 300,
+      "step": 5
+    },
+    {
+      "key": "ease",
+      "label": "Easing (%)",
+      "kind": "number",
+      "group": "Movement",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "coalTravel",
+      "label": "Deep tone (%)",
+      "kind": "number",
+      "group": "Travel by tone",
+      "default": 100,
+      "min": 0,
+      "max": 180,
+      "step": 1
+    },
+    {
+      "key": "flameTravel",
+      "label": "Middle tone (%)",
+      "kind": "number",
+      "group": "Travel by tone",
+      "default": 100,
+      "min": 0,
+      "max": 180,
+      "step": 1
+    },
+    {
+      "key": "lightTravel",
+      "label": "Light tone (%)",
+      "kind": "number",
+      "group": "Travel by tone",
+      "default": 100,
+      "min": 0,
+      "max": 180,
+      "step": 1
+    }
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "assets": [
+    {
+      "path": "assets/asul-regular.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "Asul by Mariela Monsalve.",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/OFL.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "Asul contributors.",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/grain.svg",
+      "contentType": "image/svg+xml",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen. Procedural fine grain.",
+        "license": "MIT"
+      }
+    },
+    {
+      "path": "assets/geist-serif-regular.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "license": "SIL Open Font License 1.1",
+        "attribution": "The Geist Project Authors. See assets/OFL-Geist-Serif.txt."
+      }
+    },
+    {
+      "path": "assets/OFL-Geist-Serif.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "license": "SIL Open Font License 1.1",
+        "attribution": "The Geist Project Authors. See assets/OFL-Geist-Serif.txt."
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Hold the chosen opening frame with still grain and a static caption.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Last light",
+      "settings": {
+        "coal": "#000000",
+        "flame": "#ff5500",
+        "light": "#ff9900",
+        "ink": "#ffffff"
+      }
+    },
+    {
+      "name": "Blue hour",
+      "settings": {
+        "coal": "#07111d",
+        "flame": "#335d88",
+        "light": "#a7dbe6",
+        "ink": "#ffffff"
+      }
+    },
+    {
+      "name": "Wild plum",
+      "settings": {
+        "coal": "#19101c",
+        "flame": "#934363",
+        "light": "#f1b193",
+        "ink": "#ffffff"
+      }
+    },
+    {
+      "name": "Sea glass",
+      "settings": {
+        "coal": "#041817",
+        "flame": "#20826d",
+        "light": "#a1dfb1",
+        "ink": "#ffffff"
+      }
+    }
+  ]
+}

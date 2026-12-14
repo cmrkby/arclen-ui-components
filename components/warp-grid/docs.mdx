@@ -1,0 +1,31 @@
+# Warp Grid
+
+Choose Lens or Twist at the top of Customize. Lens enlarges the dots under your pointer. Twist rotates them around it. A touch activates the field until release. The selected effect is the one your installed grid opens with.
+
+## Design
+
+Carbon uses Arclen Ember dots on black for both Lens and Twist. The palette stays the same when the site theme changes. Choose Ultramarine & sulfur for the blue and yellow backgrounds. A starting look sets the colours for both modes and keeps your other edits. Design shows the background and dot colours for the selected effect. You can switch effects without losing individual edits.
+
+Rows sets the vertical spacing. Cell width stretches each column relative to that spacing. Set dot size, shape and opacity independently of the lines. Turn off Match dot colour to give the lines their own colour. Set dot opacity to zero for a wireframe, or hide the lines for a field of dots.
+
+## Motion
+
+Pointer starts still. Response time controls how quickly the effect grows and follows your pointer. Lower it for a tighter response or raise it for a longer glide. Settle time controls how quickly the grid flattens when you leave.
+
+Choose Fixed point under Movement, then click or tap the catalogue preview to place the centre. Use Centre X and Centre Y for precise adjustments with the arrow keys. Both exports save the position as percentages of the stage, so the centre stays in the same relative spot as the stage resizes. Only the catalogue lets you place it by tapping.
+
+Orbit moves the effect around the stage. Use the pause button to hold the current frame. Replay starts the selected movement over. With reduced motion, Pointer and Orbit show a flat grid. Fixed point keeps its static shape. You can still switch modes in Customize.
+
+Both radii are percentages of stage height. Negative bulge pinches the grid inward. Negative angles reverse Twist. Set stage tilt to zero to keep the edges level. Dot growth affects the dots nearest the centre of the effect.
+
+## Switch
+
+By default the grid has no Lens or Twist buttons. Turn on Show mode switch to let visitors change the effect. You can edit the labels, colours and placement. Use Tab to reach the buttons and Space or Enter to choose a mode. In the catalogue, choosing a mode on the grid also updates the saved opening effect. After installation, a visitor’s selection lasts for the current session.
+
+Orbit has its own pause button even when the mode switch is hidden. It shares the switch position and glass styling.
+
+## Install
+
+The React package includes the wrapper, Canvas 2D renderer, stylesheet and settings manifest. The HTML download runs locally with the same settings. Both draw the grid without external images. The configured install saves your design and motion choices. The current pointer position, pause state, preview size and catalogue card demonstration stay in the preview.
+
+The React wrapper fills the viewport by default. Override its height to fit a section. Give the parent an explicit height when mounting the core directly. Without JavaScript the grid is static.
