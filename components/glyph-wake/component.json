@@ -1,0 +1,479 @@
+{
+  "id": "glyph-wake",
+  "name": "Glyph Wake",
+  "category": "Heroes",
+  "tier": "free",
+  "version": "1.0.0",
+  "description": "Move across the title to leave a trail of characters. Drag to deepen the ripples, then watch them fade behind the type.",
+  "keywords": [
+    "hero",
+    "ripple",
+    "glyphs",
+    "pointer"
+  ],
+  "settings": [
+    {
+      "key": "ground",
+      "label": "Background",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#000000"
+    },
+    {
+      "key": "ink",
+      "label": "Text",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#ffffff"
+    },
+    {
+      "key": "signal",
+      "label": "Glyphs",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#f54e00"
+    },
+    {
+      "key": "characterSet",
+      "label": "Character set",
+      "kind": "select",
+      "group": "Glyph field",
+      "default": "classic",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "binary",
+          "label": "Binary"
+        },
+        {
+          "value": "symbols",
+          "label": "Symbols"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        }
+      ]
+    },
+    {
+      "key": "characters",
+      "label": "Custom characters",
+      "kind": "text",
+      "group": "Glyph field",
+      "default": ".:=+*#@",
+      "maxLength": 64
+    },
+    {
+      "key": "spacing",
+      "label": "Grid spacing (px)",
+      "kind": "number",
+      "group": "Glyph field",
+      "default": 12,
+      "min": 8,
+      "max": 28,
+      "step": 1
+    },
+    {
+      "key": "rowHeight",
+      "label": "Row height (%)",
+      "kind": "number",
+      "group": "Glyph field",
+      "default": 115,
+      "min": 70,
+      "max": 180,
+      "step": 5
+    },
+    {
+      "key": "glyphSize",
+      "label": "Glyph size (%)",
+      "kind": "number",
+      "group": "Glyph field",
+      "default": 100,
+      "min": 50,
+      "max": 160,
+      "step": 5
+    },
+    {
+      "key": "intensity",
+      "label": "Wake brightness (%)",
+      "kind": "number",
+      "group": "Glyph field",
+      "default": 78,
+      "min": 10,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "heading",
+      "label": "Heading",
+      "kind": "text",
+      "group": "Content",
+      "default": "Glyph Wake",
+      "maxLength": 100
+    },
+    {
+      "key": "hint",
+      "label": "Hint",
+      "kind": "text",
+      "group": "Content",
+      "default": "Move to disturb the field",
+      "maxLength": 100
+    },
+    {
+      "key": "typeface",
+      "label": "Heading font",
+      "kind": "select",
+      "group": "Heading",
+      "default": "inter",
+      "options": [
+        {
+          "value": "inter",
+          "label": "Inter"
+        },
+        {
+          "value": "sans",
+          "label": "System sans"
+        },
+        {
+          "value": "serif",
+          "label": "System serif"
+        },
+        {
+          "value": "mono",
+          "label": "System mono"
+        }
+      ]
+    },
+    {
+      "key": "googleFont",
+      "label": "Heading Google font",
+      "kind": "text",
+      "group": "Heading",
+      "default": "",
+      "maxLength": 90
+    },
+    {
+      "key": "fontWeight",
+      "label": "Heading weight",
+      "kind": "number",
+      "group": "Heading",
+      "default": 400,
+      "min": 100,
+      "max": 900,
+      "step": 100
+    },
+    {
+      "key": "italic",
+      "label": "Heading italic",
+      "kind": "boolean",
+      "group": "Heading",
+      "default": false
+    },
+    {
+      "key": "fontSize",
+      "label": "Heading scale (%)",
+      "kind": "number",
+      "group": "Heading",
+      "default": 100,
+      "min": 50,
+      "max": 180,
+      "step": 5
+    },
+    {
+      "key": "tracking",
+      "label": "Heading tracking (%)",
+      "kind": "number",
+      "group": "Heading",
+      "default": -6,
+      "min": -10,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "key": "leading",
+      "label": "Heading line height (%)",
+      "kind": "number",
+      "group": "Heading",
+      "default": 110,
+      "min": 90,
+      "max": 180,
+      "step": 5
+    },
+    {
+      "key": "hintTypeface",
+      "label": "Hint font",
+      "kind": "select",
+      "group": "Hint",
+      "default": "inter",
+      "options": [
+        {
+          "value": "inter",
+          "label": "Inter"
+        },
+        {
+          "value": "sans",
+          "label": "System sans"
+        },
+        {
+          "value": "serif",
+          "label": "System serif"
+        },
+        {
+          "value": "mono",
+          "label": "System mono"
+        }
+      ]
+    },
+    {
+      "key": "hintGoogleFont",
+      "label": "Hint Google font",
+      "kind": "text",
+      "group": "Hint",
+      "default": "",
+      "maxLength": 90
+    },
+    {
+      "key": "hintFontWeight",
+      "label": "Hint weight",
+      "kind": "number",
+      "group": "Hint",
+      "default": 400,
+      "min": 100,
+      "max": 900,
+      "step": 100
+    },
+    {
+      "key": "hintItalic",
+      "label": "Hint italic",
+      "kind": "boolean",
+      "group": "Hint",
+      "default": false
+    },
+    {
+      "key": "hintFontSize",
+      "label": "Hint scale (%)",
+      "kind": "number",
+      "group": "Hint",
+      "default": 100,
+      "min": 50,
+      "max": 180,
+      "step": 5
+    },
+    {
+      "key": "hintTracking",
+      "label": "Hint tracking (%)",
+      "kind": "number",
+      "group": "Hint",
+      "default": -2,
+      "min": -10,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "key": "hintLeading",
+      "label": "Hint line height (%)",
+      "kind": "number",
+      "group": "Hint",
+      "default": 130,
+      "min": 90,
+      "max": 180,
+      "step": 5
+    },
+    {
+      "key": "align",
+      "label": "Alignment",
+      "kind": "select",
+      "group": "Text layout",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Centre"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "key": "gap",
+      "label": "Line gap (px)",
+      "kind": "number",
+      "group": "Text layout",
+      "default": 44,
+      "min": 0,
+      "max": 90,
+      "step": 1
+    },
+    {
+      "key": "hintOpacity",
+      "label": "Hint opacity (%)",
+      "kind": "number",
+      "group": "Text layout",
+      "default": 65,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "phoneScale",
+      "label": "Phone type scale (%)",
+      "kind": "number",
+      "group": "Text layout",
+      "default": 100,
+      "min": 60,
+      "max": 140,
+      "step": 5
+    },
+    {
+      "key": "playing",
+      "label": "Enable wake",
+      "kind": "boolean",
+      "group": "Ripples",
+      "default": true
+    },
+    {
+      "key": "strength",
+      "label": "Ripple strength (%)",
+      "kind": "number",
+      "group": "Ripples",
+      "default": 100,
+      "min": 10,
+      "max": 200,
+      "step": 5
+    },
+    {
+      "key": "spread",
+      "label": "Ripple spread (%)",
+      "kind": "number",
+      "group": "Ripples",
+      "default": 100,
+      "min": 25,
+      "max": 150,
+      "step": 5
+    },
+    {
+      "key": "decay",
+      "label": "Fade time (ms)",
+      "kind": "number",
+      "group": "Ripples",
+      "default": 1450,
+      "min": 300,
+      "max": 3200,
+      "step": 50
+    },
+    {
+      "key": "radius",
+      "label": "Brush radius (cells)",
+      "kind": "number",
+      "group": "Pointer",
+      "default": 2,
+      "min": 1,
+      "max": 8,
+      "step": 1
+    },
+    {
+      "key": "sensitivity",
+      "label": "Sensitivity (%)",
+      "kind": "number",
+      "group": "Pointer",
+      "default": 100,
+      "min": 10,
+      "max": 250,
+      "step": 5
+    },
+    {
+      "key": "dragBoost",
+      "label": "Drag boost (%)",
+      "kind": "number",
+      "group": "Pointer",
+      "default": 80,
+      "min": 0,
+      "max": 200,
+      "step": 5
+    },
+    {
+      "key": "pressStrength",
+      "label": "Press strength (%)",
+      "kind": "number",
+      "group": "Pointer",
+      "default": 100,
+      "min": 10,
+      "max": 200,
+      "step": 5
+    }
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "assets": [
+    {
+      "path": "assets/inter.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Inter Project Authors.",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/OFL.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Inter Project Authors.",
+        "license": "SIL Open Font License 1.1"
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Keep a stationary title and show a fixed glyph imprint only when activated.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Arclen Ember",
+      "settings": {
+        "ground": "#000000",
+        "ink": "#ffffff",
+        "signal": "#f54e00"
+      }
+    },
+    {
+      "name": "Carbon",
+      "settings": {
+        "ground": "#000000",
+        "ink": "#e3e3e3",
+        "signal": "#ffffff"
+      }
+    },
+    {
+      "name": "Phosphor",
+      "settings": {
+        "ground": "#07110a",
+        "ink": "#d8edd7",
+        "signal": "#86ffad"
+      }
+    },
+    {
+      "name": "Paper",
+      "settings": {
+        "ground": "#efece4",
+        "ink": "#292620",
+        "signal": "#584338"
+      }
+    }
+  ]
+}

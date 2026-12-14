@@ -1,0 +1,31 @@
+# Activity Trail
+
+The opening frame shows your question, a small monochrome orb beside the status and a quiet waveform. A thin line connects each new step to the one above it. The active dot fades to grey when the step finishes. The session reads the source labels, reveals your activity notes and folds the timeline as the answer appears. All of the text comes from your settings. No AI service, search request or account is required.
+
+## Write a session
+
+Set the question and search topic in Content. Choose one to three steps. Use Edit step to pair each title and progress note with a source, its supporting text and an answer paragraph. Reducing the step count hides the extra steps and keeps their text for later. Turn off Show sources to remove the chips and citations together.
+
+Select a source in the trail or the answer to read the same note. Playback waits while the note is open. Dismiss it with Escape, the close button or a click outside. Select the status to review or hide the timeline. Tab reaches each control and Enter or Space activates it.
+
+## Appearance and playback
+
+The conversation opens without a card. In Design, turn on Show card under Layout. Set the card background and border colour in Palette. Adjust the radius, border width and shadow opacity in Layout. Set the border width or shadow opacity to zero to remove that detail. Turning the card off keeps those values, the text width and your place in playback. The card choice and its settings carry into React, vanilla and HTML exports.
+
+In Site mode the conversation follows the catalogue theme. Ember marks the current step. Choose Reading room for a light background with a violet dot. Switch off Tint dots in Design to use the text colour. The orb adapts to the backdrop or the card background when the card is on. Fine rings, Particle sphere and Dot matrix use the dot colour instead. A starting look or an edited colour pins the whole palette, including in exports. Return to Site to follow the theme again. An installed component follows the system or an ancestor with data-theme set to light or dark. Set followTheme to false when supplying a fixed palette.
+
+Set the conversation and answer fonts separately. Inter is the default for both. Inter and the optional Geist Mono are bundled. Selecting a Google Font requests it online and falls back to Inter if unavailable. Phone scale applies when the component is 500 px wide or narrower.
+
+In Motion, turn off Connecting line to separate the dots. Indicator starts on Searching. A meridian sweeps across a dotted globe. Try 20 px for an inline indicator or 64 px for a larger globe. The size slider uses the nearest tuned drawing at 20, 32 or 64 px. Choose None for a text-only status. Indicator speed changes the orb without changing how long the steps take. Pausing or opening a source freezes the orb. Ask again restarts it. Reduced motion uses a still frame. The wave fades as the answer finishes. Lower its opacity or switch it off to keep the focus on the text.
+
+Under Motion, open Signal to choose a Shimmer style for the status and active step. Linear sweeps straight across the letters every 2 seconds. Soft uses a slight angle and eases in and out over 2.8 seconds. Turn off Shimmer to keep the labels still without losing your style choice. Both settings carry into React, vanilla and HTML exports.
+
+Activity duration sets the time before the answer starts. Soft stream reserves each paragraph’s space and fades in whole words. Word fade adjusts the overlap between words. Typewriter reveals characters. Instant shows the complete answer after the research steps. Fold duration sets how quickly the timeline closes. Pause holds your place. Skip to answer finishes the session. Ask again starts over. Turn off Start on open to wait for Start session. With reduced motion, starting shows the complete answer immediately. It stays possible to open the trail and read sources.
+
+## Installation
+
+The indicator is drawn locally. The HTML download works offline with the included fonts.
+
+React, vanilla and the HTML download include the renderer, controls, authored text, timing, CSS and local Geist Mono and Inter fonts with their licences. The React wrapper fills the viewport by default. Set its height through style for a shorter section. Give a vanilla mount an explicit height. The panel scrolls inside that space when needed. Without JavaScript the question and answer remain readable.
+
+The catalogue viewport and its toolbar replay control stay in the editor. The thumbnail uses a shorter session and hides the player buttons. The full preview and your install use your saved settings.

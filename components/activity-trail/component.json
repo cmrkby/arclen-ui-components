@@ -1,0 +1,837 @@
+{
+  "id": "activity-trail",
+  "name": "Activity Trail",
+  "category": "Feedback",
+  "tier": "free",
+  "version": "1.0.0",
+  "description": "A scripted research session with an expandable timeline and an answer that appears word by word. Open a citation to read its source note.",
+  "keywords": [
+    "activity",
+    "research",
+    "sources",
+    "streaming",
+    "replay",
+    "chat"
+  ],
+  "settings": [
+    {
+      "key": "followTheme",
+      "label": "Follow site theme",
+      "kind": "boolean",
+      "group": "Palette",
+      "default": true
+    },
+    {
+      "key": "ground",
+      "label": "Backdrop",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#000000"
+    },
+    {
+      "key": "paper",
+      "label": "Bubble and chips",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#111111"
+    },
+    {
+      "key": "ink",
+      "label": "Text",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#f5f5f5"
+    },
+    {
+      "key": "accent",
+      "label": "Emphasis",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#b8b8b8"
+    },
+    {
+      "key": "tintDots",
+      "label": "Tint dots",
+      "kind": "boolean",
+      "group": "Palette",
+      "default": true
+    },
+    {
+      "key": "dotColor",
+      "label": "Dot colour",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#f54e00"
+    },
+    {
+      "key": "cardBackground",
+      "label": "Card background",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#111111"
+    },
+    {
+      "key": "cardBorder",
+      "label": "Card border",
+      "kind": "color",
+      "group": "Palette",
+      "default": "#282828"
+    },
+    {
+      "key": "width",
+      "label": "Content width (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 704,
+      "min": 480,
+      "max": 960,
+      "step": 8
+    },
+    {
+      "key": "inset",
+      "label": "Padding (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 32,
+      "min": 12,
+      "max": 56,
+      "step": 2
+    },
+    {
+      "key": "bubbleRadius",
+      "label": "Question radius (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 19,
+      "min": 0,
+      "max": 36,
+      "step": 1
+    },
+    {
+      "key": "gap",
+      "label": "Step spacing (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 16,
+      "min": 8,
+      "max": 36,
+      "step": 1
+    },
+    {
+      "key": "showCard",
+      "label": "Show card",
+      "kind": "boolean",
+      "group": "Layout",
+      "default": false
+    },
+    {
+      "key": "radius",
+      "label": "Card radius (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 26,
+      "min": 0,
+      "max": 48,
+      "step": 1
+    },
+    {
+      "key": "cardBorderWidth",
+      "label": "Border width (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 1,
+      "min": 0,
+      "max": 4,
+      "step": 1
+    },
+    {
+      "key": "cardShadow",
+      "label": "Shadow opacity (%)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 4,
+      "min": 0,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "key": "indicator",
+      "label": "Indicator",
+      "kind": "select",
+      "group": "Signal",
+      "default": "searching",
+      "options": [
+        {
+          "value": "searching",
+          "label": "Searching"
+        },
+        {
+          "value": "working",
+          "label": "Working"
+        },
+        {
+          "value": "solving",
+          "label": "Solving"
+        },
+        {
+          "value": "listening",
+          "label": "Listening"
+        },
+        {
+          "value": "connecting",
+          "label": "Connecting"
+        },
+        {
+          "value": "weaving",
+          "label": "Weaving"
+        },
+        {
+          "value": "composing",
+          "label": "Composing"
+        },
+        {
+          "value": "breathing",
+          "label": "Breathing"
+        },
+        {
+          "value": "shaping",
+          "label": "Shaping"
+        },
+        {
+          "value": "rings",
+          "label": "Fine rings"
+        },
+        {
+          "value": "sphere",
+          "label": "Particle sphere"
+        },
+        {
+          "value": "matrix",
+          "label": "Dot matrix"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "key": "indicatorSize",
+      "label": "Indicator size (px)",
+      "kind": "number",
+      "group": "Signal",
+      "default": 20,
+      "min": 12,
+      "max": 64,
+      "step": 1
+    },
+    {
+      "key": "indicatorSpeed",
+      "label": "Indicator speed (%)",
+      "kind": "number",
+      "group": "Signal",
+      "default": 100,
+      "min": 0,
+      "max": 200,
+      "step": 5
+    },
+    {
+      "key": "wave",
+      "label": "Waveform",
+      "kind": "boolean",
+      "group": "Signal",
+      "default": true
+    },
+    {
+      "key": "amplitude",
+      "label": "Wave height (%)",
+      "kind": "number",
+      "group": "Signal",
+      "default": 60,
+      "min": 30,
+      "max": 130,
+      "step": 5
+    },
+    {
+      "key": "waveOpacity",
+      "label": "Wave opacity (%)",
+      "kind": "number",
+      "group": "Signal",
+      "default": 48,
+      "min": 10,
+      "max": 100,
+      "step": 2
+    },
+    {
+      "key": "timer",
+      "label": "Elapsed time",
+      "kind": "boolean",
+      "group": "Signal",
+      "default": true
+    },
+    {
+      "key": "showLine",
+      "label": "Connecting line",
+      "kind": "boolean",
+      "group": "Signal",
+      "default": true
+    },
+    {
+      "key": "shimmer",
+      "label": "Shimmer",
+      "kind": "boolean",
+      "group": "Signal",
+      "default": true
+    },
+    {
+      "key": "shimmerStyle",
+      "label": "Shimmer style",
+      "kind": "select",
+      "group": "Signal",
+      "default": "linear",
+      "options": [
+        {
+          "value": "linear",
+          "label": "Linear"
+        },
+        {
+          "value": "soft",
+          "label": "Soft"
+        }
+      ]
+    },
+    {
+      "key": "question",
+      "label": "Question",
+      "kind": "text",
+      "group": "Session",
+      "default": "Which wall should we use for the opening print?",
+      "maxLength": 240
+    },
+    {
+      "key": "search",
+      "label": "Search topic",
+      "kind": "text",
+      "group": "Session",
+      "default": "Sightlines, daylight and wall space",
+      "maxLength": 160
+    },
+    {
+      "key": "count",
+      "label": "Number of steps",
+      "kind": "number",
+      "group": "Session",
+      "default": 3,
+      "min": 1,
+      "max": 3,
+      "step": 1
+    },
+    {
+      "key": "sources",
+      "label": "Show sources",
+      "kind": "boolean",
+      "group": "Session",
+      "default": true
+    },
+    {
+      "key": "step1",
+      "label": "Step title 1",
+      "kind": "text",
+      "group": "Step 1",
+      "default": "Tracing the entrance",
+      "maxLength": 80
+    },
+    {
+      "key": "detail1",
+      "label": "Activity note 1",
+      "kind": "text",
+      "group": "Step 1",
+      "default": "The east wall is visible from the doorway. Visitors only see the north wall after the first turn.",
+      "maxLength": 400
+    },
+    {
+      "key": "source1",
+      "label": "Source 1",
+      "kind": "text",
+      "group": "Step 1",
+      "default": "Floor plan",
+      "maxLength": 50
+    },
+    {
+      "key": "excerpt1",
+      "label": "Source note 1",
+      "kind": "text",
+      "group": "Step 1",
+      "default": "Room A · The entry faces the east wall across a six-metre opening. A partition hides the north wall.",
+      "maxLength": 500
+    },
+    {
+      "key": "answer1",
+      "label": "Paragraph 1",
+      "kind": "text",
+      "group": "Step 1",
+      "default": "Use the east wall. It’s the first wall visitors see from the door.",
+      "maxLength": 800
+    },
+    {
+      "key": "step2",
+      "label": "Step title 2",
+      "kind": "text",
+      "group": "Step 2",
+      "default": "Checking the afternoon light",
+      "maxLength": 80
+    },
+    {
+      "key": "detail2",
+      "label": "Activity note 2",
+      "kind": "text",
+      "group": "Step 2",
+      "default": "Direct sun reaches the far end of the wall. The first two metres stay in soft light.",
+      "maxLength": 400
+    },
+    {
+      "key": "source2",
+      "label": "Source 2",
+      "kind": "text",
+      "group": "Step 2",
+      "default": "Light study",
+      "maxLength": 50
+    },
+    {
+      "key": "excerpt2",
+      "label": "Source note 2",
+      "kind": "text",
+      "group": "Step 2",
+      "default": "14:00–17:00 · A strip of sun moves across the far end of the east wall. The entrance stays in shade.",
+      "maxLength": 500
+    },
+    {
+      "key": "answer2",
+      "label": "Paragraph 2",
+      "kind": "text",
+      "group": "Step 2",
+      "default": "Keep the print within the first two metres to avoid direct sun.",
+      "maxLength": 800
+    },
+    {
+      "key": "step3",
+      "label": "Step title 3",
+      "kind": "text",
+      "group": "Step 3",
+      "default": "Allowing for the frame",
+      "maxLength": 80
+    },
+    {
+      "key": "detail3",
+      "label": "Activity note 3",
+      "kind": "text",
+      "group": "Step 3",
+      "default": "A 120 cm frame leaves 40 cm of space on each side of the print.",
+      "maxLength": 400
+    },
+    {
+      "key": "source3",
+      "label": "Source 3",
+      "kind": "text",
+      "group": "Step 3",
+      "default": "Frame guide",
+      "maxLength": 50
+    },
+    {
+      "key": "excerpt3",
+      "label": "Source note 3",
+      "kind": "text",
+      "group": "Step 3",
+      "default": "Opening print · The outside width of the frame is 120 cm. Allow at least 30 cm on either side.",
+      "maxLength": 500
+    },
+    {
+      "key": "answer3",
+      "label": "Paragraph 3",
+      "kind": "text",
+      "group": "Step 3",
+      "default": "Centre the 120 cm frame with 40 cm of space on either side. Mark the corners with tape and check the view from the entrance.",
+      "maxLength": 800
+    },
+    {
+      "key": "typeface",
+      "label": "Text font",
+      "kind": "select",
+      "group": "Conversation",
+      "default": "inter",
+      "options": [
+        {
+          "value": "inter",
+          "label": "Inter"
+        },
+        {
+          "value": "geist-mono",
+          "label": "Geist Mono"
+        },
+        {
+          "value": "sans",
+          "label": "System sans"
+        },
+        {
+          "value": "serif",
+          "label": "System serif"
+        },
+        {
+          "value": "mono",
+          "label": "System mono"
+        }
+      ]
+    },
+    {
+      "key": "googleFont",
+      "label": "Conversation Google font",
+      "kind": "text",
+      "group": "Conversation",
+      "default": "",
+      "maxLength": 90
+    },
+    {
+      "key": "fontSize",
+      "label": "Conversation size (px)",
+      "kind": "number",
+      "group": "Conversation",
+      "default": 14,
+      "min": 13,
+      "max": 22,
+      "step": 1
+    },
+    {
+      "key": "tracking",
+      "label": "Conversation tracking (%)",
+      "kind": "number",
+      "group": "Conversation",
+      "default": -1,
+      "min": -4,
+      "max": 6,
+      "step": 1
+    },
+    {
+      "key": "leading",
+      "label": "Conversation line height (%)",
+      "kind": "number",
+      "group": "Conversation",
+      "default": 155,
+      "min": 115,
+      "max": 200,
+      "step": 5
+    },
+    {
+      "key": "answerTypeface",
+      "label": "Answer font",
+      "kind": "select",
+      "group": "Answer",
+      "default": "inter",
+      "options": [
+        {
+          "value": "inter",
+          "label": "Inter"
+        },
+        {
+          "value": "geist-mono",
+          "label": "Geist Mono"
+        },
+        {
+          "value": "sans",
+          "label": "System sans"
+        },
+        {
+          "value": "serif",
+          "label": "System serif"
+        },
+        {
+          "value": "mono",
+          "label": "System mono"
+        }
+      ]
+    },
+    {
+      "key": "answerGoogleFont",
+      "label": "Answer Google font",
+      "kind": "text",
+      "group": "Answer",
+      "default": "",
+      "maxLength": 90
+    },
+    {
+      "key": "answerFontSize",
+      "label": "Answer size (px)",
+      "kind": "number",
+      "group": "Answer",
+      "default": 15,
+      "min": 13,
+      "max": 22,
+      "step": 1
+    },
+    {
+      "key": "answerTracking",
+      "label": "Answer tracking (%)",
+      "kind": "number",
+      "group": "Answer",
+      "default": -1,
+      "min": -4,
+      "max": 6,
+      "step": 1
+    },
+    {
+      "key": "answerLeading",
+      "label": "Answer line height (%)",
+      "kind": "number",
+      "group": "Answer",
+      "default": 155,
+      "min": 115,
+      "max": 200,
+      "step": 5
+    },
+    {
+      "key": "phoneScale",
+      "label": "Phone type scale (%)",
+      "kind": "number",
+      "group": "Reading",
+      "default": 95,
+      "min": 80,
+      "max": 115,
+      "step": 5
+    },
+    {
+      "key": "paragraphGap",
+      "label": "Paragraph gap (px)",
+      "kind": "number",
+      "group": "Reading",
+      "default": 15,
+      "min": 6,
+      "max": 36,
+      "step": 1
+    },
+    {
+      "key": "autoplay",
+      "label": "Start on open",
+      "kind": "boolean",
+      "group": "Playback",
+      "default": true
+    },
+    {
+      "key": "controls",
+      "label": "Pause and skip buttons",
+      "kind": "boolean",
+      "group": "Playback",
+      "default": true
+    },
+    {
+      "key": "autoFold",
+      "label": "Fold on answer",
+      "kind": "boolean",
+      "group": "Playback",
+      "default": true
+    },
+    {
+      "key": "showReplay",
+      "label": "Replay button",
+      "kind": "boolean",
+      "group": "Playback",
+      "default": true
+    },
+    {
+      "key": "replayLabel",
+      "label": "Replay label",
+      "kind": "text",
+      "group": "Playback",
+      "default": "Ask again",
+      "maxLength": 40
+    },
+    {
+      "key": "duration",
+      "label": "Activity duration (seconds)",
+      "kind": "number",
+      "group": "Timing",
+      "default": 16,
+      "min": 4,
+      "max": 32,
+      "step": 1
+    },
+    {
+      "key": "rate",
+      "label": "Answer characters per second",
+      "kind": "number",
+      "group": "Timing",
+      "default": 60,
+      "min": 25,
+      "max": 160,
+      "step": 5
+    },
+    {
+      "key": "foldTime",
+      "label": "Fold duration (ms)",
+      "kind": "number",
+      "group": "Timing",
+      "default": 500,
+      "min": 0,
+      "max": 900,
+      "step": 25
+    },
+    {
+      "key": "stream",
+      "label": "Answer reveal",
+      "kind": "select",
+      "group": "Timing",
+      "default": "smooth",
+      "options": [
+        {
+          "value": "smooth",
+          "label": "Soft stream"
+        },
+        {
+          "value": "type",
+          "label": "Typewriter"
+        },
+        {
+          "value": "instant",
+          "label": "Instant"
+        }
+      ]
+    },
+    {
+      "key": "softness",
+      "label": "Word fade (ms)",
+      "kind": "number",
+      "group": "Timing",
+      "default": 420,
+      "min": 100,
+      "max": 800,
+      "step": 20
+    }
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "assets": [
+    {
+      "path": "assets/inter.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Inter Project Authors.",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/OFL.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Inter Project Authors.",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/geist-mono-400.woff2",
+      "rights": {
+        "kind": "licensed",
+        "license": "OFL-1.1",
+        "attribution": "Geist Mono © 2024 The Geist Project Authors. See assets/Geist-Mono-OFL.txt."
+      },
+      "contentType": "font/woff2"
+    },
+    {
+      "path": "assets/Geist-Mono-OFL.txt",
+      "rights": {
+        "kind": "licensed",
+        "license": "OFL-1.1",
+        "attribution": "Geist Mono © 2024 The Geist Project Authors. See assets/Geist-Mono-OFL.txt."
+      },
+      "contentType": "text/plain"
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Show the finished answer immediately. Its activity trail can still be opened.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Ember dots",
+      "settings": {
+        "ground": "#000000",
+        "paper": "#111111",
+        "ink": "#f5f5f5",
+        "accent": "#b8b8b8",
+        "tintDots": true,
+        "dotColor": "#f54e00",
+        "cardBackground": "#111111",
+        "cardBorder": "#282828"
+      }
+    },
+    {
+      "name": "Pure mono",
+      "settings": {
+        "ground": "#000000",
+        "paper": "#111111",
+        "ink": "#f5f5f5",
+        "accent": "#b8b8b8",
+        "tintDots": false,
+        "dotColor": "#f54e00",
+        "cardBackground": "#111111",
+        "cardBorder": "#282828"
+      }
+    },
+    {
+      "name": "Reading room",
+      "settings": {
+        "ground": "#f2f2f2",
+        "paper": "#ffffff",
+        "ink": "#23232b",
+        "accent": "#797ce7",
+        "tintDots": true,
+        "dotColor": "#797ce7",
+        "cardBackground": "#ffffff",
+        "cardBorder": "#e9e9ea"
+      }
+    },
+    {
+      "name": "Daylight",
+      "settings": {
+        "ground": "#f5f5f5",
+        "paper": "#ffffff",
+        "ink": "#1c1c1c",
+        "accent": "#5f5f5f",
+        "tintDots": true,
+        "dotColor": "#f54e00",
+        "cardBackground": "#ffffff",
+        "cardBorder": "#e8e8e8"
+      }
+    },
+    {
+      "name": "Night desk",
+      "settings": {
+        "ground": "#0c0c0c",
+        "paper": "#202020",
+        "ink": "#eeeeee",
+        "accent": "#999999",
+        "tintDots": false,
+        "dotColor": "#f54e00",
+        "cardBackground": "#202020",
+        "cardBorder": "#353535"
+      }
+    },
+    {
+      "name": "Newsprint",
+      "settings": {
+        "ground": "#e9e9e9",
+        "paper": "#fafafa",
+        "ink": "#191919",
+        "accent": "#555555",
+        "tintDots": false,
+        "dotColor": "#f54e00",
+        "cardBackground": "#fafafa",
+        "cardBorder": "#e4e4e4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,629 @@
+[data-arclen-ui='activity-trail'] {
+  height: 100svh;
+}
+@font-face {
+  font-family: ActivityGeistMono;
+  src: url(../assets/geist-mono-400.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: ActivityInter;
+  src: url(../assets/inter.woff2) format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.aui-activity-trail {
+  --surface: var(--at-paper);
+  --card-fill: var(--at-card-background);
+  --card-edge: var(--at-card-border);
+  --ground: var(--at-ground);
+  --text: var(--at-ink);
+  --accent: var(--at-accent);
+  --low: color-mix(in srgb, var(--text) 56%, var(--surface));
+  --secondary: color-mix(in srgb, var(--text) 72%, var(--surface));
+  --edge: color-mix(in srgb, var(--text) 10%, var(--surface));
+  --quiet: color-mix(in srgb, var(--text) 5%, var(--surface));
+  --focus: color-mix(in srgb, var(--accent) 62%, var(--text));
+  position: relative;
+  container-type: size;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  font: 400 var(--at-size)/var(--at-leading) var(--at-font);
+  letter-spacing: var(--at-tracking);
+  background: var(--ground);
+  color: var(--text);
+  text-align: left;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+.aui-activity-trail[data-auto='true'] {
+  color-scheme: light dark;
+  --ground: light-dark(#f5f5f5, #000);
+  --surface: light-dark(#fff, #111111);
+  --card-fill: var(--surface);
+  --card-edge: var(--edge);
+  --text: light-dark(#1c1c1c, #f5f5f5);
+  --accent: light-dark(#5f5f5f, #b8b8b8);
+}
+:where([data-preview-theme='dark'], [data-ds-theme='dark'], [data-theme='dark'])
+  .aui-activity-trail[data-auto='true'] {
+  color-scheme: dark;
+}
+:where([data-preview-theme='light'], [data-ds-theme='light'], [data-theme='light'])
+  .aui-activity-trail[data-auto='true'] {
+  color-scheme: light;
+}
+.aui-activity-trail * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.aui-activity-trail [hidden] {
+  display: none !important;
+}
+.aui-activity-trail :is(p, ol, li) {
+  margin: 0;
+  padding: 0;
+}
+.aui-activity-trail p {
+  white-space: pre-line;
+}
+.aui-activity-trail strong {
+  font-weight: 500;
+  -webkit-text-stroke: 0.22px;
+}
+.aui-activity-trail svg {
+  display: block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.aui-activity-trail button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 8px;
+  appearance: none;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  color: inherit;
+  min-height: 40px;
+  background: none;
+  border: none;
+  border-radius: 12px;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  transition:
+    background-color 0.16s,
+    color 0.16s,
+    transform 0.16s,
+    border-color 0.16s;
+}
+.aui-activity-trail button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.aui-activity-trail button:active {
+  transform: scale(0.97);
+}
+.aui-activity-trail button:disabled {
+  cursor: default;
+}
+.aui-activity-trail .at-viewport {
+  --track: 19px;
+  --scale: 1;
+  --gutter: clamp(8px, 3cqi, 32px);
+  --half: 245px;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
+  overflow: auto;
+  overflow-anchor: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+  padding: var(--gutter);
+  padding-top: max(var(--gutter), 50cqh - var(--half));
+  font-size: calc(var(--at-size) * var(--scale));
+}
+.aui-activity-trail article {
+  position: relative;
+  width: min(100%, var(--at-width));
+  max-width: 100%;
+  --inset: clamp(12px, min(var(--at-pad), 5.5cqi), 56px);
+  --stroke: 0px;
+  /* Keep the same text measure as the original one-pixel frame. */
+  padding: calc(var(--inset) + 1px - var(--stroke));
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.aui-activity-trail[data-card='true'] article {
+  --stroke: var(--at-border-width);
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--text) 2%, transparent), transparent 55%), var(--card-fill);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text) 4%, transparent),
+    0 16px 54px rgb(0 0 0 / var(--at-shadow)),
+    0 2px 6px rgb(0 0 0 / calc(var(--at-shadow) / 2));
+  border: var(--stroke) solid var(--card-edge);
+  border-radius: min(var(--at-radius), 7cqi);
+}
+.aui-activity-trail .at-question {
+  width: fit-content;
+  max-width: 88%;
+  text-wrap: balance;
+  margin: 0 0 clamp(18px, 4cqi, 30px) auto;
+  background: color-mix(in srgb, var(--text) 8%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--text) 4%, transparent);
+  border-radius: var(--at-bubble);
+  padding: 11px 17px;
+  line-height: 1.48;
+}
+.aui-activity-trail .at-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 50px;
+}
+.aui-activity-trail .at-status {
+  gap: 9px;
+  font-size: 1em;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.aui-activity-trail .at-status span,
+.aui-activity-trail li strong {
+  -webkit-text-stroke: 0.23px;
+}
+.aui-activity-trail .at-mark {
+  width: min(var(--at-indicator), 20cqi);
+  height: min(var(--at-indicator), 20cqi);
+  flex: none;
+  color: var(--text);
+}
+.aui-activity-trail .at-status small {
+  color: var(--low);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8em;
+}
+.aui-activity-trail .at-status small:empty {
+  display: none;
+}
+.aui-activity-trail .at-down {
+  width: 15px;
+  color: var(--low);
+  transition: transform 0.24s;
+}
+.aui-activity-trail[data-expanded='true'] .at-down {
+  transform: rotate(180deg);
+}
+.aui-activity-trail .at-status:disabled .at-down {
+  display: none;
+}
+.aui-activity-trail .at-signal {
+  flex: 1 1 0;
+  max-width: 112px;
+  margin-left: auto;
+  opacity: var(--at-wave);
+  transition: opacity 360ms ease;
+  pointer-events: none;
+}
+.aui-activity-trail .at-signal canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--accent);
+  mask-image: linear-gradient(90deg, transparent, #000 18% 82%, transparent);
+}
+.aui-activity-trail[data-phase='settled'] .at-signal,
+.aui-activity-trail[data-phase='opening'] .at-signal {
+  opacity: 0;
+}
+.aui-activity-trail .at-player {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+.aui-activity-trail .at-player button,
+.aui-activity-trail .at-note button {
+  width: 38px;
+  color: var(--secondary);
+  border-radius: 50%;
+}
+.aui-activity-trail .at-player button {
+  font-size: 17px;
+}
+.aui-activity-trail .at-player .at-pause {
+  stroke-width: 3.5;
+}
+.aui-activity-trail .at-player .at-play,
+.aui-activity-trail .at-player .at-skip {
+  fill: currentColor;
+}
+.aui-activity-trail[data-held='false'] .at-play,
+.aui-activity-trail[data-held='true'] .at-pause {
+  display: none;
+}
+.aui-activity-trail .at-fold {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows var(--at-fold) cubic-bezier(0.4, 0, 0.2, 1),
+    opacity calc(var(--at-fold) * 0.77);
+}
+.aui-activity-trail[data-expanded='false'] .at-fold {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+}
+.aui-activity-trail .at-fold > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.aui-activity-trail ol {
+  list-style: none;
+  padding: 11px 0 3px;
+}
+.aui-activity-trail li {
+  display: grid;
+  grid-template-columns: var(--track) 1fr;
+  gap: 10px;
+  position: relative;
+  padding-bottom: var(--at-gap);
+  animation: at-entry 0.34s ease both;
+}
+.aui-activity-trail li:not(:has(~ li:not([hidden]))) {
+  padding-bottom: 0;
+}
+.aui-activity-trail li strong {
+  display: block;
+  font-size: 1em;
+  line-height: 1.55;
+}
+.aui-activity-trail li p {
+  margin-top: 4px;
+  font-size: 1em;
+  line-height: var(--at-leading);
+  color: var(--secondary);
+  max-width: 70ch;
+  text-wrap: wrap;
+}
+.aui-activity-trail .at-node {
+  align-self: start;
+  justify-self: center;
+  width: 6px;
+  height: 6px;
+  margin-top: calc(0.775em - 3px);
+  border-radius: 50%;
+  background: var(--at-dot);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--at-dot) 12%, transparent);
+  transition:
+    background-color 0.25s,
+    box-shadow 0.25s,
+    transform 0.25s;
+}
+.aui-activity-trail li[data-complete='true'] .at-node {
+  background: var(--low);
+  box-shadow: none;
+  transform: scale(0.8);
+}
+.aui-activity-trail[data-line='true'] li:has(~ li:not([hidden])):after {
+  content: '';
+  position: absolute;
+  left: calc(var(--track) / 2 - 0.5px);
+  width: 1px;
+  top: calc(0.775em + 7px);
+  bottom: calc(7px - 0.775em);
+  background: linear-gradient(
+    color-mix(in srgb, var(--text) 38%, var(--surface)),
+    color-mix(in srgb, var(--text) 20%, var(--surface))
+  );
+  transform-origin: top;
+  animation: at-stem 0.38s ease-out both;
+}
+.aui-activity-trail[data-shimmer='true'][data-playing='true']
+  :is(.at-status span, li[data-complete='false'] strong) {
+  width: fit-content;
+  max-width: 100%;
+  position: relative;
+  color: var(--secondary);
+}
+/* Keep the text readable underneath the moving highlight. */
+.aui-activity-trail[data-shimmer='true'][data-playing='true'][data-shimmer-style='linear']
+  :is(.at-status span, li[data-complete='false'] strong)::before {
+  content: attr(data-text) / '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 40%, var(--text) 50%, transparent 60%)
+    100% 0/400% 100% no-repeat;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: at-sheen 2s linear infinite;
+}
+.aui-activity-trail[data-shimmer='true'][data-playing='true'][data-shimmer-style='soft']
+  :is(.at-status span, li[data-complete='false'] strong) {
+  background: linear-gradient(
+      105deg,
+      var(--secondary) 33%,
+      var(--text) 46%,
+      var(--text) 52%,
+      var(--secondary) 64%
+    )
+    100% 0/260% 100% no-repeat;
+  color: transparent;
+  background-clip: text;
+  animation: at-sheen 2.8s ease-in-out infinite;
+}
+.aui-activity-trail .at-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+.aui-activity-trail .at-chips:not(:has(button:not([hidden]))) {
+  display: none;
+}
+.aui-activity-trail .at-source {
+  position: relative;
+  max-width: 100%;
+  gap: 6px;
+  padding: 4px 9px;
+  min-height: 28px;
+  font: 400 12px/1.4 var(--at-font);
+  letter-spacing: -0.02em;
+  border-radius: 9px;
+  border: 1px solid var(--edge);
+  background: var(--quiet);
+  color: var(--secondary);
+  vertical-align: middle;
+  animation: at-entry 0.3s ease-out;
+}
+.aui-activity-trail .at-source svg {
+  width: 14px;
+  height: 14px;
+  color: color-mix(in srgb, var(--text) 60%, var(--accent));
+}
+.aui-activity-trail .at-source[aria-expanded='true'] {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.aui-activity-trail .at-answer,
+.aui-activity-trail .at-transcript {
+  font: 400 calc(var(--at-body) * var(--scale))/var(--at-rhythm) var(--at-answer);
+  letter-spacing: var(--at-spacing);
+}
+.aui-activity-trail .at-answer p,
+.aui-activity-trail .at-transcript p {
+  margin-top: var(--at-space);
+  text-wrap: wrap;
+}
+.aui-activity-trail .at-answer .at-source {
+  font-size: 12px;
+  min-height: 25px;
+  gap: 4px;
+  padding: 1px 6px;
+  vertical-align: 0.08em;
+  border-radius: 7px;
+}
+.aui-activity-trail .at-answer .at-source svg {
+  width: 12px;
+  height: 12px;
+  align-self: center;
+}
+.aui-activity-trail .at-future,
+.aui-activity-trail p[data-typing='true'] .at-source {
+  visibility: hidden;
+}
+.aui-activity-trail .at-word {
+  animation: at-word var(--at-fade) cubic-bezier(0.22, 0.5, 0.38, 1);
+}
+.aui-activity-trail p[data-typing='true'] .at-source {
+  animation: none;
+}
+.aui-activity-trail[data-stream='type'] p[data-typing='true'] > span:after {
+  display: inline-block;
+  content: '';
+  width: 0.44em;
+  height: 0.44em;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-left: 0.22em;
+  vertical-align: 0.07em;
+}
+.aui-activity-trail .at-again {
+  margin-top: 24px;
+  font: 400 13px/1.35 var(--at-font);
+  padding: 8px 15px;
+  border-radius: 30px;
+  border: 1px solid var(--edge);
+  background: var(--quiet);
+  box-shadow: inset 0 1px 0 #ffffff08;
+  max-width: 100%;
+  animation: at-entry 0.25s ease-out;
+}
+.aui-activity-trail .at-again svg {
+  width: 15px;
+  height: 15px;
+}
+.aui-activity-trail .at-note {
+  position: absolute;
+  z-index: 1;
+  overflow: auto;
+  inset: auto;
+  width: min(324px, calc(100% - 16px));
+  max-height: calc(100% - 16px);
+  padding: 17px 18px;
+  background: color-mix(in srgb, var(--text) 5%, var(--surface));
+  border-radius: 17px;
+  border: 1px solid color-mix(in srgb, var(--text) 16%, var(--surface));
+  box-shadow:
+    0 12px 42px #0003,
+    0 2px 8px #0001;
+  font: 400 14px/1.55 var(--at-font);
+  animation: at-entry 0.17s ease-out;
+}
+.aui-activity-trail .at-note button {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+}
+.aui-activity-trail .at-note strong {
+  display: block;
+  padding-right: 32px;
+}
+.aui-activity-trail .at-note p {
+  margin-top: 6px;
+  color: var(--secondary);
+}
+.aui-activity-trail .at-sr {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .aui-activity-trail :is(.at-source, .at-again, .at-player button, .at-note button):hover {
+    color: var(--text);
+    background-color: var(--edge);
+  }
+  .aui-activity-trail .at-status:hover .at-down {
+    color: var(--text);
+  }
+}
+@media (pointer: coarse) {
+  .aui-activity-trail button {
+    min-height: 44px;
+  }
+  .aui-activity-trail .at-player button,
+  .aui-activity-trail .at-note button {
+    width: 44px;
+  }
+  .aui-activity-trail .at-source {
+    min-height: 36px;
+  }
+  .aui-activity-trail .at-answer .at-source {
+    min-height: 30px;
+  }
+}
+@container (max-width:500px) {
+  .aui-activity-trail .at-viewport {
+    --scale: var(--at-phone);
+    --half: 280px;
+    --gutter: 8px;
+  }
+  .aui-activity-trail article {
+    --inset: clamp(12px, calc(var(--at-pad) * 0.65), 6cqi);
+  }
+  .aui-activity-trail .at-question {
+    padding: 10px 13px;
+    max-width: 94%;
+  }
+  .aui-activity-trail .at-head {
+    flex-wrap: wrap;
+    gap: 0;
+    min-height: 44px;
+  }
+  .aui-activity-trail .at-status {
+    font-size: clamp(12px, 1em, 4.6cqi);
+    gap: 8px;
+  }
+  .aui-activity-trail .at-player {
+    margin-left: auto;
+  }
+  .aui-activity-trail .at-signal {
+    margin: 0 4px 0 auto;
+    max-width: 84px;
+  }
+  .aui-activity-trail li {
+    gap: 9px;
+  }
+  .aui-activity-trail .at-chips {
+    gap: 5px;
+  }
+  .aui-activity-trail .at-source {
+    font-size: 11.5px;
+    padding: 3px 6px;
+    gap: 4px;
+  }
+  .aui-activity-trail .at-again {
+    margin-top: 18px;
+  }
+}
+@container (max-width:340px) {
+  .aui-activity-trail .at-status small {
+    display: none;
+  }
+}
+/* Expand the sheet into the space reserved by each incoming passage. */
+@supports (interpolate-size: allow-keywords) {
+  .aui-activity-trail :is(li, .at-answer p, .at-chips) {
+    interpolate-size: allow-keywords;
+    height: auto;
+    transition: height 320ms cubic-bezier(0.22, 0.65, 0.34, 1);
+  }
+  @starting-style {
+    .aui-activity-trail :is(li, .at-answer p, .at-chips) {
+      height: 0;
+    }
+  }
+}
+@keyframes at-entry {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+@keyframes at-word {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+@keyframes at-stem {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes at-sheen {
+  to {
+    background-position: 0% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aui-activity-trail *,
+  .aui-activity-trail *:before,
+  .aui-activity-trail *:after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .aui-activity-trail :is(.at-status span, li strong)::before {
+    display: none;
+  }
+  .aui-activity-trail :is(.at-status span, li strong) {
+    color: CanvasText !important;
+    background: none !important;
+  }
+  .aui-activity-trail button {
+    border: 1px solid ButtonText;
+  }
+}

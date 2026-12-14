@@ -1,0 +1,160 @@
+.aui-warp-grid {
+  position: relative;
+  isolation: isolate;
+  container-type: size;
+  width: 100%;
+  height: 100%;
+  min-height: 100px;
+  overflow: hidden;
+  background: var(--wg-ground);
+  font: 400 var(--wg-label)/1.2 Inter, Arial, sans-serif;
+}
+.aui-warp-grid canvas,
+.aui-warp-grid__still,
+.aui-warp-grid__still::before,
+.aui-warp-grid__still::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.aui-warp-grid__still {
+  --pitch: max(7px, .893cqw, var(--wg-col)) max(7px, var(--wg-row));
+  --rule: transparent calc(50% - var(--wg-weight)), var(--wg-line) calc(50% - var(--wg-weight)) calc(50% + var(--wg-weight)), transparent calc(50% + var(--wg-weight));
+}
+.aui-warp-grid canvas {
+  touch-action: pan-y pinch-zoom;
+}
+.aui-warp-grid__still::before {
+  content: '';
+  opacity: var(--wg-lines);
+  background: linear-gradient(to right, var(--rule)) center / var(--pitch),
+    linear-gradient(to bottom, var(--rule)) center / var(--pitch);
+}
+.aui-warp-grid__still::after {
+  content: '';
+  opacity: var(--wg-dots);
+  background: var(--wg-ink);
+  mask: radial-gradient(circle, black var(--wg-size), transparent calc(var(--wg-size) + .5px)) center / var(--pitch);
+}
+.aui-warp-grid:is([data-shape="square"], [data-shape="diamond"]) .aui-warp-grid__still::after {
+  --angle: 0deg;
+  --half: var(--wg-size);
+  --block: transparent calc(50% - var(--half)), black calc(50% - var(--half)) calc(50% + var(--half)), transparent calc(50% + var(--half));
+  mask: linear-gradient(var(--angle), var(--block)) center / var(--pitch),
+    linear-gradient(calc(90deg + var(--angle)), var(--block)) center / var(--pitch);
+  mask-composite: intersect;
+}
+.aui-warp-grid[data-shape="diamond"] .aui-warp-grid__still::after {
+  --angle: 45deg;
+  --half: calc(var(--wg-size) * .7071);
+}
+.aui-warp-grid[data-painted] .aui-warp-grid__still,
+.aui-warp-grid__tools [hidden] {
+  display: none;
+}
+.aui-warp-grid__tools {
+  position: absolute;
+  inset: min(var(--wg-inset), 15cqh) min(var(--wg-inset), 10cqw) auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.aui-warp-grid[data-position="center"] .aui-warp-grid__tools {
+  justify-content: center;
+}
+.aui-warp-grid[data-position="right"] .aui-warp-grid__tools {
+  justify-content: flex-end;
+}
+.aui-warp-grid__tools > :is(.aui-warp-grid__switch, .aui-warp-grid__pause):not([hidden]) {
+  pointer-events: auto;
+  display: flex;
+  min-width: 0;
+  background: color-mix(in srgb, var(--wg-track) var(--wg-glass), transparent);
+  border-radius: var(--wg-radius);
+  backdrop-filter: blur(var(--wg-blur));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 12%);
+}
+.aui-warp-grid__switch {
+  gap: 4px;
+  padding: 6px;
+}
+.aui-warp-grid__tools button {
+  font: inherit;
+  appearance: none;
+  cursor: pointer;
+  min-width: 0;
+  padding: 8px clamp(6px, 5cqw, 16px);
+  border: 0;
+  border-radius: max(0px, calc(var(--wg-radius) - 6px));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: transparent;
+  color: var(--wg-text);
+}
+.aui-warp-grid__switch button[aria-pressed='true'] {
+  color: var(--wg-active);
+  background: var(--wg-selected);
+}
+@media (hover: hover) and (pointer: fine) {
+  .aui-warp-grid__switch button[aria-pressed='false']:hover {
+    background-color: var(--wg-selected);
+    color: var(--wg-active);
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--wg-track) 28%, transparent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aui-warp-grid__tools button {
+    transition: transform 140ms ease-out;
+  }
+  .aui-warp-grid__tools button:active {
+    transform: scale(.96);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .aui-warp-grid__switch button[aria-pressed='false'] {
+    transition: transform 140ms ease-out, background-color 200ms cubic-bezier(.28, .16, .34, 1),
+      color 0ms 70ms;
+  }
+}
+.aui-warp-grid__tools button:focus-visible {
+  outline: 2px solid #101010;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px white;
+}
+.aui-warp-grid__tools .aui-warp-grid__pause {
+  flex: 0 0 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.aui-warp-grid__pause::before {
+  content: '';
+  width: 5px;
+  height: 14px;
+  box-sizing: content-box;
+  border-inline: 3px solid;
+}
+.aui-warp-grid__pause[aria-label="Play orbit"]::before {
+  width: 0;
+  height: 0;
+  border: 7px solid transparent;
+  border-right: 0;
+  border-left: 11px solid;
+}
+@media (pointer: coarse) {
+  .aui-warp-grid__switch button {
+    min-height: 44px;
+  }
+}
+[data-arclen-ui='warp-grid'] {
+  height: 100svh;
+}
+/* Only the standalone HTML file has this pair as the entire body. */
+:where(body > [data-arclen-ui='warp-grid']:first-child:has(+ script[src='./component.js']:last-child)) {
+  position: absolute;
+  inset: 0;
+}

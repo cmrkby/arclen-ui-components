@@ -1,0 +1,42 @@
+[data-arclen-ui='violet-interference'] {
+  height: 100svh;
+}
+.aui-violet-interference {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--vi-ground);
+}
+.aui-violet-interference canvas,
+.aui-violet-interference .vi-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.aui-violet-interference canvas {
+  visibility: hidden;
+}
+.aui-violet-interference[data-live='true'] canvas {
+  visibility: visible;
+}
+.aui-violet-interference[data-live='true'] .vi-still {
+  display: none;
+}
+.aui-violet-interference .vi-veil {
+  stroke: var(--vi-haze);
+  stroke-width: 50;
+  filter: blur(22px);
+  opacity: 0.55;
+}
+.aui-violet-interference .vi-thread {
+  stroke: var(--vi-line);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 4px var(--vi-line));
+}
+.aui-violet-interference .vi-glint {
+  fill: var(--vi-peak);
+  filter: drop-shadow(0 0 9px var(--vi-line));
+}
