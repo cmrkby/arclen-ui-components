@@ -3,7 +3,7 @@
   "name": "Cursor Draw",
   "tier": "free",
   "category": "Heroes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A cursor draws a selection around live type. Drag any corner to resize it and see the dimensions change.",
   "keywords": [
     "hero",

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import { mount, render, defaults, resolveSettings } from './src/core';
 import { pathFor } from './src/core/motion';
 import { link } from './src/core/settings';
@@ -7,6 +7,8 @@ import { corners, cornerLimit, dragScale, resizeFrom, snapScale } from './src/co
 import manifest from './component.json';
 
 afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
   document.body.replaceChildren();
 });
 
@@ -82,6 +84,50 @@ it('updates partial settings independently and removes instance assets on destro
   expect(a.childElementCount).toBe(0);
   expect(document.querySelector('link[data-family="Inter"]')).toBeNull();
   second.destroy();
+});
+
+it('defers fitting until after resize delivery and cancels pending work on update or destroy', () => {
+  let notify!: () => void;
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      constructor(callback: () => void) {
+        notify = callback;
+      }
+      observe() {}
+      disconnect() {}
+    },
+  );
+  const request = vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(0);
+  const cancel = vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+  const host = document.createElement('div');
+  document.body.append(host);
+  const app = mount(host, { googleFont: 'Inter' });
+  const frame = host.querySelector<HTMLElement>('.cd-frame')!;
+  frame.style.width = '80px';
+  Object.defineProperty(host.firstElementChild!, 'clientHeight', { value: 400 });
+  notify();
+  notify();
+  expect(request).toHaveBeenCalledTimes(1);
+  expect(frame.style.width).toBe('80px');
+  request.mock.calls[0]![0](16);
+  expect(frame.style.width).toBe('');
+  // Font metrics can change while the stage dimensions stay the same.
+  frame.style.width = '90px';
+  document.querySelector('link[data-family="Inter"]')!.dispatchEvent(new Event('load'));
+  notify();
+  expect(request).toHaveBeenCalledTimes(2);
+  expect(frame.style.width).toBe('90px');
+  request.mock.calls[1]![0](32);
+  expect(frame.style.width).toBe('');
+  notify();
+  app.update({ heading: 'New' });
+  expect(cancel).toHaveBeenCalledWith(0);
+  notify();
+  app.destroy();
+  expect(cancel).toHaveBeenCalledTimes(2);
+  notify();
+  expect(request).toHaveBeenCalledTimes(4);
 });
 
 it('keeps the anchor stable and captures a guide only within seven pixels', () => {

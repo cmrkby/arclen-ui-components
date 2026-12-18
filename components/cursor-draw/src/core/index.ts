@@ -166,11 +166,13 @@ export function mount(host: HTMLElement, input: unknown = {}, _id?: string) {
   let frame: HTMLElement, space: HTMLElement, heading: HTMLElement;
   let active: Animation[] = [],
     resize: ResizeObserver | undefined,
+    resizeFrame: number | undefined,
     font: HTMLLinkElement | undefined;
   let control: Selection | undefined;
   let lastWidth = -1,
     lastHeight = -1,
     lastStageWidth = -1,
+    fontsChanged = false,
     revision = 0;
   const cancel = () => {
     for (const a of active) a.cancel();
@@ -217,16 +219,22 @@ export function mount(host: HTMLElement, input: unknown = {}, _id?: string) {
   }
   function size(keepTime = true) {
     if (dead) return;
+    fontsChanged = false;
     lastWidth = space.clientWidth;
     lastStageWidth = host.firstElementChild!.clientWidth;
-    lastHeight = host.firstElementChild!.clientHeight;
     const time = keepTime ? Number(active[0]?.currentTime ?? 0) : 0;
     const manual = keepTime ? control?.manual() : undefined;
     start(time, manual);
+    lastHeight = host.firstElementChild!.clientHeight;
+  }
+  function stopResize() {
+    resize?.disconnect();
+    if (resizeFrame !== undefined) win.cancelAnimationFrame(resizeFrame);
+    resizeFrame = undefined;
   }
   function renderIntoHost() {
     const version = ++revision;
-    resize?.disconnect();
+    stopResize();
     control?.destroy();
     control = undefined;
     cancel();
@@ -240,9 +248,7 @@ export function mount(host: HTMLElement, input: unknown = {}, _id?: string) {
       font.dataset.family = s.googleFont;
       font.href =
         'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(s.googleFont) + '&display=swap';
-      font.onload = () => {
-        if (!dead) size();
-      };
+      font.onload = typography;
       doc.head.append(font);
     }
     host.innerHTML = render(s);
@@ -275,26 +281,35 @@ export function mount(host: HTMLElement, input: unknown = {}, _id?: string) {
     resize?.observe(space);
     resize?.observe(host.firstElementChild!);
     doc.fonts?.ready.then(() => {
-      if (!dead && version === revision) size();
+      if (version === revision) typography();
     });
   }
   function updateSize() {
+    resizeFrame = undefined;
     if (
       !dead &&
-      (space.clientWidth !== lastWidth ||
+      (fontsChanged ||
+        space.clientWidth !== lastWidth ||
         host.firstElementChild!.clientHeight !== lastHeight ||
         host.firstElementChild!.clientWidth !== lastStageWidth)
     )
       size();
   }
   function typography() {
-    size();
+    fontsChanged = true;
+    queueResize();
   }
   function motion() {
     if (!dead) start(0, control?.manual());
   }
-  if (win.ResizeObserver) resize = new win.ResizeObserver(updateSize);
-  else win.addEventListener('resize', updateSize);
+  // Font and size notifications can arrive in the same layout pass. Refitting
+  // changes the observed stage height, so defer the writes to the next frame.
+  function queueResize() {
+    if (dead || resizeFrame !== undefined) return;
+    resizeFrame = win.requestAnimationFrame(updateSize);
+  }
+  if (win.ResizeObserver) resize = new win.ResizeObserver(queueResize);
+  else win.addEventListener('resize', queueResize);
   const observer = win.IntersectionObserver
     ? new win.IntersectionObserver((entries) => {
         visible = entries[entries.length - 1]?.isIntersecting ?? true;
@@ -338,8 +353,8 @@ export function mount(host: HTMLElement, input: unknown = {}, _id?: string) {
       observer?.disconnect();
       themes.disconnect();
       scheme?.removeEventListener('change', theme);
-      resize?.disconnect();
-      win.removeEventListener('resize', updateSize);
+      stopResize();
+      win.removeEventListener('resize', queueResize);
       doc.fonts?.removeEventListener('loadingdone', typography);
       preference?.removeEventListener('change', motion);
       doc.removeEventListener('visibilitychange', sync);
