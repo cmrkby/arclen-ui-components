@@ -69,6 +69,7 @@ export function mount(host: HTMLElement, input: unknown = {}) {
       if (p.age >= 1.08) {
         p.position = p.goal;
         p.velocity = 0;
+        p.tile.removeAttribute('data-moving');
       } else {
         Object.assign(p, step(p.position, p.velocity, p.goal, dt));
         active = true;
@@ -80,6 +81,7 @@ export function mount(host: HTMLElement, input: unknown = {}) {
   }
   function settle() {
     const instant = still();
+    const running = !instant && !stopped();
     let active = false;
     for (const [i, p] of parts.entries()) {
       const show =
@@ -94,9 +96,12 @@ export function mount(host: HTMLElement, input: unknown = {}) {
         p.position = p.goal;
         p.velocity = 0;
         draw(p);
-      } else if (p.position !== p.goal || p.velocity !== 0) active = true;
+      }
+      const moving = running && (p.position !== p.goal || p.velocity !== 0);
+      p.tile.toggleAttribute('data-moving', moving);
+      if (moving) active = true;
     }
-    if (stopped() || !active) cancel();
+    if (!active) cancel();
     else if (!frame) frame = win.requestAnimationFrame(tick);
   }
   function sync() {

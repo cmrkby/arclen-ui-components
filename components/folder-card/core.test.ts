@@ -92,6 +92,31 @@ it('keeps pin, replay, crop and teardown state local', () => {
   two.destroy();
   expect(a.childElementCount + b.childElementCount).toBe(0);
 });
+it('releases the moving layers on pause, rest and a switch to static rendering', () => {
+  vi.useFakeTimers();
+  const host = document.createElement('div');
+  document.body.append(host);
+  const api = mount(host);
+  const moving = () => host.querySelectorAll('[data-moving]').length;
+  const first = host.querySelector('button')!;
+  expect(moving()).toBe(0);
+  first.click();
+  expect(moving()).toBe(1);
+  vi.advanceTimersByTime(160);
+  api.pause();
+  expect(moving()).toBe(0);
+  api.resume();
+  expect(moving()).toBe(1);
+  vi.advanceTimersByTime(1500);
+  expect(moving()).toBe(0);
+  first.click();
+  expect(moving()).toBe(1);
+  api.update({ animate: false });
+  host.querySelector('button')!.click();
+  expect(moving()).toBe(0);
+  api.destroy();
+});
+
 it('stops automatic playback for pause and destroy', () => {
   vi.useFakeTimers();
   const host = document.createElement('div');

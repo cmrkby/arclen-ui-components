@@ -58,6 +58,10 @@
 .aui-folder-card .fc-tile[data-open] {
   --fc-p: 1;
 }
+/* Cache the masked cover and printed sheets only while their transforms change. */
+.aui-folder-card .fc-tile[data-moving] :is(.fc-front, .fc-plate, .fc-slip, .fc-arrow) {
+  will-change: transform;
+}
 .aui-folder-card .fc-tile:focus-visible {
   outline: 2px solid var(--fc-focus);
   outline-offset: 3px;
