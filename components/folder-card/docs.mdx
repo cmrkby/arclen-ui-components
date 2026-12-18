@@ -1,0 +1,37 @@
+# Folder Card
+
+Give a portfolio, resource library or case study index a set of folders. The cover drops and the artwork lifts out. Titles and descriptions stay in place.
+
+## Setup
+
+```tsx
+import { FolderCard } from './components/folder-card'
+
+const print = JSON.stringify({
+  id: 'print', title: 'Print work', description: 'Books and posters.',
+  tone: 'paper', plate: 'platinum', art: 'sprint', link: '/print'
+})
+export function Archive() {
+  return <FolderCard folders={[print]} width={320} />
+}
+```
+
+Let the host determine the available width and the folders determine the height. A folder starts at 300 × 400 px. The row wraps as space runs out. Longer copy can increase the height. Each item in folders is a JSON string, with a unique id and a title. Use one to six items. Numbers follow the order of the list.
+
+## Artwork and copy
+
+In Content, open a folder to edit its title, description and link. Pick a cover, backdrop and object, or upload a separate image for each layer. Remove an upload to restore the bundled selection. A portrait image works best for the printed insert. Leave room above the folder for the lifting print. Describe informative artwork in the artwork description. Leave it blank for decorative art.
+
+Use background and object for custom image URLs or embedded images. The supplied backdrops are apricot, platinum and graphite. Choose identity, alpine or sprint for the printed insert. Use none to omit a layer. Choose ember, paper or carbon for the cover. Design controls the three cover colours and the background. Reset all returns to the defaults and follows the site theme. The optional Google font requires a network connection. Geist is bundled.
+
+Framing uses x and y as percentages and scale for the artwork. At a row width of 600 px or less, phoneX, phoneY and phoneScale override these values. Moving a folder keeps its framing and uploads.
+
+## Interaction
+
+Hover or focus to reveal. Click or tap to pin the artwork, then activate again to close. Press Escape to dismiss a focused reveal. A local path, fragment or HTTPS link makes the entire folder a native link and replaces pinning. Hold open shows the whole set. Cycle folders pauses during interaction. The catalogue thumbnail cycles automatically. Reduced motion skips movement and automatic playback. Keyboard controls still work.
+
+Replay clears pinned folders. In React change the key to replay or pass paused to suspend motion. The core controller exposes update, pause, resume, replay and destroy. A settings change resets the example. The static version keeps labels and links readable.
+
+## Files
+
+The React package includes the wrapper, framework-neutral core, settings, styles, three backdrops, three sample prints, a paper texture and Geist with its licence. Serve extracted HTML with its stylesheet, script and assets together. Configured downloads include uploaded images in the folder settings.

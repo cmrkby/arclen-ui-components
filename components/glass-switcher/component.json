@@ -1,0 +1,400 @@
+{
+  "id": "glass-switcher",
+  "version": "1.0.0",
+  "name": "Glass Switcher",
+  "tier": "free",
+  "category": "Controls",
+  "description": "Choose between two to five options with a glass thumb that bends the backdrop as it slides. Tap, drag or use the arrow keys.",
+  "keywords": [
+    "glass",
+    "radio",
+    "options",
+    "segmented control",
+    "switch",
+    "theme",
+    "refraction"
+  ],
+  "settings": [
+    {
+      "key": "display",
+      "label": "Display",
+      "group": "Options",
+      "default": "icons",
+      "kind": "select",
+      "options": [
+        {
+          "value": "icons",
+          "label": "Icons"
+        },
+        {
+          "value": "text",
+          "label": "Text"
+        },
+        {
+          "value": "both",
+          "label": "Icons and text"
+        }
+      ]
+    },
+    {
+      "key": "count",
+      "label": "Options",
+      "group": "Options",
+      "default": 3,
+      "kind": "number",
+      "min": 2,
+      "max": 5,
+      "step": 1
+    },
+    {
+      "key": "initial",
+      "label": "Start on",
+      "group": "Options",
+      "default": "auto",
+      "kind": "select",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Follow site"
+        },
+        {
+          "value": "1",
+          "label": "Option 1"
+        },
+        {
+          "value": "2",
+          "label": "Option 2"
+        },
+        {
+          "value": "3",
+          "label": "Option 3"
+        },
+        {
+          "value": "4",
+          "label": "Option 4"
+        },
+        {
+          "value": "5",
+          "label": "Option 5"
+        }
+      ],
+      "description": "Follow the host colour scheme with the first two options, or choose an opening value."
+    },
+    {
+      "key": "accessibleName",
+      "label": "Group label",
+      "group": "Options",
+      "default": "Appearance",
+      "kind": "text",
+      "maxLength": 60
+    },
+    {
+      "key": "label1",
+      "label": "Option 1",
+      "group": "Options",
+      "default": "Light",
+      "kind": "text",
+      "maxLength": 28
+    },
+    {
+      "key": "label2",
+      "label": "Option 2",
+      "group": "Options",
+      "default": "Dark",
+      "kind": "text",
+      "maxLength": 28
+    },
+    {
+      "key": "label3",
+      "label": "Option 3",
+      "group": "Options",
+      "default": "Dusk",
+      "kind": "text",
+      "maxLength": 28
+    },
+    {
+      "key": "label4",
+      "label": "Option 4",
+      "group": "Options",
+      "default": "Cloud",
+      "kind": "text",
+      "maxLength": 28
+    },
+    {
+      "key": "label5",
+      "label": "Option 5",
+      "group": "Options",
+      "default": "Stars",
+      "kind": "text",
+      "maxLength": 28
+    },
+    {
+      "key": "font",
+      "label": "Typeface",
+      "group": "Options",
+      "default": "geist",
+      "kind": "select",
+      "options": [
+        {
+          "value": "geist",
+          "label": "Geist"
+        },
+        {
+          "value": "system",
+          "label": "System sans"
+        },
+        {
+          "value": "mono",
+          "label": "System mono"
+        },
+        {
+          "value": "inherit",
+          "label": "Inherit site font"
+        }
+      ]
+    },
+    {
+      "key": "googleFont",
+      "label": "Google Font family",
+      "group": "Options",
+      "default": "",
+      "kind": "text",
+      "maxLength": 90
+    },
+    {
+      "key": "disabled",
+      "label": "Disabled",
+      "group": "Options",
+      "default": false,
+      "kind": "boolean"
+    },
+    {
+      "key": "material",
+      "label": "Material",
+      "group": "Glass",
+      "default": "liquid",
+      "kind": "select",
+      "options": [
+        {
+          "value": "liquid",
+          "label": "Liquid"
+        },
+        {
+          "value": "crystal",
+          "label": "Crystal"
+        },
+        {
+          "value": "frosted",
+          "label": "Frosted"
+        }
+      ],
+      "description": "Liquid stretches in motion. Crystal keeps detail sharp. Frosted diffuses the backdrop."
+    },
+    {
+      "key": "optionWidth",
+      "label": "Option width (px)",
+      "group": "Glass",
+      "default": 68,
+      "kind": "number",
+      "min": 48,
+      "max": 156,
+      "step": 1
+    },
+    {
+      "key": "height",
+      "label": "Height (px)",
+      "group": "Glass",
+      "default": 58,
+      "kind": "number",
+      "min": 52,
+      "max": 90,
+      "step": 1
+    },
+    {
+      "key": "inset",
+      "label": "Inset (px)",
+      "group": "Glass",
+      "default": 3,
+      "kind": "number",
+      "min": 3,
+      "max": 9,
+      "step": 1
+    },
+    {
+      "key": "refraction",
+      "label": "Refraction (%)",
+      "group": "Glass",
+      "default": 80,
+      "kind": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "description": "Set the strength of the bend at the glass edge. Zero turns it off."
+    },
+    {
+      "key": "blur",
+      "label": "Blur (px)",
+      "group": "Glass",
+      "default": 1.5,
+      "kind": "number",
+      "min": 0,
+      "max": 18,
+      "step": 0.5
+    },
+    {
+      "key": "tintStrength",
+      "label": "Tint (%)",
+      "group": "Glass",
+      "default": 34,
+      "kind": "number",
+      "min": 0,
+      "max": 90,
+      "step": 1
+    },
+    {
+      "key": "shine",
+      "label": "Highlights (%)",
+      "group": "Glass",
+      "default": 84,
+      "kind": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "followTheme",
+      "label": "Follow theme",
+      "group": "Appearance",
+      "default": true,
+      "kind": "boolean"
+    },
+    {
+      "key": "tint",
+      "label": "Glass",
+      "group": "Appearance",
+      "default": "#080f1c",
+      "kind": "color"
+    },
+    {
+      "key": "ink",
+      "label": "Content",
+      "group": "Appearance",
+      "default": "#ffffff",
+      "kind": "color"
+    },
+    {
+      "key": "accent",
+      "label": "Hover",
+      "group": "Appearance",
+      "default": "#c2eeff",
+      "kind": "color"
+    },
+    {
+      "key": "duration",
+      "label": "Slide (ms)",
+      "group": "Motion",
+      "default": 320,
+      "kind": "number",
+      "min": 160,
+      "max": 600,
+      "step": 10
+    },
+    {
+      "key": "stretch",
+      "label": "Stretch (%)",
+      "group": "Motion",
+      "default": 19,
+      "kind": "number",
+      "min": 0,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "key": "drag",
+      "label": "Drag to select",
+      "group": "Motion",
+      "default": true,
+      "kind": "boolean"
+    },
+    {
+      "key": "animate",
+      "label": "Animate",
+      "group": "Motion",
+      "default": true,
+      "kind": "boolean"
+    }
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "assets": [
+    {
+      "path": "assets/geist-latin.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/OFL-Geist.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Select instantly without stretching or gliding. Direct dragging follows your finger.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Obsidian",
+      "settings": {
+        "tint": "#080f1c",
+        "ink": "#ffffff",
+        "accent": "#c2eeff"
+      }
+    },
+    {
+      "name": "Pearl",
+      "settings": {
+        "tint": "#fafbff",
+        "ink": "#11172b",
+        "accent": "#004bcf"
+      }
+    },
+    {
+      "name": "Amber",
+      "settings": {
+        "tint": "#311508",
+        "ink": "#fff8f0",
+        "accent": "#ffad70"
+      }
+    },
+    {
+      "name": "Indigo",
+      "settings": {
+        "tint": "#201249",
+        "ink": "#fcf9ff",
+        "accent": "#dec9ff"
+      }
+    },
+    {
+      "name": "Jade",
+      "settings": {
+        "tint": "#032827",
+        "ink": "#f0fffc",
+        "accent": "#80ffdf"
+      }
+    }
+  ]
+}

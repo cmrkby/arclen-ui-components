@@ -1,0 +1,339 @@
+{
+  "id": "folder-card",
+  "name": "Folder Card",
+  "tier": "free",
+  "category": "Cards",
+  "version": "1.1.0",
+  "description": "A set of matte paper folders. The cover slides down as a print lifts out. Choose the artwork, add links and frame each image for mobile.",
+  "keywords": [
+    "folder",
+    "card",
+    "hover",
+    "reveal",
+    "portfolio",
+    "collection",
+    "spring",
+    "gallery",
+    "images",
+    "files"
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "settings": [
+    {
+      "key": "folders",
+      "label": "Folders",
+      "kind": "string-list",
+      "group": "Content",
+      "default": [
+        "{\"id\":\"identity\",\"title\":\"Brand identity\",\"description\":\"Logos, type and colour\",\"tone\":\"ember\",\"plate\":\"none\",\"art\":\"identity\"}",
+        "{\"id\":\"interface\",\"title\":\"Interface design\",\"description\":\"Web and mobile products\",\"tone\":\"paper\",\"plate\":\"none\",\"art\":\"alpine\"}",
+        "{\"id\":\"motion\",\"title\":\"Motion studies\",\"description\":\"Film and title sequences\",\"tone\":\"carbon\",\"plate\":\"none\",\"art\":\"sprint\"}"
+      ],
+      "minItems": 1,
+      "maxItems": 6,
+      "maxItemLength": 244000
+    },
+    {
+      "key": "followTheme",
+      "label": "Follow site theme",
+      "kind": "boolean",
+      "group": "Colors",
+      "default": true
+    },
+    {
+      "key": "ground",
+      "label": "Background",
+      "kind": "color",
+      "group": "Colors",
+      "default": "#000000"
+    },
+    {
+      "key": "ember",
+      "label": "Cover A",
+      "kind": "color",
+      "group": "Colors",
+      "default": "#f47748"
+    },
+    {
+      "key": "paper",
+      "label": "Cover B",
+      "kind": "color",
+      "group": "Colors",
+      "default": "#eae8e2"
+    },
+    {
+      "key": "carbon",
+      "label": "Cover C",
+      "kind": "color",
+      "group": "Colors",
+      "default": "#30302f"
+    },
+    {
+      "key": "font",
+      "label": "Typeface",
+      "group": "Type",
+      "kind": "select",
+      "default": "geist",
+      "options": [
+        {
+          "value": "geist",
+          "label": "Geist"
+        },
+        {
+          "value": "system",
+          "label": "System sans"
+        },
+        {
+          "value": "serif",
+          "label": "Georgia"
+        }
+      ]
+    },
+    {
+      "key": "googleFont",
+      "label": "Google font",
+      "group": "Type",
+      "kind": "text",
+      "default": "",
+      "maxLength": 68
+    },
+    {
+      "key": "numberSize",
+      "label": "Number size (px)",
+      "kind": "number",
+      "group": "Type",
+      "default": 13,
+      "min": 10,
+      "max": 22,
+      "step": 1
+    },
+    {
+      "key": "width",
+      "label": "Folder width (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 300,
+      "min": 240,
+      "max": 420,
+      "step": 10
+    },
+    {
+      "key": "gap",
+      "label": "Folder gap (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 16,
+      "min": 8,
+      "max": 40,
+      "step": 2
+    },
+    {
+      "key": "radius",
+      "label": "Corner radius (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 20,
+      "min": 14,
+      "max": 36,
+      "step": 2
+    },
+    {
+      "key": "sheen",
+      "label": "Cover sheen (%)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 9,
+      "min": 0,
+      "max": 30,
+      "step": 1
+    },
+    {
+      "key": "rim",
+      "label": "Edge light",
+      "kind": "boolean",
+      "group": "Layout",
+      "default": false
+    },
+    {
+      "key": "animate",
+      "label": "Animate",
+      "kind": "boolean",
+      "group": "Motion",
+      "default": true
+    },
+    {
+      "key": "autoPlay",
+      "label": "Cycle folders",
+      "kind": "boolean",
+      "group": "Motion",
+      "default": false
+    },
+    {
+      "key": "openAll",
+      "label": "Hold open",
+      "kind": "boolean",
+      "group": "Motion",
+      "default": false
+    },
+    {
+      "key": "duration",
+      "label": "Spring duration (ms)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 1000,
+      "min": 500,
+      "max": 1600,
+      "step": 50
+    },
+    {
+      "key": "lift",
+      "label": "Artwork lift (px)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 97,
+      "min": 60,
+      "max": 108,
+      "step": 1
+    },
+    {
+      "key": "tilt",
+      "label": "Artwork tilt (°)",
+      "kind": "number",
+      "group": "Motion",
+      "default": -10,
+      "min": -22,
+      "max": 22,
+      "step": 1
+    }
+  ],
+  "assets": [
+    {
+      "path": "assets/geist-latin.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/OFL-Geist.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/apricot.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI. Generated with Codex for Folder Card, December 2026."
+      }
+    },
+    {
+      "path": "assets/platinum.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI. Generated with Codex for Folder Card, December 2026."
+      }
+    },
+    {
+      "path": "assets/graphite.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI. Generated with Codex for Folder Card, December 2026."
+      }
+    },
+    {
+      "path": "assets/identity.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI. Original Folder Card paper and print studies. Landscape and running photography generated with OpenAI ImageGen."
+      }
+    },
+    {
+      "path": "assets/alpine.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI. Original Folder Card paper and print studies. Landscape and running photography generated with OpenAI ImageGen."
+      }
+    },
+    {
+      "path": "assets/sprint.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI. Original Folder Card paper and print studies. Landscape and running photography generated with OpenAI ImageGen."
+      }
+    },
+    {
+      "path": "assets/fibre.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI. Original Folder Card paper and print studies. Landscape and running photography generated with OpenAI ImageGen."
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Reveal on focus or activation immediately. Disable automatic cycling and pointer light.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Ember",
+      "settings": {
+        "ground": "#000000",
+        "ember": "#f47748",
+        "paper": "#eae8e2",
+        "carbon": "#30302f"
+      }
+    },
+    {
+      "name": "Paper",
+      "settings": {
+        "ground": "#ffffff",
+        "ember": "#f47748",
+        "paper": "#eae8e2",
+        "carbon": "#30302f"
+      }
+    },
+    {
+      "name": "Blueprint",
+      "settings": {
+        "ground": "#0a101b",
+        "ember": "#254de5",
+        "paper": "#ecf2ff",
+        "carbon": "#16254b"
+      }
+    },
+    {
+      "name": "Pine",
+      "settings": {
+        "ground": "#f3f2e9",
+        "ember": "#175741",
+        "paper": "#ecdbb9",
+        "carbon": "#142a22"
+      }
+    }
+  ]
+}

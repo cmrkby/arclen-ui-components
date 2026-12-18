@@ -6,6 +6,11 @@ Source for the free components in the [Arclen UI library](https://arclenui.dev/c
 
 | Component | Package |
 | --- | --- |
+| Folder Card | [`components/folder-card`](components/folder-card) |
+| Cursor Draw | [`components/cursor-draw`](components/cursor-draw) |
+| How We Work 01 | [`components/value-ledger`](components/value-ledger) |
+| Glass Switcher | [`components/glass-switcher`](components/glass-switcher) |
+| Border Beam | [`components/border-beam`](components/border-beam) |
 | Warp Grid | [`components/warp-grid`](components/warp-grid) |
 | Afterdark Card | [`components/afterdark-card`](components/afterdark-card) |
 | Glyph Wake | [`components/glyph-wake`](components/glyph-wake) |
@@ -75,4 +80,4 @@ Source for the free components in the [Arclen UI library](https://arclenui.dev/c
 
 Open a package's `docs.mdx` for its usage and settings. `src/react/index.tsx` is the React entry point. `src/core/index.ts` provides the framework-neutral renderer and mount lifecycle, and `src/styles.css` supplies its styles. Keep the package's assets with the source when copying it. The component and HTML bundle schemas live in [`packages/spec`](packages/spec).
 
-Run `pnpm install --frozen-lockfile` and `pnpm check` to validate the source. The code is MIT licensed; bundled fonts and icons retain their listed licenses. Arclen UI logo artwork is excluded from MIT; see each package’s NOTICE.md.
+Run `pnpm install --frozen-lockfile` and `pnpm check` to validate the source. The code is MIT licensed; bundled fonts, icons and photographs retain their listed licenses. See each package’s notices for attribution and terms. Arclen UI logo artwork is excluded from MIT; see each package’s NOTICE.md.
