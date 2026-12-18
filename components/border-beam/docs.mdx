@@ -1,0 +1,47 @@
+# Border Beam
+
+Wrap one button, input, card or group of controls. The wrapper measures its content. It draws the light on transparent, non-interactive layers and leaves clicks, text selection, keyboard focus and form submission with the child.
+
+## React
+
+```tsx
+import { BorderBeam } from './components/border-beam';
+
+export function Subscribe() {
+  return (
+    <BorderBeam radius={14} trigger="hover">
+      <button type="submit" style={{ borderRadius: 14, padding: '14px 22px' }}>
+        Subscribe
+      </button>
+    </BorderBeam>
+  );
+}
+```
+
+Match radius to the child's corners. Use style={{ width: '100%' }} for a full-width wrapper and let the child fill it. Keep space around the edge for the glow. An ancestor with hidden overflow will cut it off. Use inner pulse when the outer edge must stay clear.
+
+Without children you get the selected example. The button and card toggle a local bookmark. The note field accepts text and has a clear button. Example state lasts for the mounted session. Connect your own controls for storage or form handling. The example typeface, labels and surface do not override your children. Geist is bundled. Selecting a Google Font makes an online request and falls back to Geist offline.
+
+## Border and colour
+
+Travel follows the full perimeter at a constant distance per second. Length sets the share of the path lit by the beam. Second beam adds a shorter reflection across the shape. Underline sweeps along the lower edge with a separate 1 px stroke. Set `underlineWidth` to adjust it. Inner pulse keeps the glow inside. Outer pulse leaves the middle clear. Stroke sets the width for Travel and both pulses. Falloff spreads the light away from the edge. Set it to zero for a sharp outline.
+
+Choose a palette and edit the individual colours. Automatic mode follows the site theme for the example surface and text. Choosing a beam colour preserves this behaviour. Editing surface or text pins the example palette. Preview background surrounds the example only in the catalogue.
+
+## Motion and focus
+
+Always runs continuously. Hover or focus works with a mouse and keyboard. Focus within lights the edge while a child has focus. On press runs one cycle after a click, tap or keyboard activation. Follow pointer guides the travelling highlight to the nearest side. Moving away resumes the loop from that point.
+
+Speed changes the pace. Reverse changes direction. Replay restarts the path without clearing the content. Animate off and reduced motion keep a stationary highlight. On press then shows a still edge until focus leaves. The light pauses outside the viewport and in hidden tabs. Pass paused to freeze playback in React.
+
+Keep the child's focus ring and accessible name. The decorative edge never adds a tab stop or announces a status.
+
+## HTML and vanilla JavaScript
+
+Keep component.html, component.css, component.js, poster.webp, manifest.json and assets together. Serve the folder at the root or a nested path. The HTML includes the configured example and a static edge before JavaScript loads. Within the element marked bb-slot, remove the data-example attribute and replace the example with your own markup. Keep the adjacent bb-light element.
+
+For manual mounting, import the stylesheet and call mount(host, settings) from the core. To keep an existing child, mark that direct child with data-beam-content before mounting. The returned controller has update, pause, resume, replay and destroy. Destroy restores the original marked child.
+
+## Assets
+
+The line icons, landscape illustration and light renderer are original. The assets folder includes Geist and its SIL Open Font License.

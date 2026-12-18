@@ -1,0 +1,41 @@
+# Cursor Draw
+
+Use Cursor Draw as the main heading of a landing page. It sizes the selection to real text and reserves space for the finished frame, so the links stay put when the title grows.
+
+## React
+
+```tsx
+import { CursorDraw } from './components/cursor-draw'
+
+export function Hero() {
+  return <CursorDraw heading="Geist" weight={600} expand={112}
+    eyebrow="Typeface specimen" description="A variable sans serif by Vercel."
+    primaryLabel="Explore Geist" primaryHref="https://vercel.com/font" />
+}
+```
+
+Give the hero the available width and let its height grow with the text. Start at 320 px wide or more. The default minimum height is 640 px, capped at 500 px on phones. A long title or stacked links can make it taller. The catalogue fits the example to the preview height.
+
+## Type and links
+
+Use a short title. Leave Second line empty for automatic wrapping, or enter text to choose a line break. Title size is a maximum. The heading shrinks to fit and can wrap again on narrow screens. The size label shows the current frame in CSS pixels. Frame padding is a percentage of the title size.
+
+Geist loads locally. Choose a system face, a serif or an optional Google font for the title. Google fonts need a network connection and fall back to Geist. The colours follow the site or device until you set a palette. Check text contrast when changing colours.
+
+Each action needs a label and a valid HTTPS address, local path or fragment. Clear either field to hide it. HTTPS links open a new tab.
+
+## Resizing the title
+
+Drag any corner after playback. The opposite corner stays fixed and the title scales with the frame. Switch corners to use the remaining space. The guide appears near a snap position. Release to keep that size. Tap a corner to toggle a smaller size. Dragging stops Repeat. The change belongs to that visitor and lasts until Replay, a settings edit or a remount. Set Title size and Title weight in Design to save a new default.
+
+With focus on the handle, use the arrow keys to adjust by one percentage point, Shift with an arrow for five, Home or End for the limits and Enter to reset. Escape cancels a drag. The frame starts at 100%. It can shrink to 70% and grow to 150% when space allows. Each corner stops before the frame reaches nearby content or an edge. Turn off Drag to resize or set interactive to false in React for a purely decorative selection. Turning off Handles also removes the control.
+
+## Playback and access
+
+A pass takes 2.6 seconds by default. The pointer traces the edges, lands the handles and pulls the top right corner. The default increase is 18%. Bundled Geist gains weight as it grows when the title fits its chosen lines. Automatic wraps and other typefaces keep their chosen weight to avoid reflow. Resize controls how far the frame grows. Set it to 100% for a still frame during the drag. Repeat adds a 1.5 second hold before the next pass. Replay is a catalogue control. In React, change the component key to replay or use paused to hold a frame. The core controller also has replay(), pause(), resume(), update() and destroy().
+
+The heading is an h1 and the actions are keyboard links. The drawing is decorative. All four corners have 44 px targets and share one keyboard slider. Motion pauses offscreen and in hidden tabs. With reduced motion or Animate off, the complete selection appears immediately without the pointer. Without JavaScript the rendered HTML retains the title, frame and links without a measured size.
+
+## Files
+
+React installs include the wrapper, core, settings, CSS, Geist font and its licence. For standalone HTML, keep the downloaded files together and serve the extracted folder. Edit the settings on the host element before the script runs or download a new configuration.

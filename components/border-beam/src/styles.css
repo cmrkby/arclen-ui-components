@@ -1,0 +1,192 @@
+@font-face {
+  font-family: 'Beam Geist';
+  src: url('../assets/geist-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:where([data-arclen-ui="border-beam"]) {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.aui-border-beam {
+  position: relative;
+  display: inline-grid;
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: middle;
+  isolation: isolate;
+  border-radius: var(--bb-radius);
+  --bb-color: var(--bb-ink);
+  --bb-face: var(--bb-surface);
+  --bb-page: var(--bb-ground);
+}
+.aui-border-beam > .bb-slot {
+  display: grid;
+  min-width: 0;
+  border-radius: inherit;
+}
+.aui-border-beam > .bb-slot[data-example] { grid-template-columns: minmax(0, 1fr); }
+.aui-border-beam > .bb-light {
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  user-select: none;
+}
+.aui-border-beam > .bb-light:not([data-ready])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: var(--bb-weight);
+  border-radius: inherit;
+  background: conic-gradient(from 30deg, var(--bb-tip),transparent 15%,transparent 30%,var(--bb-echo),transparent 61%,var(--bb-tail),var(--bb-middle),var(--bb-tip));
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+.aui-border-beam[data-mode="line"] > .bb-light:not([data-ready])::before {
+  inset: auto 10% 0;
+  padding: 0;
+  height: var(--bb-weight);
+  mask: none;
+  background: linear-gradient(90deg,transparent,var(--bb-middle),var(--bb-tip),transparent);
+}
+.aui-border-beam[data-mode="inner"] > .bb-light { overflow: hidden; }
+.aui-border-beam > .bb-light canvas {
+  pointer-events: none;
+  display: block;
+  position: absolute;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  max-width: none;
+}
+.aui-border-beam .bb-light .bb-rim { z-index: 2; }
+.aui-border-beam .bb-light .bb-near { filter: blur(var(--bb-near)); }
+.aui-border-beam .bb-light .bb-far { filter: blur(var(--bb-far)); }
+.aui-border-beam > .bb-light > .bb-glow {
+  position: absolute;
+  inset: 0;
+}
+.aui-border-beam[data-mode="outer"] > .bb-light > .bb-glow {
+  inset: -96px;
+  padding: 96px;
+  box-sizing: border-box;
+  border-radius: calc(var(--bb-radius) + 96px);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+.aui-border-beam[data-mode="outer"] .bb-glow canvas {
+  inset: 94px;
+  width: calc(100% - 188px);
+  height: calc(100% - 188px);
+}
+.aui-border-beam .bb-example {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 26px;
+  min-height: 56px;
+  border-radius: inherit;
+  font-family: var(--bb-type);
+  font-size: 16px;
+  font-weight: 520;
+  line-height: 1.32;
+  letter-spacing: -.024em;
+  color: var(--bb-color);
+  background: linear-gradient(178deg, color-mix(in srgb,var(--bb-color) 4%,transparent),transparent 66%),var(--bb-face);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--bb-color) 16%,transparent),
+    inset 0 2px 0 color-mix(in srgb,var(--bb-color) 4%,transparent),0 5px 20px #0001;
+}
+.aui-border-beam .bb-example svg { display: block; width: 20px; height: 20px; flex: none; }
+.aui-border-beam label.bb-example { user-select: none; cursor: pointer; touch-action: manipulation; }
+.aui-border-beam label.bb-example input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.aui-border-beam .bb-example:has(input:focus-visible),
+.aui-border-beam .bb-field button:focus-visible {
+  outline: 2px solid var(--bb-color);
+  outline-offset: 5px;
+}
+.aui-border-beam .bb-example input:checked ~ svg:not(.bb-art) { fill: currentColor; }
+.aui-border-beam .bb-labels {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+  padding-block: 12px;
+}
+.aui-border-beam .bb-labels > span { grid-area: 1/1; }
+.aui-border-beam input:not(:checked) ~ .bb-labels > :last-child,
+.aui-border-beam input:checked ~ .bb-labels > :first-child { visibility: hidden; }
+.aui-border-beam .bb-card {
+  width: 318px;
+  padding: 15px 20px 15px 15px;
+  gap: 14px;
+}
+.aui-border-beam .bb-card .bb-art {
+  width: 58px;
+  height: 58px;
+  border-radius: min(12px,var(--bb-radius));
+  background: linear-gradient(#875270,#ffc682 55%);
+}
+.aui-border-beam .bb-caption { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.aui-border-beam .bb-caption strong { display: block; font-weight: 570; }
+.aui-border-beam .bb-caption span { display: block; margin-top: 3px; font-size: 13px; font-weight: 420; opacity: .76; }
+.aui-border-beam .bb-field { width: 330px; padding: 0 6px 0 18px; gap: 12px; }
+.aui-border-beam .bb-field input {
+  min-width: 0;
+  flex: 1;
+  color: inherit;
+  font: inherit;
+  font-weight: 430;
+  letter-spacing: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  height: 44px;
+  outline: none;
+}
+.aui-border-beam .bb-field input::placeholder { color: var(--bb-color); opacity: .71; }
+.aui-border-beam .bb-field button {
+  appearance: none;
+  cursor: pointer;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: none;
+  padding: 12px;
+}
+.aui-border-beam .bb-field button[hidden] { display: none; }
+
+@media (prefers-color-scheme: light) {
+  .aui-border-beam[data-auto="true"] { --bb-face:#fafafa; --bb-color:#17171b; --bb-page:#fff; }
+}
+:root:is([data-theme="light"],[data-preview-theme="light"],[data-ds-theme="light"]) .aui-border-beam[data-auto="true"] {
+  --bb-face:#fafafa; --bb-color:#17171b; --bb-page:#fff;
+}
+:root:is([data-theme="dark"],[data-preview-theme="dark"],[data-ds-theme="dark"]) .aui-border-beam[data-auto="true"] {
+  --bb-face:#161619; --bb-color:#f8f8fa; --bb-page:#000;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aui-border-beam label.bb-example > svg:not(.bb-art) { transition: transform 160ms ease-out; }
+  .aui-border-beam label.bb-example:active > svg:not(.bb-art) { transform: scale(.88); }
+}
+@media (forced-colors: active) {
+  .aui-border-beam .bb-light { display: none; }
+  .aui-border-beam .bb-example { border: 1px solid ButtonText; }
+}

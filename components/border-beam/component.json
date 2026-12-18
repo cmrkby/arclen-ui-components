@@ -1,0 +1,410 @@
+{
+  "id": "border-beam",
+  "version": "1.0.0",
+  "name": "Border Beam",
+  "tier": "free",
+  "category": "Effects",
+  "description": "Wrap a button, field or card in travelling light. Trace the perimeter, sweep the lower edge or let the glow breathe inside or out.",
+  "keywords": [
+    "border",
+    "beam",
+    "glow",
+    "light",
+    "pulse",
+    "edge",
+    "wrapper",
+    "outline"
+  ],
+  "settings": [
+    {
+      "key": "example",
+      "label": "Example",
+      "group": "Content",
+      "default": "button",
+      "kind": "select",
+      "options": [
+        {
+          "value": "button",
+          "label": "Button"
+        },
+        {
+          "value": "field",
+          "label": "Note field"
+        },
+        {
+          "value": "card",
+          "label": "Card"
+        }
+      ],
+      "description": "Pass children in React to replace the example."
+    },
+    {
+      "key": "label",
+      "label": "Button label",
+      "group": "Content",
+      "default": "Save to library",
+      "kind": "text",
+      "maxLength": 38
+    },
+    {
+      "key": "savedLabel",
+      "label": "Saved label",
+      "group": "Content",
+      "default": "Saved",
+      "kind": "text",
+      "maxLength": 38
+    },
+    {
+      "key": "placeholder",
+      "label": "Placeholder",
+      "group": "Content",
+      "default": "Write a note…",
+      "kind": "text",
+      "maxLength": 68
+    },
+    {
+      "key": "title",
+      "label": "Card title",
+      "group": "Content",
+      "default": "Alpine light",
+      "kind": "text",
+      "maxLength": 64
+    },
+    {
+      "key": "subtitle",
+      "label": "Card detail",
+      "group": "Content",
+      "default": "24 photographs",
+      "kind": "text",
+      "maxLength": 80
+    },
+    {
+      "key": "font",
+      "label": "Typeface",
+      "group": "Content",
+      "default": "geist",
+      "kind": "select",
+      "options": [
+        {
+          "value": "geist",
+          "label": "Geist"
+        },
+        {
+          "value": "system",
+          "label": "System sans"
+        },
+        {
+          "value": "mono",
+          "label": "System mono"
+        },
+        {
+          "value": "inherit",
+          "label": "Inherit site font"
+        }
+      ]
+    },
+    {
+      "key": "googleFont",
+      "label": "Google Font family",
+      "group": "Content",
+      "default": "",
+      "kind": "text",
+      "maxLength": 90
+    },
+    {
+      "key": "mode",
+      "label": "Effect",
+      "group": "Border",
+      "default": "travel",
+      "kind": "select",
+      "options": [
+        {
+          "value": "travel",
+          "label": "Travel"
+        },
+        {
+          "value": "line",
+          "label": "Underline"
+        },
+        {
+          "value": "inner",
+          "label": "Inner pulse"
+        },
+        {
+          "value": "outer",
+          "label": "Outer pulse"
+        }
+      ]
+    },
+    {
+      "key": "radius",
+      "label": "Radius (px)",
+      "group": "Border",
+      "default": 18,
+      "kind": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "description": "The radius applies to the light and example. Match the radius of your child."
+    },
+    {
+      "key": "length",
+      "label": "Length (%)",
+      "group": "Border",
+      "default": 40,
+      "kind": "number",
+      "min": 8,
+      "max": 75,
+      "step": 1,
+      "description": "Length of the light as a percentage of its path."
+    },
+    {
+      "key": "width",
+      "label": "Stroke (px)",
+      "group": "Border",
+      "default": 1.5,
+      "kind": "number",
+      "min": 0.5,
+      "max": 4,
+      "step": 0.25
+    },
+    {
+      "key": "underlineWidth",
+      "label": "Underline (px)",
+      "group": "Border",
+      "default": 1,
+      "kind": "number",
+      "min": 0.5,
+      "max": 4,
+      "step": 0.25,
+      "description": "Thickness of the lower edge, independent of the other effects."
+    },
+    {
+      "key": "falloff",
+      "label": "Falloff (px)",
+      "group": "Border",
+      "default": 16,
+      "kind": "number",
+      "min": 0,
+      "max": 36,
+      "step": 1,
+      "description": "How far light spreads away from the edge. Zero leaves a sharp stroke."
+    },
+    {
+      "key": "strength",
+      "label": "Brightness (%)",
+      "group": "Border",
+      "default": 100,
+      "kind": "number",
+      "min": 10,
+      "max": 150,
+      "step": 1
+    },
+    {
+      "key": "reflection",
+      "label": "Second beam",
+      "group": "Border",
+      "default": true,
+      "kind": "boolean"
+    },
+    {
+      "key": "followTheme",
+      "label": "Follow theme",
+      "group": "Appearance",
+      "default": true,
+      "kind": "boolean"
+    },
+    {
+      "key": "ground",
+      "label": "Preview background",
+      "group": "Appearance",
+      "default": "#000000",
+      "kind": "color"
+    },
+    {
+      "key": "surface",
+      "label": "Surface",
+      "group": "Appearance",
+      "default": "#161619",
+      "kind": "color"
+    },
+    {
+      "key": "ink",
+      "label": "Text",
+      "group": "Appearance",
+      "default": "#f8f8fa",
+      "kind": "color"
+    },
+    {
+      "key": "tip",
+      "label": "Tip",
+      "group": "Appearance",
+      "default": "#ffb559",
+      "kind": "color"
+    },
+    {
+      "key": "middle",
+      "label": "Centre",
+      "group": "Appearance",
+      "default": "#ff435e",
+      "kind": "color"
+    },
+    {
+      "key": "tail",
+      "label": "Tail",
+      "group": "Appearance",
+      "default": "#8357ff",
+      "kind": "color"
+    },
+    {
+      "key": "echo",
+      "label": "Reflection",
+      "group": "Appearance",
+      "default": "#53dfff",
+      "kind": "color"
+    },
+    {
+      "key": "trigger",
+      "label": "Trigger",
+      "group": "Motion",
+      "default": "always",
+      "kind": "select",
+      "options": [
+        {
+          "value": "always",
+          "label": "Always"
+        },
+        {
+          "value": "hover",
+          "label": "Hover or focus"
+        },
+        {
+          "value": "focus",
+          "label": "Focus within"
+        },
+        {
+          "value": "press",
+          "label": "On press"
+        }
+      ]
+    },
+    {
+      "key": "speed",
+      "label": "Speed (%)",
+      "group": "Motion",
+      "default": 100,
+      "kind": "number",
+      "min": 10,
+      "max": 250,
+      "step": 5
+    },
+    {
+      "key": "reverse",
+      "label": "Reverse",
+      "group": "Motion",
+      "default": false,
+      "kind": "boolean"
+    },
+    {
+      "key": "track",
+      "label": "Follow pointer",
+      "group": "Motion",
+      "default": true,
+      "kind": "boolean"
+    },
+    {
+      "key": "playing",
+      "label": "Animate",
+      "group": "Motion",
+      "default": true,
+      "kind": "boolean"
+    }
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "assets": [
+    {
+      "path": "assets/geist-latin.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/OFL-Geist.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Hold a still highlight. Hover, focus and press show the same light without travel.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Spectrum",
+      "settings": {
+        "tip": "#ffb559",
+        "middle": "#ff435e",
+        "tail": "#8357ff",
+        "echo": "#53dfff"
+      }
+    },
+    {
+      "name": "Ember",
+      "settings": {
+        "tip": "#ffdb94",
+        "middle": "#ff6525",
+        "tail": "#e8190b",
+        "echo": "#ff8644"
+      }
+    },
+    {
+      "name": "Ocean",
+      "settings": {
+        "tip": "#90f9ff",
+        "middle": "#04abff",
+        "tail": "#3040fb",
+        "echo": "#6d87ff"
+      }
+    },
+    {
+      "name": "Iris",
+      "settings": {
+        "tip": "#ffc3fc",
+        "middle": "#cb55ff",
+        "tail": "#5536eb",
+        "echo": "#a787ff"
+      }
+    },
+    {
+      "name": "Mint",
+      "settings": {
+        "tip": "#c7ffe2",
+        "middle": "#21dbaa",
+        "tail": "#02858a",
+        "echo": "#7affbf"
+      }
+    },
+    {
+      "name": "Pearl",
+      "settings": {
+        "tip": "#ffffff",
+        "middle": "#cbd1dd",
+        "tail": "#798397",
+        "echo": "#eaedf4"
+      }
+    }
+  ]
+}

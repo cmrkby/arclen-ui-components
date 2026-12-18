@@ -1,0 +1,46 @@
+# Glass Switcher
+
+Use Glass Switcher when one option in a group must be selected. It has two to five native radios and a shared glass thumb. The mountain scene belongs to the catalogue. Place the installed control over your own colour or image.
+
+## React
+
+```tsx
+'use client'
+import { useState } from 'react'
+import { GlassSwitcher } from './components/glass-switcher'
+
+export function ViewPicker() {
+  const [view, setView] = useState('list')
+  return (
+    <GlassSwitcher
+      accessibleName="View"
+      name="view"
+      options={[{ value: 'list', label: 'List' }, { value: 'grid', label: 'Grid' }]}
+      value={view}
+      onValueChange={setView}
+    />
+  )
+}
+```
+
+Omit options for the appearance icons. Their values in order are light, dark, dusk, cloudy and starlight. Use count to set the number visible. Pass two to five options with unique string values for your own text choices. Use defaultValue for an uncontrolled initial choice, or value and onValueChange to drive selection. Connect the callback to your own view or theme. Name each group separately when submitting a form. The ref points to the wrapper.
+
+## Layout and appearance
+
+The width is the option width times the number of choices, plus the inset on both ends. It shrinks to fit the host. Leave at least 44 pixels per choice plus the inset. Long labels wrap and increase the height. Use short labels for narrow layouts. The label of each icon is its accessible name. Set a group label that describes the choice.
+
+Start on follows the host colour scheme by default. Choose a specific option to override it. Selecting an option in the catalogue tests the interaction. Start on determines the opening value in your download. Automatic glass colours follow the host. Use a palette or set followTheme to false with your own tint, ink and accent. Test contrast on your actual background. Geist is bundled. Selecting a Google Font requests that family online and falls back to Geist.
+
+The three-icon default measures 210 × 58 px. Use material="liquid" for a flexible lens, material="crystal" for clear glass or material="frosted" for softer edges. The material changes how strongly the glass responds to the settings. It preserves your colours and selection.
+
+Refraction bends the backdrop near the rim. Zero removes the bend. Blur softens detail, and Frosted always adds a base blur. Tint controls the strength of the colour. Highlights controls the reflected light. Browsers without displacement support use blur, reflections and a raised thumb. Browsers without backdrop filters have a solid base.
+
+## Interaction
+
+Click or tap a choice. Drag horizontally and release to select the nearest option. The thumb stretches with drag speed. In the catalogue the lighting follows your finger. The selected value changes on release. The page can scroll vertically. Tab enters the checked radio. Arrow keys select the next option, Space selects the focused option and Home or End jumps to an edge. Keyboard selection, reduced motion and Animate off skip the slide. Slide sets the settling time and Stretch changes how the lens deforms. Pass paused to hold motion. The switch stops animating offscreen.
+
+## HTML and vanilla JavaScript
+
+Keep component.html, component.css, component.js, manifest.json, poster.webp and assets together. Serve the folder at the root or under a nested path. Use the native change event on the radio group and read the target value. For form submission set data-radio-name on the outer data-arclen-ui element and use that name on its radios for the static fallback. Without JavaScript the checked radio still has a visible highlight.
+
+With a bundler, import the CSS and call mount(host, settings, { name, onValueChange }) from the core. Use update to change settings, replay to return to the opening choice, pause and resume to control motion, and destroy when removing the host. No motion or image library is required.

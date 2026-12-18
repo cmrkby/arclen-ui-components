@@ -1,0 +1,27 @@
+# How We Work 01
+
+Use this section on a studio or company page. It fills the available width and grows with its content. Give it normal document flow so visitors can scroll to the milestones. The example follows a product design studio as it simplifies sign-up. The studio and its results are fictional. Replace the numbers with your own before publication.
+
+## React
+
+```tsx
+import { ValueLedger } from './components/value-ledger'
+
+export function About() {
+  return <ValueLedger heading="Our process" columns={2} value1="32" label1="User interviews" duration={1400} />
+}
+```
+
+Set principles and milestones independently, with one to four entries each. Each step has a title. Add a description in Content if you need more detail. Empty descriptions take up no space. Each numbered value, suffix and label is a milestone. Values are strings so you can write 2,300 or 82.5 and keep the exact formatting. A nonnumeric value stays still. The grid uses at most two columns on tablets and one on phones. On phones, illustrations sit beside the step titles and the figures use two columns.
+
+## Photograph and type
+
+Upload a replacement under Content, then write an image description and set separate desktop and phone focal points. In React, photo1 accepts an HTTPS image, a relative project path or embedded raster data. An empty string restores the bundled image. Browser uploads travel with HTML exports. The included example is Design meeting by charlesdeluvio on Unsplash. The catalogue uses its own display face for headings and figures. Downloads include Geist. To use your own licensed display face, set the CSS variable --vl-display on a parent element. Selecting a Google font loads it online and keeps Geist as the fallback.
+
+## Playback
+
+The badge reveals its label from right to left on entry. Clear the eyebrow field to hide it. The heading and principles appear on entry. Hover anywhere in a step, tap it, or focus the replay button and press Enter or Space. A quick pass across the grid will not trigger the drawings. These silent illustrations are optional. Hide them under Design when using different subject matter. Each number starts when it enters the viewport. The photograph follows scroll position. Set photo travel to zero to keep the framing still. Reduced motion and static HTML show final values. Screen readers get the final figure once. Use the catalogue replay button to repeat the visible entrances. Set paused in React to freeze playback. Custom colours override the site theme unless followTheme is true.
+
+## HTML and JavaScript
+
+Keep component.html with component.js, component.css, poster.webp and assets. The manifest lists the files and checksums. The registry includes the core, React wrapper, styles, art and font licence. For manual mounting, import the CSS once and call mount(host, settings) from the core. The returned controller has update, pause, resume, replay and destroy methods.

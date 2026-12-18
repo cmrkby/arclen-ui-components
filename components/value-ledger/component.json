@@ -1,0 +1,491 @@
+{
+  "id": "value-ledger",
+  "version": "1.0.0",
+  "name": "How We Work 01",
+  "tier": "free",
+  "category": "Sections",
+  "description": "Four illustrated steps and figures that count up on scroll. Edit the text, numbers and photograph.",
+  "keywords": [
+    "about",
+    "values",
+    "principles",
+    "milestones",
+    "statistics",
+    "count up",
+    "grid",
+    "parallax",
+    "onboarding",
+    "product design",
+    "SaaS",
+    "studio"
+  ],
+  "settings": [
+    {
+      "key": "eyebrow",
+      "label": "Eyebrow",
+      "group": "Heading",
+      "kind": "text",
+      "default": "How We Work",
+      "maxLength": 50
+    },
+    {
+      "key": "heading",
+      "label": "Heading",
+      "group": "Heading",
+      "kind": "text",
+      "default": "Simpler sign‑up",
+      "maxLength": 112
+    },
+    {
+      "key": "principles",
+      "label": "Principles",
+      "group": "Heading",
+      "kind": "number",
+      "default": 4,
+      "min": 1,
+      "max": 4,
+      "step": 1
+    },
+    {
+      "key": "title1",
+      "label": "Title",
+      "group": "Principle 1",
+      "kind": "text",
+      "default": "Find friction",
+      "maxLength": 62
+    },
+    {
+      "key": "body1",
+      "label": "Description",
+      "group": "Principle 1",
+      "kind": "text",
+      "default": "",
+      "maxLength": 240
+    },
+    {
+      "key": "title2",
+      "label": "Title",
+      "group": "Principle 2",
+      "kind": "text",
+      "default": "Remove a step",
+      "maxLength": 62
+    },
+    {
+      "key": "body2",
+      "label": "Description",
+      "group": "Principle 2",
+      "kind": "text",
+      "default": "",
+      "maxLength": 240
+    },
+    {
+      "key": "title3",
+      "label": "Title",
+      "group": "Principle 3",
+      "kind": "text",
+      "default": "Test the flow",
+      "maxLength": 62
+    },
+    {
+      "key": "body3",
+      "label": "Description",
+      "group": "Principle 3",
+      "kind": "text",
+      "default": "",
+      "maxLength": 240
+    },
+    {
+      "key": "title4",
+      "label": "Title",
+      "group": "Principle 4",
+      "kind": "text",
+      "default": "Measure results",
+      "maxLength": 62
+    },
+    {
+      "key": "body4",
+      "label": "Description",
+      "group": "Principle 4",
+      "kind": "text",
+      "default": "",
+      "maxLength": 240
+    },
+    {
+      "key": "milestones",
+      "label": "Milestones",
+      "group": "Numbers",
+      "kind": "number",
+      "default": 4,
+      "min": 1,
+      "max": 4,
+      "step": 1
+    },
+    {
+      "key": "value1",
+      "label": "Value",
+      "group": "Milestone 1",
+      "kind": "text",
+      "default": "86",
+      "maxLength": 9
+    },
+    {
+      "key": "suffix1",
+      "label": "Suffix",
+      "group": "Milestone 1",
+      "kind": "text",
+      "default": "",
+      "maxLength": 10
+    },
+    {
+      "key": "label1",
+      "label": "Label",
+      "group": "Milestone 1",
+      "kind": "text",
+      "default": "Sessions reviewed",
+      "maxLength": 66
+    },
+    {
+      "key": "value2",
+      "label": "Value",
+      "group": "Milestone 2",
+      "kind": "text",
+      "default": "14",
+      "maxLength": 9
+    },
+    {
+      "key": "suffix2",
+      "label": "Suffix",
+      "group": "Milestone 2",
+      "kind": "text",
+      "default": "",
+      "maxLength": 10
+    },
+    {
+      "key": "label2",
+      "label": "Label",
+      "group": "Milestone 2",
+      "kind": "text",
+      "default": "Usability tests",
+      "maxLength": 66
+    },
+    {
+      "key": "value3",
+      "label": "Value",
+      "group": "Milestone 3",
+      "kind": "text",
+      "default": "72",
+      "maxLength": 9
+    },
+    {
+      "key": "suffix3",
+      "label": "Suffix",
+      "group": "Milestone 3",
+      "kind": "text",
+      "default": "%",
+      "maxLength": 10
+    },
+    {
+      "key": "label3",
+      "label": "Label",
+      "group": "Milestone 3",
+      "kind": "text",
+      "default": "Day-one activation",
+      "maxLength": 66
+    },
+    {
+      "key": "value4",
+      "label": "Value",
+      "group": "Milestone 4",
+      "kind": "text",
+      "default": "24",
+      "maxLength": 9
+    },
+    {
+      "key": "suffix4",
+      "label": "Suffix",
+      "group": "Milestone 4",
+      "kind": "text",
+      "default": "%",
+      "maxLength": 10
+    },
+    {
+      "key": "label4",
+      "label": "Label",
+      "group": "Milestone 4",
+      "kind": "text",
+      "default": "Faster setup",
+      "maxLength": 66
+    },
+    {
+      "key": "photo1",
+      "label": "Photograph",
+      "group": "Photograph",
+      "kind": "image",
+      "default": "",
+      "maxLength": 16777216
+    },
+    {
+      "key": "alt",
+      "label": "Image description",
+      "group": "Photograph",
+      "kind": "text",
+      "default": "Two people discussing a design on their laptops, seen through a glass wall.",
+      "maxLength": 196
+    },
+    {
+      "key": "focusX",
+      "label": "Horizontal focus (%)",
+      "group": "Framing",
+      "kind": "number",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "focusY",
+      "label": "Vertical focus (%)",
+      "group": "Framing",
+      "kind": "number",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "phoneX",
+      "label": "Phone horizontal focus (%)",
+      "group": "Framing",
+      "kind": "number",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "phoneY",
+      "label": "Phone vertical focus (%)",
+      "group": "Framing",
+      "kind": "number",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "font",
+      "label": "Typeface",
+      "group": "Type",
+      "kind": "select",
+      "default": "geist",
+      "options": [
+        {
+          "value": "geist",
+          "label": "Geist"
+        },
+        {
+          "value": "system",
+          "label": "System sans"
+        },
+        {
+          "value": "serif",
+          "label": "Georgia"
+        }
+      ]
+    },
+    {
+      "key": "googleFont",
+      "label": "Google font",
+      "group": "Type",
+      "kind": "text",
+      "default": "",
+      "maxLength": 68
+    },
+    {
+      "key": "typeScale",
+      "label": "Type scale (%)",
+      "group": "Type",
+      "kind": "number",
+      "default": 100,
+      "min": 85,
+      "max": 120,
+      "step": 5
+    },
+    {
+      "key": "columns",
+      "label": "Columns",
+      "group": "Layout",
+      "kind": "number",
+      "default": 4,
+      "min": 1,
+      "max": 4,
+      "step": 1
+    },
+    {
+      "key": "maxWidth",
+      "label": "Max width (px)",
+      "group": "Layout",
+      "kind": "number",
+      "default": 1200,
+      "min": 720,
+      "max": 1600,
+      "step": 10
+    },
+    {
+      "key": "spacing",
+      "label": "Spacing (%)",
+      "group": "Layout",
+      "kind": "number",
+      "default": 100,
+      "min": 65,
+      "max": 140,
+      "step": 5
+    },
+    {
+      "key": "drawings",
+      "label": "Studio illustrations",
+      "group": "Layout",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "followTheme",
+      "label": "Follow site",
+      "group": "Colors",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "ground",
+      "label": "Background",
+      "group": "Colors",
+      "kind": "color",
+      "default": "#000000"
+    },
+    {
+      "key": "ink",
+      "label": "Text",
+      "group": "Colors",
+      "kind": "color",
+      "default": "#ffffff"
+    },
+    {
+      "key": "accent",
+      "label": "Accent",
+      "group": "Colors",
+      "kind": "color",
+      "default": "#ffffff"
+    },
+    {
+      "key": "animate",
+      "label": "Animate",
+      "group": "Motion",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "duration",
+      "label": "Count time (ms)",
+      "group": "Motion",
+      "kind": "number",
+      "default": 1600,
+      "min": 400,
+      "max": 4000,
+      "step": 100
+    },
+    {
+      "key": "stagger",
+      "label": "Stagger (ms)",
+      "group": "Motion",
+      "kind": "number",
+      "default": 85,
+      "min": 0,
+      "max": 220,
+      "step": 5
+    },
+    {
+      "key": "parallax",
+      "label": "Photo travel (px)",
+      "group": "Motion",
+      "kind": "number",
+      "default": 200,
+      "min": 0,
+      "max": 200,
+      "step": 4
+    }
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "assets": [
+    {
+      "path": "assets/studio.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "Design meeting by charlesdeluvio on Unsplash. https://unsplash.com/photos/man-using-macbook-Lks7vei-eAg",
+        "license": "Unsplash License (https://unsplash.com/license)"
+      }
+    },
+    {
+      "path": "assets/geist-latin.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/OFL-Geist.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Show final values and the finished illustrations immediately. Keep the photo still.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Carbon",
+      "settings": {
+        "ground": "#000000",
+        "ink": "#ffffff",
+        "accent": "#ffffff"
+      }
+    },
+    {
+      "name": "Paper",
+      "settings": {
+        "ground": "#ffffff",
+        "ink": "#000000",
+        "accent": "#000000"
+      }
+    },
+    {
+      "name": "Limestone",
+      "settings": {
+        "ground": "#ece8df",
+        "ink": "#26241f",
+        "accent": "#91401e"
+      }
+    },
+    {
+      "name": "Blueprint",
+      "settings": {
+        "ground": "#102945",
+        "ink": "#f4f8ff",
+        "accent": "#99ceff"
+      }
+    }
+  ]
+}

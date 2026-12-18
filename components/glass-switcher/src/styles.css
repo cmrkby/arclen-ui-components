@@ -1,0 +1,208 @@
+@font-face {
+  font-family: 'Switch Geist';
+  src: url('../assets/geist-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:where([data-arclen-ui="glass-switcher"]) {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.aui-glass-switcher {
+  display: inline-grid;
+  grid-template-columns: minmax(0,1fr);
+  position: relative;
+  vertical-align: middle;
+  min-width: 0;
+  width: var(--gs-width);
+  max-width: 100%;
+  padding: var(--gs-pad);
+  box-sizing: border-box;
+  border-radius: 999px;
+  color: var(--gs-ink);
+  font-family: var(--gs-font);
+  font-size: 14px;
+  line-height: 1.22;
+  letter-spacing: -.02em;
+  font-weight: 540;
+  -webkit-font-smoothing: antialiased;
+  --gs-line: 1px;
+  --gs-frost: blur(var(--gs-blur)) saturate(142%);
+  --gs-lens: 15%;
+  --gs-depth: .16;
+  --gs-base: var(--gs-tint);
+  --gs-fill: color-mix(in srgb,var(--gs-base) var(--gs-alpha),transparent);
+  --gs-glint: rgb(255 255 255 / var(--gs-shine));
+  --gs-key: var(--gs-ink);
+  --gs-hint: var(--gs-accent);
+  --gs-shadow: 0 1px 3px #00102a55;
+}
+.aui-glass-switcher[data-auto="true"][data-tone="light"] {
+  --gs-base: #fafbff;
+  --gs-key: #11172b;
+  --gs-hint: #004bcf;
+  --gs-lens: 39%;
+  --gs-depth: .10;
+  --gs-shadow: 0 1px 2px #ffffff4a;
+}
+.aui-glass-switcher[data-auto="true"][data-tone="dark"] {
+  --gs-base: #080f1c;
+  --gs-key: white;
+  --gs-hint: #c2eeff;
+}
+.aui-glass-switcher .gs-defs { position:absolute; pointer-events:none; }
+.aui-glass-switcher :is(.gs-shell,.gs-thumb) {
+  border-radius: inherit;
+  position: absolute;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-backdrop-filter: var(--gs-frost);
+  backdrop-filter: var(--gs-frost);
+}
+@supports (backdrop-filter: url("#lens")) {
+  .aui-glass-switcher :is(.gs-shell,.gs-thumb) {
+    backdrop-filter: var(--gs-frost) var(--gs-bend,blur(0));
+  }
+}
+@media (min-resolution: 2dppx) {
+  .aui-glass-switcher { --gs-line: .5px; }
+}
+.aui-glass-switcher .gs-shell {
+  inset: 0;
+  background:
+    linear-gradient(167deg,#ffffff16,transparent 36%,#03071909 74%,#ffffff09),
+    var(--gs-fill);
+  box-shadow: inset 0 0 0 var(--gs-line) #ffffff29,inset 0 1px 3px #ffffff20,inset 0 -1px 2px #0002,
+    0 1px 2px #00071914,0 5px 16px -5px rgb(1 6 23 / var(--gs-depth));
+}
+.aui-glass-switcher :is(.gs-shell,.gs-thumb)::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:linear-gradient(var(--gs-light-angle, 162deg),
+    white 2%,#ffffff3b 29%,#edf5ff14 48%,#ffffff38 71%,white 98%);
+  padding:var(--gs-line);
+  mask:linear-gradient(white,white) content-box,linear-gradient(white,white);
+  mask-composite:exclude;
+  opacity:var(--gs-shine);
+}
+.aui-glass-switcher .gs-shell::after {opacity:calc(.74 * var(--gs-shine))}
+.aui-glass-switcher .gs-shell::before {
+  content:"";position:absolute;inset:0;
+  border-radius:inherit;opacity:var(--gs-shine);
+  background:
+    radial-gradient(ellipse 34% 6% at 28% 0%,#ffffff9c,transparent),
+    radial-gradient(ellipse 28% 5% at 71% 100%,#ffffff9c,transparent);
+}
+.aui-glass-switcher .gs-track {
+  display:grid;
+  grid-template-columns:repeat(var(--gs-n),minmax(0,1fr));
+  position:relative;
+  border-radius:inherit;
+  min-height:max(44px,calc(var(--gs-height) - 2 * var(--gs-pad)));
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:pan-y pinch-zoom;
+}
+/* The mirrored glints move over the bevel. The centre stays transparent. */
+.aui-glass-switcher .gs-thumb {
+  --gs-light-x: 35%;
+  --gs-light-angle: 151deg;
+  --gs-frost: blur(calc(.58 * var(--gs-blur))) saturate(116%);
+  --gs-density: 1;
+  inset-block:0;
+  inset-inline-start:0;
+  width:calc(100% / var(--gs-n));
+  background:
+    linear-gradient(var(--gs-light-angle),#ffffff42,transparent 42%,#02082809 68%,#ffffff22),
+    color-mix(in srgb,white calc(var(--gs-lens) * var(--gs-density)),transparent);
+  box-shadow:inset 0 0 0 var(--gs-line) #ffffff3b,inset 0 1px 2px #ffffff42,inset 0 -1px 2px #ffffff52,
+    inset 0 0 7px 1px #ffffff25,0 1px 3px #050e291e,0 4px 10px -4px #00082644;
+}
+.aui-glass-switcher[data-material="crystal"] .gs-thumb {--gs-density:.56}
+.aui-glass-switcher[data-material="frosted"] .gs-thumb {--gs-density:1.48}
+.aui-glass-switcher .gs-thumb::before {
+  content:"";position:absolute;inset:0;
+  border-radius:inherit;
+  opacity:var(--gs-shine);
+  background:
+    radial-gradient(ellipse 27% 7% at var(--gs-light-x) 1%,white,transparent),
+    radial-gradient(ellipse 42% 22% at var(--gs-light-x) 0%,#ffffff73,transparent),
+    radial-gradient(ellipse 33% 10% at calc(100% - var(--gs-light-x)) 100%,#ffffffed,transparent),
+    radial-gradient(ellipse 57% 13% at 50% 101%,#ffffff53,transparent),
+    radial-gradient(ellipse at 50% 49%,transparent 58%,#ffffff33 76%,transparent 92%);
+}
+.aui-glass-switcher .gs-thumb::after {
+  background:linear-gradient(var(--gs-light-angle),
+    #fff 8%,#ffffffa6 22%,#ffffff05 38%,#ffffff1c 61%,#ffffff7d 78%,white 95%);
+}
+.aui-glass-switcher .gs-option {
+  min-width:0;
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  place-items:center;
+  color:var(--gs-key);
+  border-radius:inherit;
+}
+.aui-glass-switcher .gs-option input[type=radio] {
+  display:block;
+  position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;
+  opacity:0;cursor:pointer;z-index:1;box-sizing:border-box;
+  border-radius:inherit;
+}
+.aui-glass-switcher .gs-option:has(:focus-visible) {
+  outline:2px solid var(--gs-key);
+  outline-offset:1px;
+  box-shadow:0 0 0 4px #0008;
+}
+.aui-glass-switcher .gs-content {
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  max-width:100%;padding:6px;box-sizing:border-box;
+  pointer-events:none;text-shadow:var(--gs-shadow);
+}
+.aui-glass-switcher .gs-content svg {
+  width:clamp(18px,calc(var(--gs-height) * .39),32px);
+  max-width:100%;height:auto;flex:none;
+  filter:drop-shadow(var(--gs-shadow));
+}
+.aui-glass-switcher:not([data-display="icons"]) .gs-content {padding-inline:2px}
+.aui-glass-switcher .gs-label { overflow-wrap:anywhere;text-align:center; }
+.aui-glass-switcher[data-display="icons"] .gs-label,
+.aui-glass-switcher[data-display="text"] .gs-content svg {display:none}
+.aui-glass-switcher[data-display="both"] .gs-content {flex-direction:column;font-size:12px;line-height:1.1}
+.aui-glass-switcher[data-display="both"] .gs-content svg {width:21px}
+.aui-glass-switcher[data-disabled="true"] {opacity:.6}
+.aui-glass-switcher .gs-option input[type=radio]:disabled {cursor:not-allowed}
+.aui-glass-switcher[data-drag="true"] input[type=radio]:checked:enabled {cursor:grab}
+.aui-glass-switcher[data-drag="true"] input[type=radio]:checked:active {cursor:grabbing}
+.aui-glass-switcher:not([data-ready]) .gs-thumb {display:none}
+.aui-glass-switcher:not([data-ready]) .gs-option:has(:checked) {background:#ffffff4d;box-shadow:inset 0 0 0 1px #fff9}
+@media (hover:hover) and (pointer:fine) {
+  .aui-glass-switcher .gs-option:has(input:hover:enabled:not(:checked)) {color:var(--gs-hint)}
+  .aui-glass-switcher[data-still="false"] .gs-option:has(input:hover:enabled:not(:checked)) .gs-content {transform:translateY(-1.25px) scale(1.05)}
+}
+@media (prefers-reduced-motion:no-preference) {
+ .aui-glass-switcher[data-still="false"] .gs-thumb {transition:scale 115ms ease-out, box-shadow 120ms ease-out}
+ .aui-glass-switcher[data-still="false"] .gs-option {transition:color 130ms ease}
+ .aui-glass-switcher[data-still="false"] .gs-content {transition:transform 150ms cubic-bezier(.2,.74,.22,1)}
+ .aui-glass-switcher[data-pressed][data-still="false"] .gs-thumb {
+   scale:.968 .95;
+   box-shadow:inset 0 2px 5px var(--gs-glint),inset 0 -2px 4px #ffffff6b,
+     inset 0 0 8px #ffffff4d,0 2px 4px #050e2924;
+ }
+ .aui-glass-switcher[data-still="false"] .gs-option:has(input:active:enabled) .gs-content {transform:scale(.97)}
+}
+@supports not (backdrop-filter: blur(1px)) {
+ .aui-glass-switcher .gs-shell {background-color:var(--gs-base)}
+}
+@media (forced-colors:active) {
+ .aui-glass-switcher .gs-shell {border:1px solid ButtonText}
+ .aui-glass-switcher .gs-thumb {display:none}
+ .aui-glass-switcher .gs-option:has(:checked) {outline:2px solid Highlight;outline-offset:-3px}
+ .aui-glass-switcher .gs-option:has(:focus-visible) {box-shadow:none;border:2px dotted ButtonText}
+}
