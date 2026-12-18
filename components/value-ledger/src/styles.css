@@ -186,6 +186,11 @@
   outline: 1px solid light-dark(#0000000d, #333);
   outline-offset: -1px;
 }
+.aui-value-ledger article:has(.vl-demo:focus-visible) :is(.vl-mark span, h3) {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .14em;
+}
 @media (prefers-contrast: more), (forced-colors: active) {
   .aui-value-ledger .vl-demo:focus-visible::after {
     outline: 2px solid Highlight;
