@@ -5,6 +5,13 @@ export const wrap = (x: number) => x - Math.floor(x);
 export const shortest = (from: number, to: number) => wrap(to - from + 0.5) - 0.5;
 const wave = (cycles: number) => (1 - Math.cos(tau * cycles)) / 2;
 export const pad = 2;
+export const farBlur = (falloff: number) => falloff * 0.88;
+
+// A filtered canvas can be repainted only inside its own bounds on mobile.
+// Leave three blur radii of transparent pixels, without adding page scroll.
+export function glowSpace(falloff: number, available: number) {
+  return Math.max(0, Math.min(Math.ceil(3 * farBlur(falloff)), Math.floor(available) - pad));
+}
 
 // Walk straight runs and quarter circles in CSS pixels. Cache the bearing of
 // every sample so the colour stops maintain physical spacing at the corners.
@@ -144,7 +151,8 @@ export function paint(
   sample: Brush,
   s: Settings,
   phase: number,
-  strength: number,
+  bleedX: number,
+  bleedY: number,
 ) {
   const { w, h, r, start, inset, angles, stroke } = shape;
   const line = s.mode === 'line',
@@ -152,7 +160,7 @@ export function paint(
   const energy = pulse ? 0.18 + 0.82 * wave(phase) : 1;
   const position = line ? 0.5 - 0.55 * Math.cos(phase * tau) : phase;
   // Dim the returning stroke at the ends so the tail can change direction cleanly.
-  if (line) strength *= Math.min(1, 5 * Math.abs(Math.sin(phase * tau)));
+  const strength = line ? Math.min(1, 5 * Math.abs(Math.sin(phase * tau))) : 1;
   const direction = (s.reverse ? -1 : 1) * (line && Math.sin(phase * tau) < 0 ? -1 : 1);
   const gradient = (ctx: CanvasRenderingContext2D) =>
     line || !ctx.createConicGradient
@@ -171,8 +179,17 @@ export function paint(
   for (let i = 0; i < contexts.length; i++) {
     const ctx = contexts[i];
     const size = i === 0 ? stroke : i === 1 ? Math.max(3, stroke * 3.6) : 7 + s.falloff * 0.55;
-    ctx.clearRect(0, 0, w + 2 * inset, h + 2 * inset);
-    if (i && !s.falloff) continue;
+    const cw = w + 2 * inset, ch = h + 2 * inset;
+    if (i) {
+      // Invalidate the whole halo, including the previous frame's blurred pixels.
+      // Clip only the light source so the additional margin stays transparent.
+      ctx.clearRect(-bleedX, -bleedY, cw + 2 * bleedX, ch + 2 * bleedY);
+      if (!s.falloff) continue;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, cw, ch);
+      ctx.clip();
+    } else ctx.clearRect(0, 0, cw, ch);
     ctx.beginPath();
     if (line) {
       const edge = Math.min(w * 0.22, r * 0.74);
@@ -187,5 +204,6 @@ export function paint(
     );
     ctx.strokeStyle = i === 0 ? rim : halo;
     ctx.stroke();
+    if (i) ctx.restore();
   }
 }

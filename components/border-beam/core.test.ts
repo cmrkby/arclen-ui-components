@@ -2,7 +2,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import manifest from './component.json';
 import { defaults, resolveSettings, render, mount } from './src/core';
-import { outline, shortest, brush } from './src/core/light';
+import { outline, shortest, brush, glowSpace, pad } from './src/core/light';
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -105,6 +105,44 @@ function prepare() {
   document.body.append(host);
   return { host, disconnect };
 }
+
+it('leaves space for the halo without widening a narrow page', () => {
+  expect(glowSpace(0, 100)).toBe(0);
+  expect(glowSpace(16, 119)).toBe(43);
+  expect(glowSpace(36, 120)).toBe(96);
+  expect(glowSpace(36, 12.5) + pad).toBe(12);
+  expect(glowSpace(16, -2)).toBe(0);
+});
+
+it('expands and clears the two glow layers without changing the sharp rim', () => {
+  const { host } = prepare();
+  const gradient = { addColorStop: vi.fn() };
+  const context = () => ({
+    scale: vi.fn(), translate: vi.fn(), clearRect: vi.fn(), rect: vi.fn(),
+    beginPath: vi.fn(), roundRect: vi.fn(), stroke: vi.fn(), save: vi.fn(),
+    clip: vi.fn(), restore: vi.fn(), createConicGradient: () => gradient,
+  });
+  const layers = [context(), context(), context()];
+  for (const ctx of layers)
+    vi.mocked(HTMLCanvasElement.prototype.getContext).mockReturnValueOnce(ctx as unknown as CanvasRenderingContext2D);
+  vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(154);
+  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(48);
+  vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(392);
+  vi.spyOn(Element.prototype, 'scrollHeight', 'get').mockReturnValue(220);
+  const beam = mount(host, { playing: false });
+  const sizes = () => Array.from(host.querySelectorAll('canvas'), c => [c.width, c.height]);
+  expect(sizes()).toEqual([[316, 104], [244, 138], [244, 138]]);
+  for (const ctx of layers.slice(1)) {
+    expect(ctx.translate).toHaveBeenCalledWith(43, 43);
+    expect(ctx.clearRect).toHaveBeenCalledWith(-43, -43, 244, 138);
+    expect(ctx.rect).toHaveBeenCalledWith(0, 0, 158, 52);
+    expect(ctx.clip).toHaveBeenCalledOnce();
+    expect(ctx.restore).toHaveBeenCalledOnce();
+  }
+  beam.update({ falloff: 0 });
+  expect(sizes()).toEqual([[316, 104], [158, 52], [158, 52]]);
+  beam.destroy();
+});
 
 it('keeps edits, saved state and listeners across updates, releases work on destroy', () => {
   const { host, disconnect } = prepare();
