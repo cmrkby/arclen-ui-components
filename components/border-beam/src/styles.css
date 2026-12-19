@@ -68,20 +68,14 @@
 .aui-border-beam .bb-light .bb-far { filter: blur(var(--bb-far)); }
 .aui-border-beam > .bb-light > .bb-glow {
   position: absolute;
-  inset: 0;
+  inset: calc(-1 * var(--bb-bleed-y)) calc(-1 * var(--bb-bleed-x));
 }
 .aui-border-beam[data-mode="outer"] > .bb-light > .bb-glow {
-  inset: -96px;
-  padding: 96px;
+  padding: var(--bb-bleed-y) var(--bb-bleed-x);
   box-sizing: border-box;
-  border-radius: calc(var(--bb-radius) + 96px);
+  border-radius: calc(var(--bb-radius) + var(--bb-bleed-x)) / calc(var(--bb-radius) + var(--bb-bleed-y));
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: exclude;
-}
-.aui-border-beam[data-mode="outer"] .bb-glow canvas {
-  inset: 94px;
-  width: calc(100% - 188px);
-  height: calc(100% - 188px);
 }
 .aui-border-beam .bb-example {
   box-sizing: border-box;

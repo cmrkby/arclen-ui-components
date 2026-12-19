@@ -1,3 +1,4 @@
+import { farBlur } from './light';
 import { strokeWidth, type Settings } from './settings';
 
 function escape(text: string) {
@@ -56,7 +57,7 @@ export function variables(s: Settings) {
     '--bb-echo': s.echo,
     '--bb-type': fontFamily(s),
     '--bb-near': Math.min(5, s.falloff * 0.22) + 'px',
-    '--bb-far': s.falloff * 0.88 + 'px',
+    '--bb-far': farBlur(s.falloff) + 'px',
   };
 }
 export function renderFrame(s: Settings, content: string) {

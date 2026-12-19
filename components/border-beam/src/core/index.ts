@@ -1,4 +1,4 @@
-import { brush, outline, pad, paint, shortest, wrap } from './light';
+import { brush, glowSpace, outline, pad, paint, shortest, wrap } from './light';
 import { example, renderFrame, variables } from './content';
 import { resolveSettings, strokeWidth } from './settings';
 export { defaults, resolveSettings, type Settings } from './settings';
@@ -45,6 +45,8 @@ export function mount(host: HTMLElement, input: unknown = {}) {
     sample = brush(s);
   let width = 0,
     height = 0,
+    bleedX = 0,
+    bleedY = 0,
     scale = 0;
   let paused = false,
     visible = true,
@@ -71,7 +73,7 @@ export function mount(host: HTMLElement, input: unknown = {}) {
   function draw() {
     if (!drawable || dead || !width || !height) return;
     const phase = origin() + progress;
-    paint(contexts, shape, sample, s, phase, 1);
+    paint(contexts, shape, sample, s, phase, bleedX, bleedY);
     light.dataset.ready = '';
   }
   function show() {
@@ -116,23 +118,28 @@ export function mount(host: HTMLElement, input: unknown = {}) {
     if (dead || !drawable) return;
     const w = root.offsetWidth,
       h = root.offsetHeight;
-    const dpr = Math.min(
-      3,
-      Math.max(2, win.devicePixelRatio || 1),
-      4096 / (Math.max(w, h) + 2 * pad),
-      Math.sqrt(3000000 / ((w + 2 * pad) * (h + 2 * pad))),
-    );
-    if (w !== width || h !== height || dpr !== scale) {
+    const dpr = Math.min(3, Math.max(2, win.devicePixelRatio || 1));
+    const box = root.getBoundingClientRect();
+    const page = doc.documentElement;
+    const x = glowSpace(s.falloff, page.clientWidth - box.right);
+    const y = glowSpace(s.falloff, page.scrollHeight - win.scrollY - box.bottom);
+    if (w !== width || h !== height || dpr !== scale || x !== bleedX || y !== bleedY) {
       width = w;
       height = h;
       scale = dpr;
+      bleedX = x;
+      bleedY = y;
+      light.style.setProperty('--bb-bleed-x', x + 'px');
+      light.style.setProperty('--bb-bleed-y', y + 'px');
       layers.forEach((canvas, i) => {
-        const ratio = i === 0 ? dpr : Math.min(1, dpr);
-        const cw = w + pad * 2,
-          ch = h + pad * 2;
+        const cw = w + 2 * (pad + (i ? x : 0));
+        const ch = h + 2 * (pad + (i ? y : 0));
+        const ratio = Math.min(i ? 1 : dpr, 4096 / Math.max(cw, ch), Math.sqrt(3000000 / (cw * ch)));
         canvas.width = Math.max(1, Math.round(cw * ratio));
         canvas.height = Math.max(1, Math.round(ch * ratio));
-        contexts[i].setTransform(canvas.width / cw, 0, 0, canvas.height / ch, 0, 0);
+        const ctx = contexts[i];
+        ctx.scale(canvas.width / cw, canvas.height / ch);
+        if (i) ctx.translate(x, y);
       });
     }
     shape = outline(w, h, s.radius, strokeWidth(s));
