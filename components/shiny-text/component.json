@@ -1,0 +1,831 @@
+{
+  "id": "shiny-text",
+  "name": "Shiny Text",
+  "tier": "free",
+  "category": "Text",
+  "version": "1.0.0",
+  "description": "A narrow reflection moves across live type. Use it for a status, a headline or a few words inside a sentence.",
+  "keywords": [
+    "text",
+    "shine",
+    "shimmer",
+    "reflection",
+    "status",
+    "inline",
+    "highlight",
+    "loading"
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "settings": [
+    {
+      "key": "text",
+      "label": "Text",
+      "group": "Text",
+      "kind": "text",
+      "default": "Rendering preview",
+      "maxLength": 180
+    },
+    {
+      "key": "variant",
+      "label": "Format",
+      "group": "Text",
+      "kind": "select",
+      "default": "status",
+      "options": [
+        {
+          "value": "status",
+          "label": "Status"
+        },
+        {
+          "value": "display",
+          "label": "Display"
+        },
+        {
+          "value": "inline",
+          "label": "Inline"
+        }
+      ]
+    },
+    {
+      "key": "font",
+      "label": "Typeface",
+      "group": "Type",
+      "kind": "select",
+      "default": "geist",
+      "options": [
+        {
+          "value": "geist",
+          "label": "Geist"
+        },
+        {
+          "value": "system",
+          "label": "System sans"
+        },
+        {
+          "value": "serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "inherit",
+          "label": "Inherit site font"
+        }
+      ]
+    },
+    {
+      "key": "googleFont",
+      "label": "Google font",
+      "group": "Type",
+      "kind": "text",
+      "default": "",
+      "maxLength": 68
+    },
+    {
+      "key": "size",
+      "label": "Status size (px)",
+      "group": "Type",
+      "kind": "number",
+      "default": 30,
+      "min": 14,
+      "max": 54,
+      "step": 1
+    },
+    {
+      "key": "displaySize",
+      "label": "Display size (px)",
+      "group": "Type",
+      "kind": "number",
+      "default": 96,
+      "min": 36,
+      "max": 180,
+      "step": 1
+    },
+    {
+      "key": "weight",
+      "label": "Weight",
+      "group": "Type",
+      "kind": "number",
+      "default": 500,
+      "min": 300,
+      "max": 800,
+      "step": 10
+    },
+    {
+      "key": "tracking",
+      "label": "Tracking (1/1000 em)",
+      "group": "Type",
+      "kind": "number",
+      "default": -34,
+      "min": -80,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "key": "leading",
+      "label": "Line height (%)",
+      "group": "Type",
+      "kind": "number",
+      "default": 118,
+      "min": 100,
+      "max": 160,
+      "step": 1
+    },
+    {
+      "key": "finish",
+      "label": "Reflection",
+      "group": "Light",
+      "kind": "select",
+      "default": "satin",
+      "options": [
+        {
+          "value": "satin",
+          "label": "Satin"
+        },
+        {
+          "value": "glass",
+          "label": "Prism"
+        },
+        {
+          "value": "soft",
+          "label": "Soft"
+        }
+      ]
+    },
+    {
+      "key": "width",
+      "label": "Beam width (%)",
+      "group": "Light",
+      "kind": "number",
+      "default": 42,
+      "min": 6,
+      "max": 55,
+      "step": 1
+    },
+    {
+      "key": "angle",
+      "label": "Slant (°)",
+      "group": "Light",
+      "kind": "number",
+      "default": 17,
+      "min": -48,
+      "max": 48,
+      "step": 1
+    },
+    {
+      "key": "intensity",
+      "label": "Brightness (%)",
+      "group": "Light",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "tint",
+      "label": "Color in beam (%)",
+      "group": "Light",
+      "kind": "number",
+      "default": 34,
+      "min": 0,
+      "max": 90,
+      "step": 1
+    },
+    {
+      "key": "mark",
+      "label": "Status mark",
+      "group": "Mark",
+      "kind": "select",
+      "default": "iris",
+      "options": [
+        {
+          "value": "iris",
+          "label": "Iris"
+        },
+        {
+          "value": "ray",
+          "label": "Rays"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "key": "markSize",
+      "label": "Mark size (%)",
+      "group": "Mark",
+      "kind": "number",
+      "default": 114,
+      "min": 60,
+      "max": 170,
+      "step": 1
+    },
+    {
+      "key": "gap",
+      "label": "Gap (1/100 em)",
+      "group": "Mark",
+      "kind": "number",
+      "default": 44,
+      "min": 18,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "blades",
+      "label": "Blades",
+      "group": "Mark",
+      "kind": "number",
+      "default": 11,
+      "min": 7,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "key": "tone",
+      "label": "Mark color",
+      "group": "Mark",
+      "kind": "select",
+      "default": "accent",
+      "options": [
+        {
+          "value": "accent",
+          "label": "Accent"
+        },
+        {
+          "value": "silver",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "key": "followTheme",
+      "label": "Follow site theme",
+      "group": "Colors",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "ground",
+      "label": "Background",
+      "group": "Colors",
+      "kind": "color",
+      "default": "#000000"
+    },
+    {
+      "key": "ink",
+      "label": "Highlight",
+      "group": "Colors",
+      "kind": "color",
+      "default": "#ffffff"
+    },
+    {
+      "key": "accent",
+      "label": "Accent",
+      "group": "Colors",
+      "kind": "color",
+      "default": "#ff6329"
+    },
+    {
+      "key": "transparent",
+      "label": "Transparent background",
+      "group": "Colors",
+      "kind": "boolean",
+      "default": false
+    },
+    {
+      "key": "base",
+      "label": "Resting tone (%)",
+      "group": "Material",
+      "kind": "number",
+      "default": 63,
+      "min": 45,
+      "max": 95,
+      "step": 1
+    },
+    {
+      "key": "relief",
+      "label": "Surface contrast (%)",
+      "group": "Material",
+      "kind": "number",
+      "default": 9,
+      "min": 0,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "key": "focus",
+      "label": "Edge sharpness (%)",
+      "group": "Material",
+      "kind": "number",
+      "default": 64,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "feather",
+      "label": "Soft edge (%)",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 150,
+      "step": 1,
+      "group": "Material"
+    },
+    {
+      "key": "edgeFade",
+      "label": "Edge fade (%)",
+      "kind": "number",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "group": "Material"
+    },
+    {
+      "key": "mode",
+      "label": "Playback",
+      "group": "Playback",
+      "kind": "select",
+      "default": "loop",
+      "options": [
+        {
+          "value": "loop",
+          "label": "Loop"
+        },
+        {
+          "value": "once",
+          "label": "Once"
+        },
+        {
+          "value": "hover",
+          "label": "On hover"
+        },
+        {
+          "value": "still",
+          "label": "Still"
+        }
+      ]
+    },
+    {
+      "key": "direction",
+      "label": "Direction",
+      "group": "Playback",
+      "kind": "select",
+      "default": "right",
+      "options": [
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "bounce",
+          "label": "Alternate"
+        }
+      ]
+    },
+    {
+      "key": "duration",
+      "label": "Sweep (ms)",
+      "group": "Playback",
+      "kind": "number",
+      "default": 2400,
+      "min": 450,
+      "max": 6000,
+      "step": 10
+    },
+    {
+      "key": "rest",
+      "label": "Rest (ms)",
+      "group": "Playback",
+      "kind": "number",
+      "default": 320,
+      "min": 0,
+      "max": 4000,
+      "step": 10
+    },
+    {
+      "key": "ease",
+      "label": "Easing (%)",
+      "group": "Playback",
+      "kind": "number",
+      "default": 16,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "curve",
+      "label": "Speed curve",
+      "kind": "select",
+      "default": "balanced",
+      "options": [
+        {
+          "value": "balanced",
+          "label": "Balanced"
+        },
+        {
+          "value": "early",
+          "label": "Fast start"
+        },
+        {
+          "value": "late",
+          "label": "Slow start"
+        },
+        {
+          "value": "glide",
+          "label": "Slow middle"
+        },
+        {
+          "value": "linear",
+          "label": "Linear"
+        }
+      ],
+      "group": "Travel"
+    },
+    {
+      "key": "bias",
+      "label": "Timing bias (%)",
+      "kind": "number",
+      "default": 0,
+      "min": -70,
+      "max": 70,
+      "step": 1,
+      "group": "Travel"
+    },
+    {
+      "key": "runup",
+      "label": "Extra travel (%)",
+      "kind": "number",
+      "default": 0,
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "group": "Travel"
+    },
+    {
+      "key": "spread",
+      "label": "Center swell (%)",
+      "kind": "number",
+      "default": 21,
+      "min": -50,
+      "max": 90,
+      "step": 1,
+      "group": "Travel"
+    },
+    {
+      "key": "swing",
+      "label": "Slant change (%)",
+      "kind": "number",
+      "default": 32,
+      "min": -100,
+      "max": 100,
+      "step": 1,
+      "group": "Travel"
+    },
+    {
+      "key": "echo",
+      "label": "Second reflection (%)",
+      "group": "Reflection",
+      "kind": "number",
+      "default": 39,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "offset",
+      "label": "Separation (%)",
+      "group": "Reflection",
+      "kind": "number",
+      "default": 58,
+      "min": 25,
+      "max": 90,
+      "step": 1
+    },
+    {
+      "key": "echoWidth",
+      "label": "Trail width (%)",
+      "kind": "number",
+      "default": 100,
+      "min": 20,
+      "max": 160,
+      "step": 1,
+      "group": "Reflection"
+    },
+    {
+      "key": "echoAngle",
+      "label": "Share of slant (%)",
+      "kind": "number",
+      "default": 38,
+      "min": -100,
+      "max": 100,
+      "step": 1,
+      "group": "Reflection"
+    },
+    {
+      "key": "echoSwing",
+      "label": "Trail swing (%)",
+      "kind": "number",
+      "default": 26,
+      "min": -100,
+      "max": 100,
+      "step": 1,
+      "group": "Reflection"
+    },
+    {
+      "key": "spin",
+      "label": "Spin direction",
+      "kind": "select",
+      "default": "clockwise",
+      "options": [
+        {
+          "value": "clockwise",
+          "label": "Clockwise"
+        },
+        {
+          "value": "counter",
+          "label": "Counterclockwise"
+        },
+        {
+          "value": "follow",
+          "label": "Follow light"
+        }
+      ],
+      "group": "Rotation"
+    },
+    {
+      "key": "turn",
+      "label": "Mark rotation (°)",
+      "group": "Rotation",
+      "kind": "number",
+      "default": 96,
+      "min": 0,
+      "max": 360,
+      "step": 1
+    },
+    {
+      "key": "spinCurve",
+      "label": "Spin curve",
+      "kind": "select",
+      "default": "launch",
+      "options": [
+        {
+          "value": "launch",
+          "label": "Early"
+        },
+        {
+          "value": "coast",
+          "label": "Late"
+        },
+        {
+          "value": "even",
+          "label": "Smooth"
+        },
+        {
+          "value": "linear",
+          "label": "Linear"
+        }
+      ],
+      "group": "Rotation"
+    },
+    {
+      "key": "impulse",
+      "label": "Spin emphasis (%)",
+      "kind": "number",
+      "default": 70,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "group": "Rotation"
+    },
+    {
+      "key": "startAngle",
+      "label": "Start angle (°)",
+      "kind": "number",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "step": 1,
+      "group": "Rotation"
+    },
+    {
+      "key": "pulse",
+      "label": "Blade tilt (°)",
+      "group": "Aperture",
+      "kind": "number",
+      "default": 12,
+      "min": 0,
+      "max": 30,
+      "step": 1
+    },
+    {
+      "key": "peak",
+      "label": "Peak opening (%)",
+      "kind": "number",
+      "default": 92,
+      "min": 25,
+      "max": 225,
+      "step": 1,
+      "group": "Aperture"
+    },
+    {
+      "key": "opening",
+      "label": "Opening time (%)",
+      "kind": "number",
+      "default": 100,
+      "min": 5,
+      "max": 100,
+      "step": 1,
+      "group": "Aperture"
+    },
+    {
+      "key": "dwell",
+      "label": "Hold open (%)",
+      "kind": "number",
+      "default": 0,
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "group": "Aperture"
+    },
+    {
+      "key": "closing",
+      "label": "Closing time (%)",
+      "kind": "number",
+      "default": 32.5,
+      "min": 5,
+      "max": 65,
+      "step": 0.5,
+      "group": "Aperture"
+    },
+    {
+      "key": "sheen",
+      "label": "Rest highlight (%)",
+      "kind": "number",
+      "default": 24,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "group": "Lighting"
+    },
+    {
+      "key": "glint",
+      "label": "Blade flash (%)",
+      "kind": "number",
+      "default": 44,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "group": "Lighting"
+    },
+    {
+      "key": "lightAngle",
+      "label": "Light angle (°)",
+      "kind": "number",
+      "default": 42,
+      "min": -180,
+      "max": 180,
+      "step": 1,
+      "group": "Lighting"
+    },
+    {
+      "key": "lightSwing",
+      "label": "Light travel (°)",
+      "kind": "number",
+      "default": 32,
+      "min": -180,
+      "max": 180,
+      "step": 1,
+      "group": "Lighting"
+    },
+    {
+      "key": "shade",
+      "label": "Shadow depth (%)",
+      "kind": "number",
+      "default": 48,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "group": "Lighting"
+    },
+    {
+      "key": "pointer",
+      "label": "Pointer",
+      "group": "Interaction",
+      "kind": "select",
+      "default": "follow",
+      "options": [
+        {
+          "value": "follow",
+          "label": "Follow"
+        },
+        {
+          "value": "pause",
+          "label": "Pause"
+        },
+        {
+          "value": "ignore",
+          "label": "Ignore"
+        }
+      ]
+    },
+    {
+      "key": "response",
+      "label": "Response (ms)",
+      "group": "Interaction",
+      "kind": "number",
+      "default": 92,
+      "min": 0,
+      "max": 320,
+      "step": 2
+    },
+    {
+      "key": "resumeTime",
+      "label": "Release (ms)",
+      "kind": "number",
+      "default": 92,
+      "min": 0,
+      "max": 600,
+      "step": 2,
+      "group": "Interaction"
+    }
+  ],
+  "assets": [
+    {
+      "path": "assets/geist-latin.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/OFL-Geist.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Hold the resting text and status mark still.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Ember",
+      "settings": {
+        "ground": "#000000",
+        "ink": "#ffffff",
+        "accent": "#ff6329"
+      }
+    },
+    {
+      "name": "Paper",
+      "settings": {
+        "ground": "#ffffff",
+        "ink": "#111111",
+        "accent": "#ee4900"
+      }
+    },
+    {
+      "name": "Cobalt",
+      "settings": {
+        "ground": "#eff2fa",
+        "ink": "#121b33",
+        "accent": "#2354ff"
+      }
+    },
+    {
+      "name": "Acid",
+      "settings": {
+        "ground": "#0b100b",
+        "ink": "#f0f3eb",
+        "accent": "#c2f568"
+      }
+    },
+    {
+      "name": "Silver",
+      "settings": {
+        "ground": "#0f1012",
+        "ink": "#f4f5f8",
+        "accent": "#adbad1"
+      }
+    }
+  ]
+}

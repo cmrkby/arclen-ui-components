@@ -1,0 +1,863 @@
+{
+  "id": "blog-grid",
+  "name": "Blog Grid",
+  "category": "Sections",
+  "tier": "free",
+  "version": "1.0.0",
+  "description": "An illustrated journal with layered covers, a compact index and a reader that opens from each image.",
+  "keywords": [
+    "blog",
+    "journal",
+    "cards",
+    "articles",
+    "index",
+    "editorial",
+    "section"
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "settings": [
+    {
+      "key": "slides",
+      "label": "Posts",
+      "group": "Content",
+      "default": [
+        "{\"id\":\"dawn\",\"title\":\"A temple above the morning mist\",\"image\":\"dawn\",\"category\":\"Mountains\",\"date\":\"Nov 18, 2026\",\"alt\":\"A pagoda rises through the cedars as the sun appears behind a snow-capped summit.\",\"body\":\"We could hear the bell long before we could see the roof. In the fog the sound seemed to come from somewhere below the path.\\n\\nAt the fifth bend, the trees opened. A red sun had cleared the ridge, and the roof of the pagoda was level with our eyes. For a minute we could see every tile. Then the mist came up the valley again.\"}",
+        "{\"id\":\"crane\",\"title\":\"The crane at the edge of autumn\",\"image\":\"crane\",\"category\":\"Wildlife\",\"date\":\"Nov 11, 2026\",\"alt\":\"A red-crowned crane in profile against a saffron sun and a vermilion sky.\",\"body\":\"A white neck rose out of the reeds. We stopped on the footbridge with one hand still on the rail. The crane turned its head just enough to catch a stripe of gold in its eye.\\n\\nBehind it, a small flock crossed the river. We watched them go. By the time we looked down again, the crane was gone too.\"}",
+        "{\"id\":\"lake\",\"title\":\"One last crossing by lantern light\",\"image\":\"lake\",\"category\":\"Water\",\"date\":\"Oct 29, 2026\",\"alt\":\"A boatman poles a narrow skiff across a blue lake under the full moon.\",\"body\":\"At dusk the boatman lit a paper lantern and hooked it to the bow. There were still a few windows glowing on the far shore.\\n\\nHalfway across, he lifted the pole out of the water and let us drift. The only sound was a loose brass ring tapping against the mast. Each time it struck, the reflection of the lantern broke into a dozen small pieces.\"}"
+      ],
+      "kind": "string-list",
+      "minItems": 1,
+      "maxItems": 9,
+      "maxItemLength": 155000
+    },
+    {
+      "key": "label",
+      "label": "Section label",
+      "group": "Content",
+      "default": "Blog",
+      "kind": "text",
+      "maxLength": 35
+    },
+    {
+      "key": "heading",
+      "label": "Heading",
+      "group": "Content",
+      "default": "Field notes",
+      "kind": "text",
+      "maxLength": 100
+    },
+    {
+      "key": "archive",
+      "label": "Archive URL",
+      "group": "Content",
+      "default": "",
+      "kind": "text",
+      "maxLength": 1024
+    },
+    {
+      "key": "archiveLabel",
+      "label": "Archive link",
+      "group": "Content",
+      "default": "All articles",
+      "kind": "text",
+      "maxLength": 35
+    },
+    {
+      "key": "back",
+      "label": "Back label",
+      "group": "Content",
+      "default": "Back",
+      "kind": "text",
+      "maxLength": 24
+    },
+    {
+      "key": "next",
+      "label": "Next label",
+      "group": "Content",
+      "default": "Next article",
+      "kind": "text",
+      "maxLength": 30
+    },
+    {
+      "key": "font",
+      "label": "Typeface",
+      "group": "Type",
+      "kind": "select",
+      "default": "geist",
+      "options": [
+        {
+          "value": "geist",
+          "label": "Geist"
+        },
+        {
+          "value": "system",
+          "label": "System sans"
+        },
+        {
+          "value": "serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "inherit",
+          "label": "Inherit site font"
+        }
+      ]
+    },
+    {
+      "key": "googleFont",
+      "label": "Google font",
+      "group": "Type",
+      "kind": "text",
+      "default": "",
+      "maxLength": 68
+    },
+    {
+      "key": "headingSize",
+      "label": "Heading (px)",
+      "group": "Type",
+      "default": 62,
+      "kind": "number",
+      "min": 26,
+      "max": 96,
+      "step": 1
+    },
+    {
+      "key": "titleSize",
+      "label": "Title (px)",
+      "group": "Type",
+      "default": 23,
+      "kind": "number",
+      "min": 16,
+      "max": 36,
+      "step": 1
+    },
+    {
+      "key": "weight",
+      "label": "Weight",
+      "group": "Type",
+      "default": 480,
+      "kind": "number",
+      "min": 300,
+      "max": 800,
+      "step": 10
+    },
+    {
+      "key": "view",
+      "label": "Opening view",
+      "group": "Layout",
+      "default": "cards",
+      "kind": "select",
+      "options": [
+        {
+          "value": "cards",
+          "label": "Grid"
+        },
+        {
+          "value": "list",
+          "label": "Index"
+        }
+      ]
+    },
+    {
+      "key": "switcher",
+      "label": "View switch",
+      "group": "Layout",
+      "default": true,
+      "kind": "boolean"
+    },
+    {
+      "key": "width",
+      "label": "Max width (px)",
+      "group": "Layout",
+      "default": 1120,
+      "kind": "number",
+      "min": 680,
+      "max": 1560,
+      "step": 10
+    },
+    {
+      "key": "gap",
+      "label": "Gutter (px)",
+      "group": "Layout",
+      "default": 14,
+      "kind": "number",
+      "min": 3,
+      "max": 36,
+      "step": 1
+    },
+    {
+      "key": "radius",
+      "label": "Corners (px)",
+      "group": "Layout",
+      "default": 15,
+      "kind": "number",
+      "min": 0,
+      "max": 36,
+      "step": 1
+    },
+    {
+      "key": "inset",
+      "label": "Image inset (px)",
+      "group": "Layout",
+      "default": 6,
+      "kind": "number",
+      "min": 0,
+      "max": 18,
+      "step": 1
+    },
+    {
+      "key": "ratio",
+      "label": "Cover ratio",
+      "group": "Layout",
+      "default": "classic",
+      "kind": "select",
+      "options": [
+        {
+          "value": "classic",
+          "label": "4 × 3"
+        },
+        {
+          "value": "wide",
+          "label": "16 × 10"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "tall",
+          "label": "4 × 5"
+        }
+      ]
+    },
+    {
+      "key": "padding",
+      "label": "Section space (px)",
+      "group": "Layout",
+      "default": 64,
+      "kind": "number",
+      "min": 0,
+      "max": 160,
+      "step": 4
+    },
+    {
+      "key": "frame",
+      "label": "Shared frame",
+      "group": "Layout",
+      "default": true,
+      "kind": "boolean"
+    },
+    {
+      "key": "rails",
+      "label": "Side rails",
+      "group": "Layout",
+      "default": false,
+      "kind": "boolean"
+    },
+    {
+      "key": "meta",
+      "label": "Category and date",
+      "group": "Layout",
+      "default": true,
+      "kind": "boolean"
+    },
+    {
+      "key": "readerSide",
+      "label": "Reader image",
+      "group": "Layout",
+      "kind": "select",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "key": "eyebrow",
+      "label": "Show label",
+      "group": "Eyebrow",
+      "default": true,
+      "kind": "boolean"
+    },
+    {
+      "key": "eyebrowStyle",
+      "label": "Style",
+      "group": "Eyebrow",
+      "default": "bell",
+      "kind": "select",
+      "options": [
+        {"value": "bell", "label": "Bell"},
+        {"value": "horizon", "label": "Horizon"},
+        {"value": "pearl", "label": "Pearl"},
+        {"value": "original", "label": "Original"}
+      ]
+    },
+    {
+      "key": "eyebrowIdle",
+      "label": "Idle motion",
+      "group": "Eyebrow",
+      "default": true,
+      "kind": "boolean"
+    },
+    {
+      "key": "followTheme",
+      "label": "Follow site theme",
+      "group": "Palette",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "ground",
+      "label": "Background",
+      "group": "Palette",
+      "kind": "color",
+      "default": "#000000"
+    },
+    {
+      "key": "ink",
+      "label": "Highlight",
+      "group": "Palette",
+      "kind": "color",
+      "default": "#ffffff"
+    },
+    {
+      "key": "accent",
+      "label": "Accent",
+      "group": "Palette",
+      "kind": "color",
+      "default": "#ff6329"
+    },
+    {
+      "key": "animate",
+      "label": "Motion",
+      "group": "Motion",
+      "default": true,
+      "kind": "boolean"
+    },
+    {
+      "key": "enter",
+      "label": "Entrance",
+      "group": "Motion",
+      "default": true,
+      "kind": "boolean"
+    },
+    {
+      "key": "duration",
+      "label": "Entrance (ms)",
+      "group": "Motion",
+      "default": 820,
+      "kind": "number",
+      "min": 200,
+      "max": 1600,
+      "step": 10
+    },
+    {
+      "key": "stagger",
+      "label": "Card delay (ms)",
+      "group": "Motion",
+      "default": 85,
+      "kind": "number",
+      "min": 0,
+      "max": 260,
+      "step": 5
+    },
+    {
+      "key": "hoverMode",
+      "label": "Movement",
+      "group": "Motion",
+      "kind": "select",
+      "default": "inspect",
+      "options": [
+        {
+          "value": "inspect",
+          "label": "Pan into image"
+        },
+        {
+          "value": "follow",
+          "label": "Follow pointer"
+        },
+        {
+          "value": "zoom",
+          "label": "Zoom only"
+        },
+        {
+          "value": "off",
+          "label": "Still"
+        }
+      ]
+    },
+    {
+      "key": "hoverArea",
+      "label": "Hover area",
+      "group": "Motion",
+      "kind": "select",
+      "default": "card",
+      "options": [
+        {
+          "value": "card",
+          "label": "Whole card"
+        },
+        {
+          "value": "cover",
+          "label": "Image only"
+        }
+      ]
+    },
+    {
+      "key": "panAxis",
+      "label": "Pan axis",
+      "group": "Motion",
+      "kind": "select",
+      "default": "both",
+      "options": [
+        {
+          "value": "both",
+          "label": "Both axes"
+        },
+        {
+          "value": "horizontal",
+          "label": "Horizontal"
+        },
+        {
+          "value": "vertical",
+          "label": "Vertical"
+        }
+      ]
+    },
+    {
+      "key": "sensitivity",
+      "label": "Sensitivity (%)",
+      "group": "Motion",
+      "kind": "number",
+      "default": 100,
+      "min": 20,
+      "max": 200,
+      "step": 5
+    },
+    {
+      "key": "zoom",
+      "label": "Zoom (%)",
+      "group": "Motion",
+      "default": 8,
+      "kind": "number",
+      "min": 0,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "key": "drift",
+      "label": "Image drift (%)",
+      "group": "Motion",
+      "default": 2.5,
+      "kind": "number",
+      "min": 0,
+      "max": 8,
+      "step": 0.5
+    },
+    {
+      "key": "depth",
+      "label": "Layer depth (%)",
+      "group": "Motion",
+      "kind": "number",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    },
+    {
+      "key": "settle",
+      "label": "Zoom in (ms)",
+      "group": "Motion",
+      "default": 620,
+      "kind": "number",
+      "min": 120,
+      "max": 1400,
+      "step": 10
+    },
+    {
+      "key": "follow",
+      "label": "Pointer easing (ms)",
+      "group": "Motion",
+      "kind": "number",
+      "default": 190,
+      "min": 60,
+      "max": 520,
+      "step": 10
+    },
+    {
+      "key": "release",
+      "label": "Zoom out (ms)",
+      "group": "Motion",
+      "kind": "number",
+      "default": 620,
+      "min": 120,
+      "max": 1800,
+      "step": 10
+    },
+    {
+      "key": "layerLag",
+      "label": "Foreground lag (ms)",
+      "group": "Motion",
+      "kind": "number",
+      "default": 0,
+      "min": 0,
+      "max": 400,
+      "step": 10
+    },
+    {
+      "key": "light",
+      "label": "Edge light",
+      "group": "Motion",
+      "default": true,
+      "kind": "boolean"
+    },
+    {
+      "key": "reach",
+      "label": "Light radius (px)",
+      "group": "Motion",
+      "default": 260,
+      "kind": "number",
+      "min": 60,
+      "max": 700,
+      "step": 10
+    },
+    {
+      "key": "strength",
+      "label": "Intensity (%)",
+      "group": "Motion",
+      "default": 46,
+      "kind": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "openEffect",
+      "label": "Transition",
+      "group": "Motion",
+      "kind": "select",
+      "default": "shared",
+      "options": [
+        {
+          "value": "shared",
+          "label": "Shared image"
+        },
+        {
+          "value": "reveal",
+          "label": "Uncover"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "instant",
+          "label": "Instant"
+        }
+      ]
+    },
+    {
+      "key": "openEase",
+      "label": "Easing",
+      "group": "Motion",
+      "kind": "select",
+      "default": "balanced",
+      "options": [
+        {
+          "value": "balanced",
+          "label": "Balanced"
+        },
+        {
+          "value": "smooth",
+          "label": "Gradual"
+        },
+        {
+          "value": "quick",
+          "label": "Quick"
+        }
+      ]
+    },
+    {
+      "key": "openTime",
+      "label": "Open (ms)",
+      "group": "Motion",
+      "default": 580,
+      "kind": "number",
+      "min": 140,
+      "max": 1100,
+      "step": 10
+    },
+    {
+      "key": "closeTime",
+      "label": "Return (ms)",
+      "group": "Motion",
+      "kind": "number",
+      "default": 440,
+      "min": 120,
+      "max": 900,
+      "step": 10
+    },
+    {
+      "key": "returnStagger",
+      "label": "Return stagger (%)",
+      "group": "Motion",
+      "kind": "number",
+      "default": 6,
+      "min": 0,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "key": "textEffect",
+      "label": "Text entrance",
+      "group": "Motion",
+      "kind": "select",
+      "default": "mask",
+      "options": [
+        {
+          "value": "mask",
+          "label": "Masked title"
+        },
+        {
+          "value": "rise",
+          "label": "Rise"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "instant",
+          "label": "Instant"
+        }
+      ]
+    },
+    {
+      "key": "textDelay",
+      "label": "Start delay (%)",
+      "group": "Motion",
+      "kind": "number",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "textStagger",
+      "label": "Text stagger (%)",
+      "group": "Motion",
+      "kind": "number",
+      "default": 5.9,
+      "min": 0,
+      "max": 20,
+      "step": 0.1
+    },
+    {
+      "key": "textLift",
+      "label": "Lift (px)",
+      "group": "Motion",
+      "kind": "number",
+      "default": 14,
+      "min": 0,
+      "max": 48,
+      "step": 1
+    },
+    {
+      "key": "textPace",
+      "label": "Text duration (%)",
+      "group": "Motion",
+      "kind": "number",
+      "default": 100,
+      "min": 30,
+      "max": 170,
+      "step": 5
+    },
+    {
+      "key": "nextEffect",
+      "label": "Image change",
+      "group": "Motion",
+      "kind": "select",
+      "default": "right",
+      "options": [
+        {
+          "value": "right",
+          "label": "Wipe right"
+        },
+        {
+          "value": "left",
+          "label": "Wipe left"
+        },
+        {
+          "value": "up",
+          "label": "Wipe up"
+        },
+        {
+          "value": "down",
+          "label": "Wipe down"
+        },
+        {
+          "value": "fade",
+          "label": "Crossfade"
+        },
+        {
+          "value": "instant",
+          "label": "Instant"
+        }
+      ]
+    },
+    {
+      "key": "nextTime",
+      "label": "Change (ms)",
+      "group": "Motion",
+      "kind": "number",
+      "default": 580,
+      "min": 140,
+      "max": 1400,
+      "step": 10
+    },
+    {
+      "key": "nextZoom",
+      "label": "Push in (%)",
+      "group": "Motion",
+      "kind": "number",
+      "default": 15,
+      "min": 0,
+      "max": 30,
+      "step": 1
+    },
+    {
+      "key": "nextEase",
+      "label": "Change easing",
+      "group": "Motion",
+      "kind": "select",
+      "default": "balanced",
+      "options": [
+        {
+          "value": "balanced",
+          "label": "Balanced"
+        },
+        {
+          "value": "smooth",
+          "label": "Gradual"
+        },
+        {
+          "value": "quick",
+          "label": "Quick"
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "assets/geist-latin.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/OFL-Geist.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/dawn.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI. Original layered illustration."
+      },
+      "gallery": true
+    },
+    {
+      "path": "assets/dawn-near.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI. Original layered illustration."
+      }
+    },
+    {
+      "path": "assets/crane.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI. Original layered illustration."
+      },
+      "gallery": true
+    },
+    {
+      "path": "assets/crane-near.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI. Original layered illustration."
+      }
+    },
+    {
+      "path": "assets/lake.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI. Original layered illustration."
+      },
+      "gallery": true
+    },
+    {
+      "path": "assets/lake-near.webp",
+      "contentType": "image/webp",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI. Original layered illustration."
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Show the final covers and switch views immediately.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Carbon",
+      "settings": {
+        "ground": "#000000",
+        "ink": "#ffffff",
+        "accent": "#ff6329"
+      }
+    },
+    {
+      "name": "Linen",
+      "settings": {
+        "ground": "#f4f1ea",
+        "ink": "#181713",
+        "accent": "#d84405"
+      }
+    },
+    {
+      "name": "Pacific",
+      "settings": {
+        "ground": "#101923",
+        "ink": "#eaf4fe",
+        "accent": "#75c6ff"
+      }
+    }
+  ]
+}

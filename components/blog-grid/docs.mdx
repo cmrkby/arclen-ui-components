@@ -1,0 +1,80 @@
+# Blog Grid
+
+Give a small journal a cover view and a compact index. Select an article to read it in place. Back or Escape returns focus to the original card. Use an article URL to send readers to an existing page instead.
+
+## Eyebrow
+
+Edit Section label under Copy to rename the Blog badge. The words appear in title case. Choose a style under Design → Eyebrow or turn off Show label to hide it.
+
+- Bell gives the shell a short swing. The clapper follows a beat later. Once it settles, only a small highlight changes.
+- Horizon uses the accent color for a rising sun. Only the reflection moves after the entrance.
+- Pearl uses a softly pulsing dot in the highlight color.
+- Original keeps the right-to-left sweep and letter scramble.
+
+Turn off Idle motion to keep the entrance and let the label settle completely. Bell, Horizon and Pearl follow the entrance duration. Use `eyebrowStyle="pearl"` and `eyebrowIdle={false}` in React for a quiet, monochrome badge.
+
+## Posts
+
+```tsx
+<BlogGrid
+  heading="Fieldwork"
+  posts={[{
+    title: 'Notes from the print room',
+    category: 'Process',
+    date: 'Nov 12, 2026',
+    image: '/journal/test-print.webp',
+    alt: 'A blue print on the drying rack',
+    phoneX: 38,
+    phoneZoom: 122,
+    body: 'The first sheet came out blue. We had expected green.'
+  }]}
+  archive="/journal"
+/>
+```
+
+Pass one to nine posts. React accepts an array of posts. The vanilla controller takes the same records as individual strings in `slides`. Use `{ slides: posts.map(post => JSON.stringify(post)) }` with mount or update. The posts prop takes precedence over slides.
+
+Use a body with blank lines between paragraphs or an href for a separate article. Links accept HTTPS, root-relative paths or paths starting with ./ and stay in the current tab. Navigation is disabled inside the catalogue preview.
+
+## Art direction
+
+Use dawn, crane or lake for the supplied illustrations, or give each image a local path or HTTPS URL. The catalogue embeds uploaded covers. Reorder the posts in Cards. Horizontal and vertical positions run from 0 to 100 and zoom from 100 to 200. The phone crop inherits the desktop framing until you change it. It applies when the block is 700 pixels wide or narrower.
+
+## Cover hover
+
+In Motion, start with Gentle, Balanced or Bold. Each preset changes Cover hover and Pointer tracking together. Balanced restores the original motion without changing your posts or reader settings.
+
+Pan into image brings the area under the pointer towards the centre. Follow pointer moves the picture with the pointer. Zoom only holds the centre still. Select Image only to stop tracking over the caption. Touch scrolling stays native.
+
+Zoom in and Zoom out set the time to settle. Sensitivity changes how far the pointer must travel. Pointer easing changes how quickly the image catches up. Drift is capped by the extra image area available at the chosen zoom, so no empty edges appear. Layer depth and Foreground lag work on the supplied two-layer illustrations. Single images still support zoom and pan.
+
+## Reader motion
+
+Click a post with body text to try the reader. Replay repeats the opening for the current post. Back or Escape returns to the original card, even after visiting another post. In Design, Reader image moves the artwork to either side on wide screens. It stays above the article on phones.
+
+Soft fades the image and text. Balanced carries the current crop into the article. Reveal uncovers the illustration from the bottom. The Transition menu also offers Instant. Open and Return control the two directions separately. Return stagger sets the extra delay between neighbouring cards as a percentage of the return time.
+
+Text timing is relative to the current opening or article change. Start delay sets the first line, Text stagger spaces successive elements, and Text duration scales each reveal. When the cover travels across the headline, the text waits a little longer. Next article has its own effect, timing and push-in amount. Dissolve, Wipe and Lift change only that group.
+
+```tsx
+<BlogGrid
+  hoverMode="follow"
+  hoverArea="cover"
+  panAxis="horizontal"
+  zoom={12}
+  drift={4}
+  release={760}
+  openEffect="reveal"
+  openTime={820}
+  textEffect="rise"
+  nextEffect="fade"
+/>
+```
+
+## Interaction and fallbacks
+
+Set view to list for a compact index. Switch off the view switcher to lock the layout. The edge light follows the pointer along the card borders. Zoom and pointer easing are independent. Layer depth changes how much the foreground shifts against the three bundled illustrations. Uploaded covers use a single plane with the same zoom and tracking. Article reveal and return have separate durations. Only catalogue thumbnails cycle through the covers.
+
+Reduced motion skips the badge animation, transitions and hover movement. Use the paused prop or call pause, resume, replay and destroy on the controller. Without JavaScript, articles expand inline and links still work. Text stays readable if a cover fails to load.
+
+The sample covers are original illustrations drawn in separate layers. Geist is bundled under the SIL Open Font License. Choosing a Google font requests its stylesheet externally.

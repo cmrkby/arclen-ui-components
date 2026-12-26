@@ -1,0 +1,665 @@
+{
+  "id": "true-focus",
+  "name": "True Focus",
+  "tier": "free",
+  "category": "Text",
+  "version": "1.0.0",
+  "description": "Focus passes from one word to the next, then the full line comes into view. Hover or tap to pick a word.",
+  "keywords": [
+    "type",
+    "text",
+    "blur",
+    "focus",
+    "headline",
+    "kinetic",
+    "photography",
+    "words"
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "settings": [
+    {
+      "key": "sentence",
+      "label": "Sentence",
+      "group": "Text",
+      "kind": "text",
+      "default": "Light takes shape.",
+      "maxLength": 160
+    },
+    {
+      "key": "start",
+      "label": "First word",
+      "group": "Text",
+      "kind": "number",
+      "default": 1,
+      "min": 1,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "key": "blur",
+      "label": "Blur (%)",
+      "group": "Lens",
+      "kind": "number",
+      "default": 4.5,
+      "min": 0,
+      "max": 16,
+      "step": 0.5
+    },
+    {
+      "key": "opacity",
+      "label": "Soft text opacity (%)",
+      "group": "Lens",
+      "kind": "number",
+      "default": 55,
+      "min": 10,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "tint",
+      "label": "Focus tint (%)",
+      "group": "Lens",
+      "kind": "number",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "feather",
+      "label": "Focus overlap (%)",
+      "group": "Lens",
+      "kind": "number",
+      "default": 20,
+      "min": 0,
+      "max": 65,
+      "step": 1
+    },
+    {
+      "key": "frame",
+      "label": "Show frame",
+      "group": "Frame",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "frameStyle",
+      "label": "Frame style",
+      "group": "Frame",
+      "kind": "select",
+      "default": "corners",
+      "options": [
+        {
+          "value": "corners",
+          "label": "Corners"
+        },
+        {
+          "value": "aperture",
+          "label": "Aperture"
+        },
+        {
+          "value": "gate",
+          "label": "Film gate"
+        },
+        {
+          "value": "register",
+          "label": "Register"
+        }
+      ]
+    },
+    {
+      "key": "frameOpacity",
+      "label": "Frame opacity (%)",
+      "group": "Frame",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "padding",
+      "label": "Outset (%)",
+      "group": "Frame",
+      "kind": "number",
+      "default": 16,
+      "min": 4,
+      "max": 30,
+      "step": 1
+    },
+    {
+      "key": "extraHeight",
+      "label": "Extra height (%)",
+      "group": "Frame",
+      "kind": "number",
+      "default": 0,
+      "min": -16,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "key": "frameOffset",
+      "label": "Vertical offset (%)",
+      "group": "Frame",
+      "kind": "number",
+      "default": 0,
+      "min": -15,
+      "max": 15,
+      "step": 1
+    },
+    {
+      "key": "corner",
+      "label": "Corner length (%)",
+      "group": "Frame",
+      "kind": "number",
+      "default": 19,
+      "min": 8,
+      "max": 36,
+      "step": 1
+    },
+    {
+      "key": "radius",
+      "label": "Corner radius (%)",
+      "group": "Frame",
+      "kind": "number",
+      "default": 6,
+      "min": 0,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "key": "stroke",
+      "label": "Stroke (px)",
+      "group": "Frame",
+      "kind": "number",
+      "default": 2,
+      "min": 1,
+      "max": 5,
+      "step": 0.5
+    },
+    {
+      "key": "glow",
+      "label": "Glow (%)",
+      "group": "Frame",
+      "kind": "number",
+      "default": 26,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "scale",
+      "label": "Focus marks",
+      "group": "Focus scale",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "markPosition",
+      "label": "Placement",
+      "group": "Focus scale",
+      "kind": "select",
+      "default": "bottom",
+      "options": [
+        {
+          "value": "bottom",
+          "label": "Below"
+        },
+        {
+          "value": "top",
+          "label": "Above"
+        },
+        {
+          "value": "both",
+          "label": "Both"
+        }
+      ]
+    },
+    {
+      "key": "markWidth",
+      "label": "Scale width (%)",
+      "group": "Focus scale",
+      "kind": "number",
+      "default": 124,
+      "min": 32,
+      "max": 240,
+      "step": 2
+    },
+    {
+      "key": "divisions",
+      "label": "Scale divisions",
+      "group": "Focus scale",
+      "kind": "number",
+      "default": 4,
+      "min": 2,
+      "max": 8,
+      "step": 1
+    },
+    {
+      "key": "markOpacity",
+      "label": "Scale opacity (%)",
+      "group": "Focus scale",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "font",
+      "label": "Typeface",
+      "group": "Type",
+      "kind": "select",
+      "default": "geist",
+      "options": [
+        {
+          "value": "geist",
+          "label": "Geist"
+        },
+        {
+          "value": "system",
+          "label": "System sans"
+        },
+        {
+          "value": "serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "inherit",
+          "label": "Inherit site font"
+        }
+      ]
+    },
+    {
+      "key": "googleFont",
+      "label": "Google font",
+      "group": "Type",
+      "kind": "text",
+      "default": "",
+      "maxLength": 68
+    },
+    {
+      "key": "size",
+      "label": "Type size (%)",
+      "group": "Type",
+      "kind": "number",
+      "default": 100,
+      "min": 55,
+      "max": 175,
+      "step": 1
+    },
+    {
+      "key": "weight",
+      "label": "Weight",
+      "group": "Type",
+      "kind": "number",
+      "default": 500,
+      "min": 200,
+      "max": 850,
+      "step": 10
+    },
+    {
+      "key": "tracking",
+      "label": "Letter spacing (‰)",
+      "group": "Type",
+      "kind": "number",
+      "default": -46,
+      "min": -85,
+      "max": 50,
+      "step": 1
+    },
+    {
+      "key": "gap",
+      "label": "Word gap (%)",
+      "group": "Type",
+      "kind": "number",
+      "default": 42,
+      "min": 22,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "key": "align",
+      "label": "Alignment",
+      "group": "Type",
+      "kind": "select",
+      "default": "center",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "start",
+          "label": "Start"
+        },
+        {
+          "value": "end",
+          "label": "End"
+        }
+      ]
+    },
+    {
+      "key": "lineHeight",
+      "label": "Line height (%)",
+      "group": "Type",
+      "kind": "number",
+      "default": 157,
+      "min": 135,
+      "max": 225,
+      "step": 1
+    },
+    {
+      "key": "followTheme",
+      "label": "Follow site theme",
+      "group": "Colors",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "ground",
+      "label": "Background",
+      "group": "Colors",
+      "kind": "color",
+      "default": "#000000"
+    },
+    {
+      "key": "ink",
+      "label": "Text",
+      "group": "Colors",
+      "kind": "color",
+      "default": "#ffffff"
+    },
+    {
+      "key": "accent",
+      "label": "Frame",
+      "group": "Colors",
+      "kind": "color",
+      "default": "#ff6329"
+    },
+    {
+      "key": "transparent",
+      "label": "Transparent background",
+      "group": "Colors",
+      "kind": "boolean",
+      "default": false
+    },
+    {
+      "key": "mode",
+      "label": "Playback",
+      "group": "Playback",
+      "kind": "select",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Automatic"
+        },
+        {
+          "value": "manual",
+          "label": "Manual"
+        },
+        {
+          "value": "static",
+          "label": "Static"
+        }
+      ]
+    },
+    {
+      "key": "direction",
+      "label": "Direction",
+      "group": "Playback",
+      "kind": "select",
+      "default": "forward",
+      "options": [
+        {
+          "value": "forward",
+          "label": "Forward"
+        },
+        {
+          "value": "reverse",
+          "label": "Reverse"
+        }
+      ]
+    },
+    {
+      "key": "ending",
+      "label": "At the end",
+      "group": "Playback",
+      "kind": "select",
+      "default": "repeat",
+      "options": [
+        {
+          "value": "repeat",
+          "label": "Repeat"
+        },
+        {
+          "value": "bounce",
+          "label": "Ping-pong"
+        },
+        {
+          "value": "reveal",
+          "label": "Finish on full line"
+        },
+        {
+          "value": "last",
+          "label": "Hold last word"
+        }
+      ]
+    },
+    {
+      "key": "cadence",
+      "label": "Reading pace",
+      "group": "Playback",
+      "kind": "select",
+      "default": "even",
+      "options": [
+        {
+          "value": "even",
+          "label": "Even"
+        },
+        {
+          "value": "natural",
+          "label": "Natural"
+        }
+      ]
+    },
+    {
+      "key": "hold",
+      "label": "Word hold (ms)",
+      "group": "Playback",
+      "kind": "number",
+      "default": 1050,
+      "min": 200,
+      "max": 4500,
+      "step": 50
+    },
+    {
+      "key": "read",
+      "label": "Full line hold (ms)",
+      "group": "Playback",
+      "kind": "number",
+      "default": 900,
+      "min": 0,
+      "max": 4000,
+      "step": 50
+    },
+    {
+      "key": "travel",
+      "label": "Travel (ms)",
+      "group": "Focus motion",
+      "kind": "number",
+      "default": 640,
+      "min": 100,
+      "max": 1500,
+      "step": 10
+    },
+    {
+      "key": "easing",
+      "label": "Frame easing",
+      "group": "Focus motion",
+      "kind": "select",
+      "default": "glide",
+      "options": [
+        {
+          "value": "glide",
+          "label": "Glide"
+        },
+        {
+          "value": "balanced",
+          "label": "Balanced"
+        },
+        {
+          "value": "quick",
+          "label": "Quick settle"
+        }
+      ]
+    },
+    {
+      "key": "focusShift",
+      "label": "Focus delay (%)",
+      "group": "Focus motion",
+      "kind": "number",
+      "default": 0,
+      "min": -22,
+      "max": 32,
+      "step": 1
+    },
+    {
+      "key": "lead",
+      "label": "Edge lead (%)",
+      "group": "Focus motion",
+      "kind": "number",
+      "default": 14,
+      "min": 0,
+      "max": 30,
+      "step": 1
+    },
+    {
+      "key": "lift",
+      "label": "Corner lift (%)",
+      "group": "Focus motion",
+      "kind": "number",
+      "default": 72,
+      "min": 0,
+      "max": 140,
+      "step": 1
+    },
+    {
+      "key": "wave",
+      "label": "Full line stagger (%)",
+      "group": "Focus motion",
+      "kind": "number",
+      "default": 26,
+      "min": 0,
+      "max": 75,
+      "step": 1
+    },
+    {
+      "key": "interactive",
+      "label": "Follow input",
+      "group": "Interaction",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "trigger",
+      "label": "Pointer input",
+      "group": "Interaction",
+      "kind": "select",
+      "default": "hover",
+      "options": [
+        {
+          "value": "hover",
+          "label": "Hover or tap"
+        },
+        {
+          "value": "click",
+          "label": "Click or tap"
+        }
+      ]
+    },
+    {
+      "key": "response",
+      "label": "Pointer travel (ms)",
+      "group": "Interaction",
+      "kind": "number",
+      "default": 260,
+      "min": 0,
+      "max": 800,
+      "step": 10
+    }
+  ],
+  "assets": [
+    {
+      "path": "assets/geist-latin.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/OFL-Geist.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Show the full sentence in focus without a moving frame.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Ember",
+      "settings": {
+        "ground": "#000000",
+        "ink": "#ffffff",
+        "accent": "#ff6329"
+      }
+    },
+    {
+      "name": "Paper",
+      "settings": {
+        "ground": "#ffffff",
+        "ink": "#111111",
+        "accent": "#ee4900"
+      }
+    },
+    {
+      "name": "Cobalt",
+      "settings": {
+        "ground": "#eff2fa",
+        "ink": "#121b33",
+        "accent": "#2354ff"
+      }
+    },
+    {
+      "name": "Acid",
+      "settings": {
+        "ground": "#0b100b",
+        "ink": "#f0f3eb",
+        "accent": "#c2f568"
+      }
+    },
+    {
+      "name": "Silver",
+      "settings": {
+        "ground": "#0f1012",
+        "ink": "#f4f5f8",
+        "accent": "#adbad1"
+      }
+    }
+  ]
+}

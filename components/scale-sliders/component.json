@@ -1,0 +1,872 @@
+{
+  "id": "scale-sliders",
+  "name": "Scale Sliders",
+  "tier": "free",
+  "category": "Inputs",
+  "version": "1.0.0",
+  "description": "Drag the Inline slider to snap to a stop, or switch to Wake for a wave of bars that follows your movement.",
+  "keywords": [
+    "slider",
+    "range",
+    "input",
+    "volume",
+    "audio",
+    "wave",
+    "scrub",
+    "form"
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "settings": [
+    {
+      "key": "variant",
+      "label": "Style",
+      "group": "Slider",
+      "kind": "select",
+      "default": "inline",
+      "options": [
+        {
+          "value": "inline",
+          "label": "Inline"
+        },
+        {
+          "value": "wake",
+          "label": "Wake"
+        }
+      ]
+    },
+    {
+      "key": "width",
+      "label": "Width (px)",
+      "group": "Slider",
+      "kind": "number",
+      "default": 392,
+      "min": 180,
+      "max": 760,
+      "step": 1
+    },
+    {
+      "key": "height",
+      "label": "Height (px)",
+      "group": "Slider",
+      "kind": "number",
+      "default": 50,
+      "min": 44,
+      "max": 90,
+      "step": 1
+    },
+    {
+      "key": "scale",
+      "label": "Show scale",
+      "group": "Slider",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "icon",
+      "label": "Icon",
+      "group": "Slider",
+      "kind": "select",
+      "default": "speaker",
+      "options": [
+        {
+          "value": "speaker",
+          "label": "Speaker"
+        },
+        {
+          "value": "sun",
+          "label": "Sun"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "key": "bars",
+      "label": "Bars",
+      "group": "Wake",
+      "kind": "number",
+      "default": 49,
+      "min": 9,
+      "max": 121,
+      "step": 1
+    },
+    {
+      "key": "rest",
+      "label": "Rest height (px)",
+      "group": "Wake",
+      "kind": "number",
+      "default": 12,
+      "min": 3,
+      "max": 36,
+      "step": 1
+    },
+    {
+      "key": "weight",
+      "label": "Bar width (%)",
+      "group": "Wake",
+      "kind": "number",
+      "default": 62,
+      "min": 20,
+      "max": 90,
+      "step": 1
+    },
+    {
+      "key": "round",
+      "label": "Roundness (%)",
+      "group": "Wake",
+      "kind": "number",
+      "default": 74,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "heat",
+      "label": "Crest color (%)",
+      "group": "Wake",
+      "kind": "number",
+      "default": 56,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "inlineHeight",
+      "label": "Height (px)",
+      "group": "Inline",
+      "kind": "number",
+      "default": 54,
+      "min": 44,
+      "max": 90,
+      "step": 1
+    },
+    {
+      "key": "inlineThumb",
+      "label": "Marker width (px)",
+      "group": "Inline",
+      "kind": "number",
+      "default": 3,
+      "min": 2,
+      "max": 7,
+      "step": 1
+    },
+    {
+      "key": "radius",
+      "label": "Radius (px)",
+      "group": "Inline",
+      "kind": "number",
+      "default": 15,
+      "min": 0,
+      "max": 45,
+      "step": 1
+    },
+    {
+      "key": "fill",
+      "label": "Fill (%)",
+      "group": "Inline",
+      "kind": "number",
+      "default": 12,
+      "min": 0,
+      "max": 50,
+      "step": 1
+    },
+    {
+      "key": "thumb",
+      "label": "Marker width (px)",
+      "group": "Wake",
+      "kind": "number",
+      "default": 2,
+      "min": 2,
+      "max": 7,
+      "step": 1
+    },
+    {
+      "key": "ticks",
+      "label": "Show stops",
+      "group": "Inline",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "font",
+      "label": "Typeface",
+      "group": "Type",
+      "kind": "select",
+      "default": "geist",
+      "options": [
+        {
+          "value": "geist",
+          "label": "Geist"
+        },
+        {
+          "value": "system",
+          "label": "System sans"
+        },
+        {
+          "value": "serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "inherit",
+          "label": "Inherit site font"
+        }
+      ]
+    },
+    {
+      "key": "googleFont",
+      "label": "Google font",
+      "group": "Type",
+      "kind": "text",
+      "default": "",
+      "maxLength": 68
+    },
+    {
+      "key": "size",
+      "label": "Text size (px)",
+      "group": "Type",
+      "kind": "number",
+      "default": 16,
+      "min": 13,
+      "max": 22,
+      "step": 1
+    },
+    {
+      "key": "followTheme",
+      "label": "Follow site theme",
+      "group": "Colors",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "ground",
+      "label": "Background",
+      "group": "Colors",
+      "kind": "color",
+      "default": "#000000"
+    },
+    {
+      "key": "ink",
+      "label": "Text",
+      "group": "Colors",
+      "kind": "color",
+      "default": "#ffffff"
+    },
+    {
+      "key": "accent",
+      "label": "Accent",
+      "group": "Colors",
+      "kind": "color",
+      "default": "#ff6329"
+    },
+    {
+      "key": "transparent",
+      "label": "Transparent background",
+      "group": "Colors",
+      "kind": "boolean",
+      "default": false
+    },
+    {
+      "key": "label",
+      "label": "Label",
+      "group": "Text",
+      "kind": "text",
+      "default": "Volume",
+      "maxLength": 48
+    },
+    {
+      "key": "unit",
+      "label": "Unit",
+      "group": "Text",
+      "kind": "text",
+      "default": "%",
+      "maxLength": 10
+    },
+    {
+      "key": "name",
+      "label": "Form field",
+      "group": "Text",
+      "kind": "text",
+      "default": "volume",
+      "maxLength": 56
+    },
+    {
+      "key": "value",
+      "label": "Starting value",
+      "group": "Range",
+      "kind": "number",
+      "default": 64,
+      "min": -10000,
+      "max": 10000,
+      "step": 0.01
+    },
+    {
+      "key": "min",
+      "label": "Minimum",
+      "group": "Range",
+      "kind": "number",
+      "default": 0,
+      "min": -10000,
+      "max": 9999,
+      "step": 0.01
+    },
+    {
+      "key": "max",
+      "label": "Maximum",
+      "group": "Range",
+      "kind": "number",
+      "default": 100,
+      "min": -9999,
+      "max": 10000,
+      "step": 0.01
+    },
+    {
+      "key": "step",
+      "label": "Step",
+      "group": "Range",
+      "kind": "number",
+      "default": 1,
+      "min": 0.01,
+      "max": 1000,
+      "step": 0.01
+    },
+    {
+      "key": "snap",
+      "label": "Snap on release",
+      "group": "Interaction",
+      "kind": "select",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Inline only"
+        },
+        {
+          "value": "always",
+          "label": "Always"
+        },
+        {
+          "value": "never",
+          "label": "Never"
+        }
+      ]
+    },
+    {
+      "key": "stops",
+      "label": "Stops",
+      "group": "Interaction",
+      "kind": "number",
+      "default": 11,
+      "min": 2,
+      "max": 51,
+      "step": 1
+    },
+    {
+      "key": "disabled",
+      "label": "Disabled",
+      "group": "Interaction",
+      "kind": "boolean",
+      "default": false
+    },
+    {
+      "key": "sensitivity",
+      "label": "Sensitivity (%)",
+      "group": "Wake motion",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 250,
+      "step": 1
+    },
+    {
+      "key": "span",
+      "label": "Spread (%)",
+      "group": "Wake motion",
+      "kind": "number",
+      "default": 17,
+      "min": 4,
+      "max": 40,
+      "step": 1
+    },
+    {
+      "key": "tail",
+      "label": "Trail (%)",
+      "group": "Wake motion",
+      "kind": "number",
+      "default": 65,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "decay",
+      "label": "Settle (ms)",
+      "group": "Wake motion",
+      "kind": "number",
+      "default": 360,
+      "min": 60,
+      "max": 1000,
+      "step": 10
+    },
+    {
+      "key": "glide",
+      "label": "Snap time (ms)",
+      "group": "Release",
+      "kind": "number",
+      "default": 240,
+      "min": 0,
+      "max": 600,
+      "step": 10
+    },
+    {
+      "key": "scaleDetail",
+      "label": "Scale labels",
+      "group": "Slider",
+      "kind": "select",
+      "default": "full",
+      "options": [
+        {
+          "value": "full",
+          "label": "All"
+        },
+        {
+          "value": "middle",
+          "label": "With midpoint"
+        },
+        {
+          "value": "ends",
+          "label": "Ends only"
+        }
+      ]
+    },
+    {
+      "key": "quiet",
+      "label": "Unfilled bars (%)",
+      "group": "Wake",
+      "kind": "number",
+      "default": 19,
+      "min": 4,
+      "max": 65,
+      "step": 1
+    },
+    {
+      "key": "inset",
+      "label": "Inset (px)",
+      "group": "Inline",
+      "kind": "number",
+      "default": 3,
+      "min": 0,
+      "max": 8,
+      "step": 1
+    },
+    {
+      "key": "rail",
+      "label": "Track tint (%)",
+      "group": "Inline",
+      "kind": "number",
+      "default": 7.5,
+      "min": 0,
+      "max": 40,
+      "step": 0.5
+    },
+    {
+      "key": "shade",
+      "label": "Shading",
+      "group": "Inline",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "wakeLength",
+      "label": "Length (%)",
+      "group": "Wake marker",
+      "kind": "number",
+      "default": 100,
+      "min": 50,
+      "max": 150,
+      "step": 1
+    },
+    {
+      "key": "wakeOpacity",
+      "label": "Opacity (%)",
+      "group": "Wake marker",
+      "kind": "number",
+      "default": 84,
+      "min": 20,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "wakeRound",
+      "label": "Tip radius (%)",
+      "group": "Wake marker",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "wakeTone",
+      "label": "Marker color",
+      "group": "Wake marker",
+      "kind": "select",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Automatic"
+        },
+        {
+          "value": "ink",
+          "label": "Text"
+        },
+        {
+          "value": "accent",
+          "label": "Accent"
+        }
+      ]
+    },
+    {
+      "key": "inlineLength",
+      "label": "Length (%)",
+      "group": "Inline marker",
+      "kind": "number",
+      "default": 100,
+      "min": 50,
+      "max": 150,
+      "step": 1
+    },
+    {
+      "key": "inlineOpacity",
+      "label": "Rest opacity (%)",
+      "group": "Inline marker",
+      "kind": "number",
+      "default": 72,
+      "min": 20,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "inlineRound",
+      "label": "Tip radius (%)",
+      "group": "Inline marker",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "inlineTone",
+      "label": "Marker color",
+      "group": "Inline marker",
+      "kind": "select",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Automatic"
+        },
+        {
+          "value": "ink",
+          "label": "Text"
+        },
+        {
+          "value": "accent",
+          "label": "Accent"
+        }
+      ]
+    },
+    {
+      "key": "typeWeight",
+      "label": "Text weight",
+      "group": "Type",
+      "kind": "number",
+      "default": 500,
+      "min": 300,
+      "max": 800,
+      "step": 10
+    },
+    {
+      "key": "valueSize",
+      "label": "Value size (%)",
+      "group": "Type",
+      "kind": "number",
+      "default": 100,
+      "min": 75,
+      "max": 135,
+      "step": 1
+    },
+    {
+      "key": "showLabel",
+      "label": "Show label",
+      "group": "Display",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "showValue",
+      "label": "Show value",
+      "group": "Display",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "format",
+      "label": "Value format",
+      "group": "Display",
+      "kind": "select",
+      "default": "number",
+      "options": [
+        {
+          "value": "number",
+          "label": "Number"
+        },
+        {
+          "value": "signed",
+          "label": "Signed"
+        },
+        {
+          "value": "words",
+          "label": "Words"
+        }
+      ]
+    },
+    {
+      "key": "digits",
+      "label": "Decimal places",
+      "group": "Display",
+      "kind": "select",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Auto"
+        },
+        {
+          "value": "one",
+          "label": "At least one"
+        },
+        {
+          "value": "two",
+          "label": "Two"
+        }
+      ]
+    },
+    {
+      "key": "lowLabel",
+      "label": "Low label",
+      "group": "Display",
+      "kind": "text",
+      "default": "Low",
+      "maxLength": 24
+    },
+    {
+      "key": "middleLabel",
+      "label": "Middle label",
+      "group": "Display",
+      "kind": "text",
+      "default": "Balanced",
+      "maxLength": 24
+    },
+    {
+      "key": "highLabel",
+      "label": "High label",
+      "group": "Display",
+      "kind": "text",
+      "default": "High",
+      "maxLength": 24
+    },
+    {
+      "key": "rise",
+      "label": "Rise (ms)",
+      "group": "Wake motion",
+      "kind": "number",
+      "default": 22,
+      "min": 5,
+      "max": 150,
+      "step": 1
+    },
+    {
+      "key": "smoothing",
+      "label": "Velocity smoothing (ms)",
+      "group": "Wake motion",
+      "kind": "number",
+      "default": 36,
+      "min": 5,
+      "max": 120,
+      "step": 1
+    },
+    {
+      "key": "lift",
+      "label": "Lift (%)",
+      "group": "Wake motion",
+      "kind": "number",
+      "default": 86,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "hoverReach",
+      "label": "Hover reach (%)",
+      "group": "Inline motion",
+      "kind": "number",
+      "default": 55,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "dragReach",
+      "label": "Drag reach (%)",
+      "group": "Inline motion",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "expandTime",
+      "label": "Expand time (ms)",
+      "group": "Inline motion",
+      "kind": "number",
+      "default": 190,
+      "min": 0,
+      "max": 600,
+      "step": 10
+    },
+    {
+      "key": "splitLead",
+      "label": "Split distance (px)",
+      "group": "Inline motion",
+      "kind": "number",
+      "default": 16,
+      "min": 4,
+      "max": 50,
+      "step": 1
+    },
+    {
+      "key": "splitGap",
+      "label": "Text clearance (px)",
+      "group": "Inline motion",
+      "kind": "number",
+      "default": 3,
+      "min": 1,
+      "max": 8,
+      "step": 1
+    },
+    {
+      "key": "tickWidth",
+      "label": "Tick width (px)",
+      "group": "Stop marks",
+      "kind": "number",
+      "default": 2,
+      "min": 1,
+      "max": 4,
+      "step": 0.5
+    },
+    {
+      "key": "tickHeight",
+      "label": "Tick height (px)",
+      "group": "Stop marks",
+      "kind": "number",
+      "default": 5,
+      "min": 2,
+      "max": 14,
+      "step": 1
+    },
+    {
+      "key": "tickOpacity",
+      "label": "Tick opacity (%)",
+      "group": "Stop marks",
+      "kind": "number",
+      "default": 28,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "midpoint",
+      "label": "Taller midpoint",
+      "group": "Stop marks",
+      "kind": "boolean",
+      "default": true
+    }
+  ],
+  "assets": [
+    {
+      "path": "assets/geist-latin.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/OFL-Geist.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Keep precise control without the wake or glide.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Ember",
+      "settings": {
+        "ground": "#000000",
+        "ink": "#ffffff",
+        "accent": "#ff6329"
+      }
+    },
+    {
+      "name": "Paper",
+      "settings": {
+        "ground": "#ffffff",
+        "ink": "#111111",
+        "accent": "#ee4900"
+      }
+    },
+    {
+      "name": "Cobalt",
+      "settings": {
+        "ground": "#eff2fa",
+        "ink": "#121b33",
+        "accent": "#2354ff"
+      }
+    },
+    {
+      "name": "Acid",
+      "settings": {
+        "ground": "#0b100b",
+        "ink": "#f0f3eb",
+        "accent": "#c2f568"
+      }
+    },
+    {
+      "name": "Silver",
+      "settings": {
+        "ground": "#0f1012",
+        "ink": "#f4f5f8",
+        "accent": "#adbad1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,874 @@
+{
+  "id": "cookie-preferences",
+  "name": "Cookie Preferences",
+  "tier": "free",
+  "category": "Feedback",
+  "version": "1.0.0",
+  "description": "Let visitors accept, reject or adjust optional cookies. A compact summary keeps their choices within reach.",
+  "keywords": [
+    "cookies",
+    "preferences",
+    "privacy",
+    "consent",
+    "settings",
+    "banner",
+    "notice",
+    "switch"
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "settings": [
+    {
+      "key": "width",
+      "label": "Width (px)",
+      "group": "Card",
+      "kind": "number",
+      "default": 438,
+      "min": 300,
+      "max": 560,
+      "step": 1
+    },
+    {
+      "key": "radius",
+      "label": "Corner radius (px)",
+      "group": "Card",
+      "kind": "number",
+      "default": 30,
+      "min": 10,
+      "max": 48,
+      "step": 1
+    },
+    {
+      "key": "frame",
+      "label": "Frame (px)",
+      "group": "Card",
+      "kind": "number",
+      "default": 7,
+      "min": 2,
+      "max": 14,
+      "step": 1
+    },
+    {
+      "key": "padding",
+      "label": "Padding (px)",
+      "group": "Card",
+      "kind": "number",
+      "default": 24,
+      "min": 12,
+      "max": 38,
+      "step": 1
+    },
+    {
+      "key": "alignment",
+      "label": "Notice alignment",
+      "group": "Card",
+      "kind": "select",
+      "default": "start",
+      "options": [
+        {
+          "value": "start",
+          "label": "Start"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ]
+    },
+    {
+      "key": "font",
+      "label": "Typeface",
+      "group": "Type",
+      "kind": "select",
+      "default": "geist",
+      "options": [
+        {
+          "value": "geist",
+          "label": "Geist"
+        },
+        {
+          "value": "system",
+          "label": "System sans"
+        },
+        {
+          "value": "serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "inherit",
+          "label": "Inherit site font"
+        }
+      ]
+    },
+    {
+      "key": "googleFont",
+      "label": "Google font",
+      "group": "Type",
+      "kind": "text",
+      "default": "",
+      "maxLength": 68
+    },
+    {
+      "key": "headingSize",
+      "label": "Heading (px)",
+      "group": "Type",
+      "kind": "number",
+      "default": 23,
+      "min": 18,
+      "max": 32,
+      "step": 1
+    },
+    {
+      "key": "weight",
+      "label": "Heading weight",
+      "group": "Type",
+      "kind": "number",
+      "default": 540,
+      "min": 400,
+      "max": 750,
+      "step": 10
+    },
+    {
+      "key": "size",
+      "label": "Body (px)",
+      "group": "Type",
+      "kind": "number",
+      "default": 15,
+      "min": 13,
+      "max": 19,
+      "step": 1
+    },
+    {
+      "key": "leading",
+      "label": "Body line height (%)",
+      "group": "Type",
+      "kind": "number",
+      "default": 146,
+      "min": 120,
+      "max": 180,
+      "step": 1
+    },
+    {
+      "key": "actionStyle",
+      "label": "Buttons",
+      "group": "Buttons",
+      "kind": "select",
+      "default": "solid",
+      "options": [
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "soft",
+          "label": "Tonal"
+        },
+        {
+          "value": "line",
+          "label": "Outlined"
+        }
+      ]
+    },
+    {
+      "key": "buttonLayout",
+      "label": "Layout",
+      "group": "Buttons",
+      "kind": "select",
+      "default": "pair",
+      "options": [
+        {
+          "value": "pair",
+          "label": "Side by side"
+        },
+        {
+          "value": "stack",
+          "label": "Stacked"
+        }
+      ]
+    },
+    {
+      "key": "buttonHeight",
+      "label": "Button height (px)",
+      "group": "Buttons",
+      "kind": "number",
+      "default": 46,
+      "min": 44,
+      "max": 58,
+      "step": 1
+    },
+    {
+      "key": "buttonRadius",
+      "label": "Button radius (px)",
+      "group": "Buttons",
+      "kind": "number",
+      "default": 24,
+      "min": 4,
+      "max": 28,
+      "step": 1
+    },
+    {
+      "key": "buttonGap",
+      "label": "Button gap (px)",
+      "group": "Buttons",
+      "kind": "number",
+      "default": 9,
+      "min": 2,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "key": "symbol",
+      "label": "Symbol",
+      "group": "Symbol",
+      "kind": "select",
+      "default": "metal",
+      "options": [
+        {
+          "value": "metal",
+          "label": "Satin"
+        },
+        {
+          "value": "line",
+          "label": "Outline"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "key": "iconSize",
+      "label": "Symbol size (px)",
+      "group": "Symbol",
+      "kind": "number",
+      "default": 56,
+      "min": 32,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "key": "iconGap",
+      "label": "Space below (px)",
+      "group": "Symbol",
+      "kind": "number",
+      "default": 16,
+      "min": 4,
+      "max": 32,
+      "step": 1
+    },
+    {
+      "key": "crumbs",
+      "label": "Loose crumbs",
+      "group": "Symbol",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "manageIcon",
+      "label": "Manage icon",
+      "group": "Symbol",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "rowPadding",
+      "label": "Row padding (px)",
+      "group": "Editor",
+      "kind": "number",
+      "default": 13,
+      "min": 6,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "key": "switchHeight",
+      "label": "Switch height (px)",
+      "group": "Editor",
+      "kind": "number",
+      "default": 24,
+      "min": 18,
+      "max": 34,
+      "step": 1
+    },
+    {
+      "key": "switchShape",
+      "label": "Switch corners",
+      "group": "Editor",
+      "kind": "select",
+      "default": "pill",
+      "options": [
+        {
+          "value": "pill",
+          "label": "Pill"
+        },
+        {
+          "value": "round",
+          "label": "Rounded"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        }
+      ]
+    },
+    {
+      "key": "dividers",
+      "label": "Dividers",
+      "group": "Editor",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "showDetails",
+      "label": "Descriptions",
+      "group": "Editor",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "savedHeight",
+      "label": "Min. height (px)",
+      "group": "Summary",
+      "kind": "number",
+      "default": 54,
+      "min": 44,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "key": "savedRadius",
+      "label": "Corners (px)",
+      "group": "Summary",
+      "kind": "number",
+      "default": 32,
+      "min": 6,
+      "max": 44,
+      "step": 1
+    },
+    {
+      "key": "savedIconSize",
+      "label": "Cookie size (px)",
+      "group": "Summary",
+      "kind": "number",
+      "default": 30,
+      "min": 20,
+      "max": 48,
+      "step": 1
+    },
+    {
+      "key": "savedSize",
+      "label": "Text size (px)",
+      "group": "Summary",
+      "kind": "number",
+      "default": 14,
+      "min": 12,
+      "max": 19,
+      "step": 1
+    },
+    {
+      "key": "editStyle",
+      "label": "Edit button",
+      "group": "Summary",
+      "kind": "select",
+      "default": "raised",
+      "options": [
+        {
+          "value": "raised",
+          "label": "Raised"
+        },
+        {
+          "value": "line",
+          "label": "Outlined"
+        },
+        {
+          "value": "plain",
+          "label": "Plain text"
+        }
+      ]
+    },
+    {
+      "key": "followTheme",
+      "label": "Follow site theme",
+      "group": "Colors",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "ground",
+      "label": "Background",
+      "group": "Colors",
+      "kind": "color",
+      "default": "#000000"
+    },
+    {
+      "key": "ink",
+      "label": "Text",
+      "group": "Colors",
+      "kind": "color",
+      "default": "#ffffff"
+    },
+    {
+      "key": "accent",
+      "label": "Accent",
+      "group": "Colors",
+      "kind": "color",
+      "default": "#ff6329"
+    },
+    {
+      "key": "transparent",
+      "label": "Transparent background",
+      "group": "Colors",
+      "kind": "boolean",
+      "default": false
+    },
+    {
+      "key": "surface",
+      "label": "Panel tint (%)",
+      "group": "Finish",
+      "kind": "number",
+      "default": 12,
+      "min": 5,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "key": "outline",
+      "label": "Border opacity (%)",
+      "group": "Finish",
+      "kind": "number",
+      "default": 10,
+      "min": 0,
+      "max": 35,
+      "step": 1
+    },
+    {
+      "key": "muted",
+      "label": "Secondary text (%)",
+      "group": "Finish",
+      "kind": "number",
+      "default": 69,
+      "min": 50,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "depth",
+      "label": "Shadows",
+      "group": "Finish",
+      "kind": "select",
+      "default": "soft",
+      "options": [
+        {
+          "value": "soft",
+          "label": "Soft"
+        },
+        {
+          "value": "high",
+          "label": "Deep"
+        },
+        {
+          "value": "flat",
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "key": "sheen",
+      "label": "Edge highlights",
+      "group": "Finish",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "heading",
+      "label": "Heading",
+      "group": "Notice",
+      "kind": "text",
+      "default": "Cookie preferences",
+      "maxLength": 72
+    },
+    {
+      "key": "description",
+      "label": "Message",
+      "group": "Notice",
+      "kind": "text",
+      "default": "Essential cookies keep this site running. You choose whether we can remember your settings and measure visits.",
+      "maxLength": 245
+    },
+    {
+      "key": "manageLabel",
+      "label": "Manage",
+      "group": "Notice",
+      "kind": "text",
+      "default": "Manage preferences",
+      "maxLength": 42
+    },
+    {
+      "key": "rejectLabel",
+      "label": "Reject",
+      "group": "Actions",
+      "kind": "text",
+      "default": "Reject all",
+      "maxLength": 32
+    },
+    {
+      "key": "acceptLabel",
+      "label": "Accept",
+      "group": "Actions",
+      "kind": "text",
+      "default": "Accept all",
+      "maxLength": 32
+    },
+    {
+      "key": "saveLabel",
+      "label": "Save",
+      "group": "Actions",
+      "kind": "text",
+      "default": "Save choices",
+      "maxLength": 42
+    },
+    {
+      "key": "cancelLabel",
+      "label": "Cancel",
+      "group": "Actions",
+      "kind": "text",
+      "default": "Cancel",
+      "maxLength": 36
+    },
+    {
+      "key": "essential",
+      "label": "Required",
+      "group": "Essential",
+      "kind": "text",
+      "default": "Essential",
+      "maxLength": 42
+    },
+    {
+      "key": "essentialInfo",
+      "label": "Required description",
+      "group": "Essential",
+      "kind": "text",
+      "default": "Keep sign-in secure.",
+      "maxLength": 120
+    },
+    {
+      "key": "locked",
+      "label": "Required status",
+      "group": "Essential",
+      "kind": "text",
+      "default": "Always on",
+      "maxLength": 26
+    },
+    {
+      "key": "preferences",
+      "label": "Preferences",
+      "group": "Optional",
+      "kind": "text",
+      "default": "Preferences",
+      "maxLength": 42
+    },
+    {
+      "key": "preferencesInfo",
+      "label": "Preferences description",
+      "group": "Optional",
+      "kind": "text",
+      "default": "Remember your language.",
+      "maxLength": 120
+    },
+    {
+      "key": "analytics",
+      "label": "Analytics",
+      "group": "Optional",
+      "kind": "text",
+      "default": "Analytics",
+      "maxLength": 42
+    },
+    {
+      "key": "analyticsInfo",
+      "label": "Analytics description",
+      "group": "Optional",
+      "kind": "text",
+      "default": "Count visits by page.",
+      "maxLength": 120
+    },
+    {
+      "key": "savedNone",
+      "label": "All optional off",
+      "group": "Saved",
+      "kind": "text",
+      "default": "Essential cookies only",
+      "maxLength": 66
+    },
+    {
+      "key": "savedSome",
+      "label": "Custom choice",
+      "group": "Saved",
+      "kind": "text",
+      "default": "Preferences saved",
+      "maxLength": 66
+    },
+    {
+      "key": "savedAll",
+      "label": "All enabled",
+      "group": "Saved",
+      "kind": "text",
+      "default": "All cookies allowed",
+      "maxLength": 66
+    },
+    {
+      "key": "editLabel",
+      "label": "Edit",
+      "group": "Saved",
+      "kind": "text",
+      "default": "Edit",
+      "maxLength": 24
+    },
+    {
+      "key": "cookieLabel",
+      "label": "Cookie link",
+      "group": "Policies",
+      "kind": "text",
+      "default": "Cookie policy",
+      "maxLength": 36
+    },
+    {
+      "key": "cookieHref",
+      "label": "Cookie URL",
+      "group": "Policies",
+      "kind": "text",
+      "default": "",
+      "maxLength": 350
+    },
+    {
+      "key": "privacyLabel",
+      "label": "Privacy link",
+      "group": "Policies",
+      "kind": "text",
+      "default": "Privacy policy",
+      "maxLength": 36
+    },
+    {
+      "key": "privacyHref",
+      "label": "Privacy URL",
+      "group": "Policies",
+      "kind": "text",
+      "default": "",
+      "maxLength": 350
+    },
+    {
+      "key": "duration",
+      "label": "Panel time (ms)",
+      "group": "Movement",
+      "kind": "number",
+      "default": 400,
+      "min": 0,
+      "max": 800,
+      "step": 10
+    },
+    {
+      "key": "travel",
+      "label": "Panel travel (px)",
+      "group": "Movement",
+      "kind": "number",
+      "default": 9,
+      "min": 0,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "key": "easing",
+      "label": "Easing",
+      "group": "Movement",
+      "kind": "select",
+      "default": "original",
+      "options": [
+        {
+          "value": "original",
+          "label": "Original"
+        },
+        {
+          "value": "smooth",
+          "label": "Smooth"
+        },
+        {
+          "value": "crisp",
+          "label": "Crisp"
+        },
+        {
+          "value": "linear",
+          "label": "Linear"
+        }
+      ]
+    },
+    {
+      "key": "stagger",
+      "label": "Row stagger (%)",
+      "group": "Movement",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 150,
+      "step": 5
+    },
+    {
+      "key": "openTime",
+      "label": "Open (%)",
+      "group": "Timing",
+      "kind": "number",
+      "default": 89,
+      "min": 10,
+      "max": 175,
+      "step": 1
+    },
+    {
+      "key": "cancelTime",
+      "label": "Cancel (%)",
+      "group": "Timing",
+      "kind": "number",
+      "default": 73,
+      "min": 10,
+      "max": 175,
+      "step": 1
+    },
+    {
+      "key": "saveTime",
+      "label": "Save (%)",
+      "group": "Timing",
+      "kind": "number",
+      "default": 100,
+      "min": 10,
+      "max": 175,
+      "step": 1
+    },
+    {
+      "key": "reopenTime",
+      "label": "Reopen (%)",
+      "group": "Timing",
+      "kind": "number",
+      "default": 100,
+      "min": 10,
+      "max": 175,
+      "step": 1
+    },
+    {
+      "key": "switchTime",
+      "label": "Switch time (ms)",
+      "group": "Details",
+      "kind": "number",
+      "default": 180,
+      "min": 0,
+      "max": 400,
+      "step": 10
+    },
+    {
+      "key": "tilt",
+      "label": "Symbol tilt (°)",
+      "group": "Details",
+      "kind": "number",
+      "default": 10,
+      "min": 0,
+      "max": 30,
+      "step": 1
+    },
+    {
+      "key": "spread",
+      "label": "Crumb travel (%)",
+      "group": "Details",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 180,
+      "step": 5
+    },
+    {
+      "key": "checkDelay",
+      "label": "Check delay (%)",
+      "group": "Details",
+      "kind": "number",
+      "default": 48,
+      "min": 0,
+      "max": 55,
+      "step": 1
+    }
+  ],
+  "assets": [
+    {
+      "path": "assets/geist-latin.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/OFL-Geist.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/biscuit.svg",
+      "contentType": "image/svg+xml",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI"
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Switch views immediately without moving the symbol or the controls.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Ember",
+      "settings": {
+        "ground": "#000000",
+        "ink": "#ffffff",
+        "accent": "#ff6329"
+      }
+    },
+    {
+      "name": "Paper",
+      "settings": {
+        "ground": "#ffffff",
+        "ink": "#111111",
+        "accent": "#ee4900"
+      }
+    },
+    {
+      "name": "Cobalt",
+      "settings": {
+        "ground": "#eff2fa",
+        "ink": "#121b33",
+        "accent": "#2354ff"
+      }
+    },
+    {
+      "name": "Acid",
+      "settings": {
+        "ground": "#0b100b",
+        "ink": "#f0f3eb",
+        "accent": "#c2f568"
+      }
+    },
+    {
+      "name": "Silver",
+      "settings": {
+        "ground": "#0f1012",
+        "ink": "#f4f5f8",
+        "accent": "#adbad1"
+      }
+    }
+  ]
+}

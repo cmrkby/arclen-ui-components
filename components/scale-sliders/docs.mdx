@@ -1,0 +1,49 @@
+# Scale Sliders
+
+Inline is the default. It keeps the name and value inside the track. The marker grows on hover, drag or keyboard focus and splits around the text. Switch to Wake for a trail of bars that rises as you drag.
+
+## Use in a form
+
+```tsx
+<form>
+  <ScaleSliders variant="wake" name="volume" label="Volume" defaultValue={64} />
+  <ScaleSliders name="exposure" label="Exposure"
+    unit="EV" icon="sun" min={-4} max={4} step={0.25} stops={9} defaultValue={0} />
+  <button type="reset">Reset</button>
+</form>
+```
+
+Read the named field with FormData. Listen for input while dragging and change on commit. React also exposes onValueChange and onValueCommit. Use defaultValue for local state or pass value to update the slider from your app. Set disabled to exclude the field from submission.
+
+## Interaction
+
+The range supports two decimal places. Arrow keys move by one step, Page Up and Page Down by ten. Home and End reach the limits. With Auto, Inline snaps to equally spaced stops on release and Wake follows the step. Stops include both endpoints. Keyboard adjustments always follow the step.
+
+Drag anywhere across Inline, including the percentage. The marker follows the text color and brightens on dark backgrounds when you hover or drag. A custom palette uses its own accent.
+
+The height and marker width are saved separately for each style. Use inlineHeight and inlineThumb to adjust Inline, and height and thumb to adjust Wake. A taller tick marks the midpoint when it is a stop.
+
+Set the resting height and width of the bars in Design. Sensitivity controls how strongly a fast drag lifts them. Spread, trail and settle control the width and decay of the wave. The preview gesture runs only in the catalogue. A host form starts at its configured value.
+
+## Tuning the slider
+
+The Volume, Exposure and Tone examples in Content set the text, icon, range, stops and value format. They keep the selected style, palette and motion. For precise quarter steps on an exposure slider, use 33 stops over a range of −4 to +4, or turn off snapping.
+
+Use **Marker** to set the width, relative length, tip radius, opacity and color for each style. Automatic uses the accent on Wake. On Inline it follows the text unless you choose a custom palette. Text and Accent override that choice. The scale can show every label, a midpoint or just the ends. Narrow tracks drop intermediate labels as needed.
+
+- **Inline** has a flat or shaded track with adjustable inset and tint. Motion sets the marker’s reach on hover and drag, its expansion time, how early it splits around text and how much room it leaves. Hide the ticks without changing snapping, or change their size and contrast.
+- **Wake** lets you set the unfilled bar contrast separately from the moving crest. Raise sensitivity to bring out small gestures. Increase velocity smoothing for a gentler response. Rise and settle control how fast each bar moves. Lift sets the maximum height of the wave.
+
+## Readout formats
+
+Use `format="signed"` for positive and negative values or `format="words"` to label the lower, middle and upper thirds. The unit is hidden in word mode. Decimal settings add trailing zeroes without dropping a fractional step. The form and callbacks always receive the numeric value.
+
+```tsx
+<ScaleSliders variant="inline" label="Tone" name="tone" icon="none"
+  format="words" lowLabel="Casual" middleLabel="Balanced" highLabel="Formal"
+  defaultValue={50} stops={3} inlineTone="ink" hoverReach={40} dragReach={85} />
+```
+
+## Accessibility and fallback
+
+The input has a native range role, an accessible label even when the visual label is hidden, and an accessible value with the unit or word label. Keyboard focus remains visible. Reduced motion removes the wave and glide. The native control remains available with forced colors or without JavaScript. Offscreen previews pause. Geist is included. An optional Google font needs a network connection and falls back to Geist.

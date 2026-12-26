@@ -1,0 +1,60 @@
+# Team Grid
+
+Introduce a small studio with two takes from the same portrait session. Hover over a portrait or focus it with the keyboard to see the outtake. Use the group switch to change the whole team. Activate a card to read a short profile, then press Escape or activate it again to close.
+
+## Your people
+
+```tsx
+<TeamGrid
+  heading="The workshop"
+  members={[{
+    name: 'Sam Lee',
+    role: 'Printmaker',
+    bio: 'Sam runs the letterpress and teaches our Saturday workshops.',
+    image: '/people/sam.webp',
+    alternate: '/people/sam-laughing.webp',
+    video: '/people/sam-smile.mp4',
+    alt: 'Sam in a linen apron',
+    secondAlt: 'Sam laughing in the print room',
+    phoneZoom: 115,
+    phoneX: 42,
+    site: '/studio/sam'
+  }]}
+/>
+```
+
+Use one to nine members. The React wrapper accepts a members array. The vanilla component takes the same records serialized individually in the slides setting. For example, pass `{slides: people.map(person => JSON.stringify(person))}` to mount or update. The React members prop takes precedence over slides.
+
+Use a relative file, a root-relative path or an HTTPS URL. The catalogue embeds uploaded photos in your settings. Bundled portraits use the keys rae, luca and mei. Append `-outtake` for each second take. Give each photo its own description. Optional site and linkedin links appear with the profile.
+
+## Video portraits
+
+Each bundled pair has its own silent clip. Hover, focus or tap a portrait to play it once. Opening the profile keeps the take running. The last frame settles onto the matching outtake. The Outtakes button plays the whole group in order, with a short stagger between starts.
+
+Select a person under Cards. Drop an MP4 or WebM on Portrait video, choose Upload video (5 MiB per person), or enter a video URL. A local upload fills empty photo slots with the first and last frames. It keeps existing photos and crops. With a URL, supply both photos yourself. The clip follows the outtake crop. Replacing either sample photo disconnects the bundled clip.
+
+Drag either end of the strip to trim, or use In and Out for hundredths of a second. Click inside the strip to inspect a frame. Press the mini portrait to play the selected section. An early Out holds that frame while the card is active. Trimming changes playback only. The full file, including any original audio, stays in the export. Playback is muted.
+
+Speed follows Video speed in Motion until you change it on a card. Use global speed restores inheritance without changing the trim. Reset edits also restores the full length. In code, set the member's `video`, `trimStart` and `trimEnd` (source seconds) and `clipSpeed` (50–200 percent). Omit the end for the full duration and the speed for the global value.
+
+Clips load on activation. Turn off Video portraits (`playClips`) for photos only. Reduced motion or unavailable video also falls back to the photos. Uploaded files stay in your browser and travel in the configured download. Keep linked videos accessible wherever you install the component.
+
+## Framing
+
+Keep the eyes in the same position across both takes. The first portrait uses x, y and zoom. The second uses secondX, secondY and secondZoom. On a phone, phoneX, phoneY and phoneZoom override the first crop. mobileX, mobileY and mobileZoom override the second. Positions run from 0 to 100 percent and zoom from 100 to 200 percent. Phone values follow the larger crop until edited.
+
+## Motion
+
+Soft sweep reveals the outtake from the top down. Soft rise reverses the direction. Choose Dissolve for an even crossfade. The corresponding `reveal` values are `down`, `up` and `fade`. Browsers without gradient masks use Dissolve.
+
+Set the hover delay with `settle`, then adjust `duration` and `exit` independently. The group switch uses `stagger` between cards. Profile opening takes `panel` milliseconds. Closing takes 76% of that time. The caption moves by the height of the biography. Set `lift` to the percentage of the frame you want the portrait to move up, or 0 to keep the image still.
+
+Closing a profile while hovering keeps the outtake visible until the pointer leaves. On touch, tap again to return to the group’s selected take.
+
+## Interaction and fallbacks
+
+One photo stays in place while the group changes. If loading fails the surviving photo takes over. With no photo the card shows initials. A profile needs a bio or a link. Without one, activating a paired card swaps its take. A single photo without a profile is static. Switch off hover previews for an explicit tap or click interaction.
+
+Reduced motion skips the entrance, delays and fades. The standalone view stays still until input. The catalogue thumbnail alone cycles through the outtakes. Use the paused prop or call pause, resume, replay and destroy on the mounted controller. Before JavaScript runs the heading, portraits, names and roles are readable.
+
+Geist ships with the component. A Google font selection makes an external font request. The example people and portraits are fictional.

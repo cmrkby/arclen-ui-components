@@ -1,0 +1,38 @@
+# Shiny Text
+
+Use a passing reflection to mark work in progress. The status example pairs a rotating aperture with the label. Display gives the same light more room on a heading. Inline takes the surrounding font and line spacing and leaves the background clear.
+
+## React
+
+```tsx
+<ShinyText text="Rendering preview" />
+<ShinyText variant="display" text="Afterlight" />
+<p>Your film is <ShinyText>rendering</ShinyText>.</p>
+```
+
+A string child selects Inline unless you specify a variant. The text prop takes precedence. Pass the real task state from your app and put the label inside a status region if a change should be announced. The sweep represents activity, not progress toward a percentage.
+
+## Light and motion
+
+Satin sends a narrow reflection across the text with a warmer, shallower reflection behind it. The beam widens slightly across the middle of the line. The iris opens just before the first letter catches the light and eases closed as the highlight moves on. Mark rotation sets the turn per pass. Blade tilt changes the opening without resizing the icon.
+
+Prism splits a cooler edge off the beam. Soft blends a single wide reflection. Choose the resting tone and highlight to suit the actual surface, especially on a transparent background. When following the site theme the highlight darkens on light surfaces.
+
+Sweep and Rest are in milliseconds. Alternate reverses every pass. Follow lets the pointer steer the beam and hands the motion back on exit. On hover plays once on entry, tap or focus of a surrounding link or button. Still disables animation. In the vanilla core use the controller’s replay, pause, resume, update and destroy methods.
+
+## Tuning a pass
+
+The Motion panel lets you combine a light preset and an iris preset. Original restores the settings for that group. Your text, type and colors stay in place. The small study repeats the same rendering at a compact size. Drag its timeline to pause, change a value, then replay or run it at half speed. Its time and speed stay local to the editor.
+
+- **Sweep** sets direction, duration, rest and easing strength. Light travel chooses the speed curve. Positive timing bias moves the light earlier. Extra travel adds space beyond both ends of the line.
+- **Light travel** changes the width and angle across the line. A negative swell narrows the beam in the middle. The reflection has its own width and angle relative to the main slant. Soft uses a single band.
+- **Rotation** sets the initial angle, spin per pass and where the blades turn fastest. Follow light reverses the rotation on the return pass. Set rotation to zero to let the blades open in place. Set blade tilt to zero to keep the aperture fixed while the iris spins.
+- **Aperture** times the blade tilt. At 100% peak opening the iris is widest at the first letter. Opening time is a share of the approach. Hold and closing time are shares of the whole path. The aperture always closes before the next pass.
+- **Blade light** sets the angle and depth of the shadows. The accent finish can add a pale highlight when the blades open.
+- **Pointer** sets how quickly the light follows you and how long it takes to reach cruising speed again.
+
+In the vanilla core, `controller.seek(0.25)` pauses a quarter of the way through a sweep. The optional second argument is a zero-based pass number. Call `controller.resume()` to continue.
+
+## Accessibility
+
+The label is one selectable text node. The mark is decorative. No JavaScript is needed to read the copy. Forced colors, reduced motion and Still keep the text stationary. An offscreen or hidden label suspends its clock. Geist ships locally. Selecting a Google family makes a font request when using Status or Display.

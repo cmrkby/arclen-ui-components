@@ -1,0 +1,51 @@
+# Integration Orbit
+
+Two rings of tools circle a studio mark. Hover a workflow step to bring its tools into view. Click or tap to pin them. Select the same step again, click outside or press Escape to release. The center button pauses rotation. Drag across a ring to turn it by hand.
+
+## Your workflow
+
+Orbit starts in Platinum. Its cool silver light deepens on a light background. Choose Ember, Porcelain or Glacier under Design → Palette to switch the look.
+
+Use Cards to change the tools, upload a batch of logos, reorder them or replace a single mark. Each step has one slot on each ring. Assign a tool to a step to replace its current assignment. Orbit only keeps a tool available for individual inspection. A step without any tools disappears.
+
+In Cards, use Add logos to import several files, or choose a tool and drop a file onto Upload logo. Choose its ring and workflow step. Set separate desktop and phone crops under Framing. The Center logo section replaces the mark on the pause button. Removing the file restores the original mark.
+
+Rename the steps and write their descriptions under Copy. The names beneath each step come from the paired tools. Set the light intensity and the sizes of the orbit, hub and marks under Design.
+
+Under Design, open Workflow icons to resize the studio illustrations or turn off their motion. The illustrations simplify automatically below 84 px wide. Enlarge them to bring back marks such as the slate lettering and mixer scales. Selecting a step advances the paper, focuses the lens, closes the slate or moves the faders. Turn off Studio illustrations to use compact outlines. Turn off Step icons to show only the text.
+
+## Pairing and light
+
+In Motion, pick a pairing preset and a light preset independently. Balanced and Classic reproduce the default. Each preset fills in editable controls. Pin a step to adjust its angles, then pick another step to see the transition.
+
+Smooth eases into place. Glide builds up speed gradually. Spring goes just past the destination and settles back. Move first and Ring delay stagger the rings. Inner travel sets the inner ring's duration as a percentage of Pair travel. Pair angle sets the distance on either side of Pair tilt.
+
+Crossfade transfers brightness directly. Along rings carries the light across other marks. Sweep time controls the trip, Light follow controls the response and Fade out sets the trail. Light angle sets the resting position. For a pulse that travels through the hub, select Outer to inner or Inner to outer and set Phase offset to 50%. Change the phase to overlap the pulses.
+
+```tsx
+<IntegrationOrbit
+  heading="Plan the shoot."
+  body="Pair a writer with a storyboard artist."
+  title1="Preproduction"
+  note1="Use the script to plan each shot."
+  arrival="glide"
+  lead="outer"
+  lag={140}
+  transfer="sweep"
+  direction="relay"
+  phaseGap={50}
+  hubLogo="/studio.png"
+  integrations={[
+    {title: 'Writing', mark: 'fold', row: 'top', stage: 1},
+    {title: 'Boards', image: '/boards.png', fit: 'contain', row: 'bottom', stage: 1, phoneZoom: 112}
+  ]}
+/>
+```
+
+Pass 1 to 24 integrations in React. For HTML or vanilla use the same records serialized individually as slides. The top row is the outer ring. The bottom row is the inner ring. The stage number runs from 1 to 4. Use 0 for an unpaired logo. An uploaded image overrides the built-in mark. The editor rasterizes SVG uploads locally. Use Full color for brand colors or Transparency to light a cutout. Pixel extraction requires an embedded or same-origin image. The phone crop inherits the desktop settings until changed.
+
+## Accessibility
+
+Tab to each ring and use Left, Right, Home or End to bring a logo into view. Tab to the hub to pause or resume. Use Enter or Space to lock a selection. Offscreen and hidden sections stop animating. Reduced motion disables automatic movement and makes manual selections immediate. The static version shows the initial diagram and workflow names.
+
+Geist and Lobe Icons licences are in assets. The center mark belongs to Arclen. Product names and provider marks belong to their respective owners.

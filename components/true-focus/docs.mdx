@@ -1,0 +1,84 @@
+# True Focus
+
+Use a short line of type as the opening title for a film or a photography portfolio. The next word sharpens just before the previous one softens. At the end, the frame fades and the full title holds in focus.
+
+## React
+
+```tsx
+import { TrueFocus } from './components/true-focus'
+
+export function FilmTitle() {
+  return <TrueFocus sentence="Light takes shape." hold={1050} read={900} />
+}
+```
+
+Give the title a container with room to grow vertically. It takes the available width. Type size adjusts with that width and stops growing at 118 px at the default scale. Words wrap onto balanced lines. Use a smaller Type size for longer titles. Alignment follows the text direction. Line height controls the room between wrapped rows and leaves the frame height alone. Transparent background keeps the type and brackets over your own surface. Pass ink, ground or accent to pin a palette, or use followTheme to follow the document theme and system preference.
+
+## Frame style
+
+The Original, Title, Loop and Proof presets in Design keep your sentence and replace the other settings. Title plays once and leaves the sentence sharp. Loop reverses at each end. Proof pairs serif type with registration marks on paper.
+
+To change the frame alone, choose Frame style in Design or pass `frameStyle` in React. The word timing and blur stay the same.
+
+| Style | Shape |
+| --- | --- |
+| `corners` | Four rounded corners. This is the default. |
+| `aperture` | Paired arcs part as they cross the letters and close around the next word. |
+| `gate` | Cut corners retract during travel. Short side marks return as the word settles. |
+| `register` | Four fine crosses with faint guide lines at rest. |
+
+Use Outset for the space around the word. Extra height adjusts the top and bottom together. Vertical offset moves the frame down for positive values and up for negative values. Both are percentages of the type size. The pointer stays aligned with the word.
+
+Corner length sets the size of the marks. Corner radius controls the curve, bevel or tip rounding for the selected style. Frame opacity dims the entire frame. In Focus scale, place the ruler above or below the word, or on both edges. Its width adapts to short words. Use Scale opacity to dim just the ruler. Turn off Show frame for a type-only effect.
+
+In Lens, Focus tint blends the sharp word toward the frame color. The original ink returns when the full sentence comes into view.
+
+## Playback
+
+Automatic moves in reading order. Reverse starts at the end. First word counts from the chosen end, starting at one. A pass visits each word once, wrapping as needed. Natural reading pace shortens the pause on short words and gives longer words and punctuation more time. Even uses Word hold for every word.
+
+| At the end | Result |
+| --- | --- |
+| Repeat | Hold the full line before returning to the opening word. Set Full line hold to zero for a direct return. |
+| Ping-pong | Reverse on the outer words without pausing twice or opening the frame. |
+| Finish on full line | Leave the title sharp after one pass. |
+| Hold last word | Keep the final word in focus after one pass. |
+
+Replay starts another pass. Manual keeps the last selected word. Static shows plain, sharp text.
+
+## Focus motion
+
+Travel sets the duration of each move. Glide starts gently and slows into place. Balanced gives equal time to acceleration and deceleration. Quick settle moves earlier and spends more time landing.
+
+- Increase Focus overlap (`feather`) to keep both words legible for longer. A negative Focus delay sharpens the next word early. A positive value lets the frame lead. Delay is a percentage of travel time.
+- Edge lead stretches the frame horizontally. Corner lift gives the moving corners room above and below the letters. The frame fades between rows on a wrapped title.
+- Full line stagger spreads the final reveal across the other words. Set it to zero to sharpen the entire line together.
+
+For an opening title that plays once, try the following settings.
+
+```tsx
+<TrueFocus
+  sentence="Light takes shape."
+  frameStyle="aperture"
+  markPosition="top"
+  markOpacity={65}
+  cadence="natural"
+  travel={760}
+  focusShift={6}
+  ending="reveal"
+/>
+```
+
+## Interaction
+
+Hover to hold a word and move away to continue. Tap to select a word for a fresh hold. Click or tap ignores pointer movement. Pointer travel sets how fast the frame responds to a selection. Set it to zero to switch instantly. Tab to the line and use the arrow keys, Home or End to inspect it. Tab out to continue. Turn off Follow input for uninterrupted automatic playback.
+
+Visual adjustments keep the selected word. Changes to the motion curve apply on the next move. Editing the sentence, direction, first word or playback mode restarts the sequence. Choosing a one-pass ending also restarts automatic playback.
+
+## Access and embedding
+
+The focus control has one tab stop with the sentence as its accessible name. Each word appears once in the document. The frame and scale are hidden from assistive technology. Reduced motion and forced colors show the whole line without animation. If JavaScript is unavailable, the title stays readable. The animation pauses offscreen and in hidden tabs.
+
+Geist ships with the component under the SIL Open Font License. Choosing a Google font requests it from Google and falls back to Geist offline. Font loads and layout changes reposition the frame. The HTML download uses relative asset paths. Keep its files together when embedding on a nested page.
+
+In React, set paused to suspend motion. The standalone controller returned by mount(host, settings) exposes update(settings), pause(), resume(), replay() and destroy(). Call destroy() before removing the host.

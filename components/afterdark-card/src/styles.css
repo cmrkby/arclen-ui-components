@@ -71,6 +71,18 @@
 .aui-afterdark-card .ad-shapes i:nth-child(3n) {
   background: var(--ad-coal);
 }
+.aui-afterdark-card .ad-shapes i.ad-baked {
+  background: none;
+  filter: none;
+}
+.aui-afterdark-card .ad-shapes canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: none;
+  max-height: none;
+}
 .aui-afterdark-card .ad-texture {
   background: url('../assets/grain.svg') repeat;
   background-size: var(--ad-tile);

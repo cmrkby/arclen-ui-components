@@ -1,0 +1,42 @@
+# Integration Ticker
+
+Place one or two rows of tools above a product headline. The two tracks move independently. Hover to read what a tool does. Tap a tile to hold it, then tap again or click outside the row to release it. Drag sideways to browse. Vertical swipes still scroll the page.
+
+Use the eyebrow button to pause or play. Tab to a row and use Left, Right, Home or End to bring a tool to the center. Escape releases the selection. Reduced motion keeps the rows still and manual controls available. Each row with only one tool stays centered.
+
+## Supply your own tools
+
+```tsx
+<IntegrationTicker
+  heading="Plan together."
+  second="Publish anywhere."
+  body="Keep every draft and approval in one project."
+  speed={14}
+  bottomSpeed={11}
+  integrations={[
+    {title: 'Draft', mark: 'prism', detail: 'Write an outline.'},
+    {title: 'Review', image: '/review.png', fit: 'contain', logoMode: 'alpha', alt: 'Review', phoneZoom: 112},
+    {title: 'Publish', mark: 'orbit', row: 'bottom'}
+  ]}
+/>
+```
+
+React accepts 1 to 24 integrations. For vanilla, pass the same records as individually serialized slides with `slides: integrations.map(tool => JSON.stringify(tool))`. Omit row for the top track. A custom image overrides the built-in mark. The mark is also the fallback for a failed image.
+
+In Cards, choose a tool and replace its logo, or use Add logos to import several files at once. The editor names new tools from their filenames and assigns each to the shorter row. A batch that exceeds the 24 tool limit or contains a file that cannot be decoded leaves the previous set intact. Rename, reorder and describe the tools before export.
+
+Choose SVG, PNG, JPEG, WebP, GIF or AVIF. The editor saves SVGs as pixels. Use Original for color artwork, Alpha for silhouettes or Dark and Light to isolate a mark on a contrasting background. Pixel extraction requires a same-origin image or an embedded upload. Horizontal and vertical positions are percentages. Phone crops inherit desktop positions unless set independently.
+
+## Motion and color
+
+Speeds are pixels per second. A speed of zero parks a row. Reverse changes both directions. Offset shifts the bottom row in fractions of one tile and gap. Choose Mono for the alternate eyebrow.
+
+The default finish is White. It turns dark on light tiles to preserve contrast. Brushed silver moves a narrow reflection across each mark. Ember tint matches the edge color. All three finishes apply to built-in marks and silhouette uploads. Full color keeps the pixels of the uploaded logo. In Design, adjust the resting contrast, idle and active light, beam width, rim reflection and reflected light separately.
+
+In Motion, choose Relay for a 1.7 second hold and a 1.3 second handoff. Arc bends the path across the gap. Sweep travels the length of each row, then changes rows at the ends. Quiet lights only the inspected mark. Choose Top row under Light path for a fixed center light. Logo attraction adjusts how closely the light follows each passing mark. Follow pointer and Light return control how quickly it seeks and releases a hovered tool.
+
+The Balanced hover preset stops both rows in 460 ms. Glide extends the stop. Drift keeps both rows moving slowly. One row leaves the other track running. Quick stops sooner. The row percentages set the fraction of each normal speed to retain during hover. Slow down and Resume set the full ramp duration. Reversing mid-ramp preserves the current speed. Gap tolerance holds the previous selection briefly across spaces between tiles. Tap or click to pin a tool and stop the tracks. Keyboard focus also stops both.
+
+Arclen is the default palette. An ember reflection along the lower edge and a wider violet glow move together between logos. Set `accent` for the edge and `secondAccent` for the glow. For one color, turn off Two-tone glow under Colors or set `twoTone` to `false`. The logo finish stays independent.
+
+The palette follows the host theme by default. Set followTheme to false to lock a custom palette. Geist is bundled. An optional Google font loads only when selected. Provider names and marks belong to their owners. Lobe Icons and Geist licenses are in assets.
