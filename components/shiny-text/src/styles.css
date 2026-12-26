@@ -1,0 +1,60 @@
+@font-face{
+  font-family:ShinyGeist;
+  src:url('../assets/geist-latin.woff2') format('woff2');
+  font-weight:100 900;
+  font-display:swap;
+}
+.aui-shiny-text {
+  --st-rest:color-mix(in srgb,var(--st-ink) var(--st-base),var(--st-ground));
+  --st-facet:linear-gradient(to bottom,
+    color-mix(in srgb,var(--st-ink) calc(var(--st-base) + var(--st-relief)),var(--st-ground)),
+    var(--st-rest) 52%,
+    color-mix(in srgb,var(--st-ink) calc(var(--st-base) - var(--st-relief)),var(--st-ground)));
+  display:inline; font:inherit; color:var(--st-rest);
+}
+@media (prefers-color-scheme:light) {
+  .aui-shiny-text[data-auto]:not([data-ready]) {--st-ground:#fff!important;--st-ink:#111!important;--st-accent:#ee4900!important}
+}
+.aui-shiny-text:not([data-variant=inline]){
+  box-sizing:border-box; display:grid; place-items:center; min-height:100%; width:100%;
+  background:var(--st-ground); container-type:inline-size;
+  grid-template-columns:minmax(0,1fr); font-family:var(--st-family);
+  font-synthesis:none; text-align:center; -webkit-font-smoothing:antialiased;
+}
+.aui-shiny-text[data-transparent]{background:transparent}
+.aui-shiny-text:not([data-variant=inline]) .st-line {
+  display:inline-flex; align-items:center; justify-content:center; gap:var(--st-gap);
+  max-width:100%; min-width:0; font-weight:var(--st-weight);
+  line-height:var(--st-leading); letter-spacing:var(--st-tracking);
+  font-size:var(--st-size); font-size:min(var(--st-size),max(15px,9cqi));
+}
+.aui-shiny-text[data-variant=display] .st-line {
+  font-size:min(var(--st-size),max(26px,20cqi));
+}
+.aui-shiny-text .st-mark {
+  display:block; flex:none; height:var(--st-mark); width:var(--st-mark);
+  color:var(--st-accent); overflow:visible; pointer-events:none;
+}
+.aui-shiny-text[data-tone=silver] .st-mark {color:var(--st-ink)}
+.aui-shiny-text .st-label {
+  min-width:0; overflow-wrap:anywhere; text-wrap:balance;
+}
+.aui-shiny-text[data-variant=inline] .st-label {text-wrap:inherit}
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+  .aui-shiny-text[data-lit] .st-label {
+    background-image:var(--st-beam,none),var(--st-facet);
+    background-repeat:no-repeat;
+    -webkit-background-clip:text; background-clip:text;
+    color:transparent; -webkit-text-fill-color:transparent;
+  }
+}
+.aui-shiny-text .st-label::selection {background:Highlight; color:HighlightText; -webkit-text-fill-color:HighlightText}
+@media (forced-colors:active),(prefers-contrast:more),print {
+  .aui-shiny-text .st-mark {color:currentColor}
+  .aui-shiny-text .st-label {background:none!important; color:CanvasText!important; -webkit-text-fill-color:currentColor!important}
+}
+.aui-shiny-text .st-mark path {
+  transform-origin:50px 8px;
+  transform:rotate(var(--st-open,0deg));
+}
+.aui-shiny-text .st-mark[data-cut=ray] path {transform-origin:32px 2px}

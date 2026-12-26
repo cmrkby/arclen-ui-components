@@ -1,0 +1,929 @@
+{
+  "id": "staggered-text",
+  "name": "Staggered Text",
+  "tier": "free",
+  "category": "Text",
+  "version": "1.0.0",
+  "description": "Reveal a headline by word, letter or line. Drag the clock to wind the words back, then release to play.",
+  "keywords": [
+    "headline",
+    "text",
+    "kinetic",
+    "type",
+    "words",
+    "stagger",
+    "clock",
+    "reveal",
+    "timing"
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "settings": [
+    {
+      "key": "text",
+      "label": "Headline",
+      "default": "Good things|take time.",
+      "group": "Copy",
+      "maxLength": 240,
+      "kind": "text"
+    },
+    {
+      "key": "separator",
+      "label": "Line break",
+      "default": "|",
+      "group": "Copy",
+      "maxLength": 4,
+      "kind": "text"
+    },
+    {
+      "key": "font",
+      "label": "Typeface",
+      "default": "geist",
+      "group": "Type",
+      "options": [
+        {
+          "value": "geist",
+          "label": "Geist"
+        },
+        {
+          "value": "system",
+          "label": "System sans"
+        },
+        {
+          "value": "serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "inherit",
+          "label": "Inherit"
+        }
+      ],
+      "kind": "select"
+    },
+    {
+      "key": "googleFont",
+      "label": "Google font",
+      "default": "",
+      "group": "Type",
+      "maxLength": 80,
+      "kind": "text"
+    },
+    {
+      "key": "size",
+      "label": "Size (px)",
+      "default": 116,
+      "group": "Type",
+      "min": 20,
+      "max": 240,
+      "step": 1,
+      "kind": "number"
+    },
+    {
+      "key": "weight",
+      "label": "Weight",
+      "default": 470,
+      "group": "Type",
+      "min": 100,
+      "max": 900,
+      "step": 10,
+      "kind": "number"
+    },
+    {
+      "key": "tracking",
+      "label": "Tracking (‰)",
+      "default": -45,
+      "group": "Type",
+      "min": -100,
+      "max": 80,
+      "step": 1,
+      "kind": "number"
+    },
+    {
+      "key": "wordSpace",
+      "label": "Word spacing (‰)",
+      "default": 0,
+      "kind": "number",
+      "min": -80,
+      "max": 300,
+      "step": 5,
+      "group": "Type"
+    },
+    {
+      "key": "leading",
+      "label": "Line height (%)",
+      "default": 102,
+      "group": "Type",
+      "min": 85,
+      "max": 180,
+      "step": 1,
+      "kind": "number"
+    },
+    {
+      "key": "align",
+      "label": "Alignment",
+      "default": "center",
+      "group": "Type",
+      "options": [
+        {
+          "value": "start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "Right"
+        }
+      ],
+      "kind": "select"
+    },
+    {
+      "key": "measure",
+      "label": "Max width (em)",
+      "default": 12,
+      "group": "Type",
+      "min": 4,
+      "max": 40,
+      "step": 0.5,
+      "kind": "number"
+    },
+    {
+      "key": "layout",
+      "label": "Layout",
+      "default": "stage",
+      "group": "Type",
+      "options": [
+        {
+          "value": "stage",
+          "label": "Centered"
+        },
+        {
+          "value": "flow",
+          "label": "In flow"
+        }
+      ],
+      "kind": "select"
+    },
+    {
+      "key": "clock",
+      "label": "Show clock",
+      "default": true,
+      "group": "Clock",
+      "kind": "boolean"
+    },
+    {
+      "key": "placement",
+      "label": "Position",
+      "default": "last",
+      "group": "Clock",
+      "options": [
+        {
+          "value": "last",
+          "label": "Before last word"
+        },
+        {
+          "value": "first",
+          "label": "Start"
+        },
+        {
+          "value": "end",
+          "label": "End"
+        },
+        {
+          "value": "custom",
+          "label": "Before word"
+        }
+      ],
+      "kind": "select"
+    },
+    {
+      "key": "before",
+      "label": "Word number",
+      "default": 4,
+      "group": "Clock",
+      "min": 1,
+      "max": 120,
+      "step": 1,
+      "kind": "number"
+    },
+    {
+      "key": "dial",
+      "label": "Diameter (%)",
+      "default": 82,
+      "group": "Clock",
+      "min": 42,
+      "max": 115,
+      "step": 1,
+      "kind": "number"
+    },
+    {
+      "key": "dialGap",
+      "label": "Clearance (%)",
+      "default": 16,
+      "group": "Clock",
+      "min": 2,
+      "max": 40,
+      "step": 1,
+      "kind": "number"
+    },
+    {
+      "key": "dialY",
+      "label": "Vertical shift (%)",
+      "default": 0,
+      "kind": "number",
+      "min": -24,
+      "max": 24,
+      "step": 1,
+      "group": "Clock"
+    },
+    {
+      "key": "face",
+      "label": "Face",
+      "default": "noir",
+      "group": "Clock",
+      "options": [
+        {
+          "value": "orange",
+          "label": "Classic"
+        },
+        {
+          "value": "paper",
+          "label": "Ivory"
+        },
+        {
+          "value": "noir",
+          "label": "Graphite"
+        }
+      ],
+      "kind": "select"
+    },
+    {
+      "key": "ticks",
+      "label": "Minute marks",
+      "default": true,
+      "group": "Clock",
+      "kind": "boolean"
+    },
+    {
+      "key": "glass",
+      "label": "Reflection (%)",
+      "default": 100,
+      "kind": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "group": "Clock"
+    },
+    {
+      "key": "hour",
+      "label": "Hour",
+      "default": 10,
+      "kind": "number",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "group": "Clock"
+    },
+    {
+      "key": "minute",
+      "label": "Minute",
+      "default": 9,
+      "kind": "number",
+      "min": 0,
+      "max": 59,
+      "step": 1,
+      "group": "Clock"
+    },
+    {
+      "key": "secondHand",
+      "label": "Seconds hand",
+      "default": true,
+      "kind": "boolean",
+      "group": "Clock"
+    },
+    {
+      "key": "second",
+      "label": "Second",
+      "default": 26,
+      "kind": "number",
+      "min": 0,
+      "max": 59,
+      "step": 1,
+      "group": "Clock"
+    },
+    {
+      "key": "customHand",
+      "label": "Custom hand color",
+      "default": false,
+      "kind": "boolean",
+      "group": "Clock"
+    },
+    {
+      "key": "handColor",
+      "label": "Seconds color",
+      "default": "#ff6329",
+      "kind": "color",
+      "group": "Clock"
+    },
+    {
+      "key": "followTheme",
+      "label": "Follow theme",
+      "default": true,
+      "group": "Colors",
+      "kind": "boolean"
+    },
+    {
+      "key": "ground",
+      "label": "Background",
+      "default": "#000000",
+      "group": "Colors",
+      "kind": "color"
+    },
+    {
+      "key": "ink",
+      "label": "Text",
+      "default": "#ffffff",
+      "group": "Colors",
+      "kind": "color"
+    },
+    {
+      "key": "accent",
+      "label": "Accent",
+      "default": "#ff6329",
+      "group": "Colors",
+      "kind": "color"
+    },
+    {
+      "key": "transparent",
+      "label": "Transparent",
+      "default": false,
+      "group": "Colors",
+      "kind": "boolean"
+    },
+    {
+      "key": "highlight",
+      "label": "Accent last word",
+      "default": false,
+      "group": "Colors",
+      "kind": "boolean"
+    },
+    {
+      "key": "unit",
+      "label": "Split by",
+      "default": "words",
+      "group": "Sequence",
+      "options": [
+        {
+          "value": "words",
+          "label": "Words"
+        },
+        {
+          "value": "letters",
+          "label": "Letters"
+        },
+        {
+          "value": "lines",
+          "label": "Lines"
+        }
+      ],
+      "kind": "select"
+    },
+    {
+      "key": "order",
+      "label": "Order",
+      "default": "forward",
+      "group": "Sequence",
+      "options": [
+        {
+          "value": "forward",
+          "label": "Forward"
+        },
+        {
+          "value": "reverse",
+          "label": "Reverse"
+        },
+        {
+          "value": "center",
+          "label": "Center out"
+        },
+        {
+          "value": "edges",
+          "label": "Edges in"
+        },
+        {
+          "value": "clock",
+          "label": "From clock"
+        }
+      ],
+      "kind": "select"
+    },
+    {
+      "key": "direction",
+      "label": "Enter from",
+      "default": "bottom",
+      "group": "Sequence",
+      "options": [
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        },
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "kind": "select"
+    },
+    {
+      "key": "mode",
+      "label": "Playback",
+      "default": "loop",
+      "group": "Sequence",
+      "options": [
+        {
+          "value": "loop",
+          "label": "Loop"
+        },
+        {
+          "value": "once",
+          "label": "Once in view"
+        },
+        {
+          "value": "manual",
+          "label": "On request"
+        },
+        {
+          "value": "still",
+          "label": "Still"
+        }
+      ],
+      "kind": "select"
+    },
+    {
+      "key": "duration",
+      "label": "Entrance (ms)",
+      "default": 820,
+      "group": "Sequence",
+      "min": 180,
+      "max": 2200,
+      "step": 10,
+      "kind": "number"
+    },
+    {
+      "key": "stagger",
+      "label": "Stagger (ms)",
+      "default": 110,
+      "group": "Sequence",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "kind": "number"
+    },
+    {
+      "key": "rhythm",
+      "label": "Rhythm",
+      "default": "even",
+      "kind": "select",
+      "options": [
+        {
+          "value": "even",
+          "label": "Even"
+        },
+        {
+          "value": "faster",
+          "label": "Speed up"
+        },
+        {
+          "value": "slower",
+          "label": "Slow down"
+        },
+        {
+          "value": "ease",
+          "label": "Ease in and out"
+        }
+      ],
+      "group": "Sequence"
+    },
+    {
+      "key": "wordGap",
+      "label": "Word pause (ms)",
+      "default": 0,
+      "kind": "number",
+      "min": 0,
+      "max": 500,
+      "step": 5,
+      "group": "Sequence"
+    },
+    {
+      "key": "pauses",
+      "label": "Word pauses (ms)",
+      "default": "0",
+      "kind": "text",
+      "maxLength": 600,
+      "group": "Sequence"
+    },
+    {
+      "key": "lineDelay",
+      "label": "Line pause (ms)",
+      "default": 70,
+      "group": "Sequence",
+      "min": 0,
+      "max": 600,
+      "step": 10,
+      "kind": "number"
+    },
+    {
+      "key": "wait",
+      "label": "Start delay (ms)",
+      "default": 0,
+      "group": "Sequence",
+      "min": 0,
+      "max": 1500,
+      "step": 10,
+      "kind": "number"
+    },
+    {
+      "key": "hold",
+      "label": "Hold (ms)",
+      "default": 3200,
+      "group": "Sequence",
+      "min": 400,
+      "max": 10000,
+      "step": 50,
+      "kind": "number"
+    },
+    {
+      "key": "exit",
+      "label": "Exit (ms)",
+      "default": 490,
+      "group": "Sequence",
+      "min": 160,
+      "max": 1200,
+      "step": 10,
+      "kind": "number"
+    },
+    {
+      "key": "exitOrder",
+      "label": "Exit order",
+      "default": "same",
+      "kind": "select",
+      "options": [
+        {
+          "value": "same",
+          "label": "As entered"
+        },
+        {
+          "value": "opposite",
+          "label": "Reverse"
+        },
+        {
+          "value": "together",
+          "label": "Together"
+        }
+      ],
+      "group": "Sequence"
+    },
+    {
+      "key": "curve",
+      "label": "Easing",
+      "default": "glide",
+      "group": "Movement",
+      "options": [
+        {
+          "value": "glide",
+          "label": "Glide"
+        },
+        {
+          "value": "snap",
+          "label": "Quick"
+        },
+        {
+          "value": "soft",
+          "label": "Soft"
+        }
+      ],
+      "kind": "select"
+    },
+    {
+      "key": "distance",
+      "label": "Travel (%)",
+      "default": 56,
+      "group": "Movement",
+      "min": 0,
+      "max": 150,
+      "step": 1,
+      "kind": "number"
+    },
+    {
+      "key": "blur",
+      "label": "Blur (%)",
+      "default": 6,
+      "group": "Movement",
+      "min": 0,
+      "max": 22,
+      "step": 0.5,
+      "kind": "number"
+    },
+    {
+      "key": "tilt",
+      "label": "Tilt (°)",
+      "default": 3,
+      "group": "Movement",
+      "min": -25,
+      "max": 25,
+      "step": 1,
+      "kind": "number"
+    },
+    {
+      "key": "turn",
+      "label": "Fold (°)",
+      "default": 19,
+      "group": "Movement",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "kind": "number"
+    },
+    {
+      "key": "overshoot",
+      "label": "Overshoot (%)",
+      "default": 2.5,
+      "group": "Movement",
+      "min": 0,
+      "max": 14,
+      "step": 0.5,
+      "kind": "number"
+    },
+    {
+      "key": "fade",
+      "label": "Fade in (%)",
+      "default": 46,
+      "group": "Movement",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "kind": "number"
+    },
+    {
+      "key": "startScale",
+      "label": "Start size (%)",
+      "default": 100,
+      "kind": "number",
+      "min": 50,
+      "max": 150,
+      "step": 1,
+      "group": "Movement"
+    },
+    {
+      "key": "pivot",
+      "label": "Pivot height (%)",
+      "default": 72,
+      "kind": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "group": "Movement"
+    },
+    {
+      "key": "scrub",
+      "label": "Drag to wind",
+      "default": true,
+      "group": "Interaction",
+      "kind": "boolean"
+    },
+    {
+      "key": "range",
+      "label": "Drag distance (px)",
+      "default": 190,
+      "group": "Interaction",
+      "min": 60,
+      "max": 480,
+      "step": 5,
+      "kind": "number"
+    },
+    {
+      "key": "spins",
+      "label": "Sweep (turns)",
+      "default": 0.75,
+      "group": "Interaction",
+      "min": 0,
+      "max": 4,
+      "step": 0.25,
+      "kind": "number"
+    },
+    {
+      "key": "spinDirection",
+      "label": "Hand direction",
+      "default": "clockwise",
+      "kind": "select",
+      "options": [
+        {
+          "value": "clockwise",
+          "label": "Clockwise"
+        },
+        {
+          "value": "reverse",
+          "label": "Reverse"
+        }
+      ],
+      "group": "Interaction"
+    },
+    {
+      "key": "clockSync",
+      "label": "Clock cue",
+      "default": "beat",
+      "kind": "select",
+      "options": [
+        {
+          "value": "beat",
+          "label": "In sequence"
+        },
+        {
+          "value": "start",
+          "label": "With first word"
+        },
+        {
+          "value": "last",
+          "label": "With last word"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        }
+      ],
+      "group": "Interaction"
+    },
+    {
+      "key": "clockStart",
+      "label": "Cue point (%)",
+      "default": 30,
+      "kind": "number",
+      "min": 0,
+      "max": 90,
+      "step": 1,
+      "group": "Interaction"
+    },
+    {
+      "key": "clockBeat",
+      "label": "Clock spacing (%)",
+      "default": 100,
+      "kind": "number",
+      "min": 0,
+      "max": 250,
+      "step": 5,
+      "group": "Interaction"
+    },
+    {
+      "key": "clockRoll",
+      "label": "Dial rotation (°)",
+      "default": -8,
+      "kind": "number",
+      "min": -90,
+      "max": 90,
+      "step": 1,
+      "group": "Interaction"
+    },
+    {
+      "key": "clockPop",
+      "label": "Dial start size (%)",
+      "default": 93.6,
+      "kind": "number",
+      "min": 55,
+      "max": 125,
+      "step": 0.1,
+      "group": "Interaction"
+    },
+    {
+      "key": "hoverZoom",
+      "label": "Hover zoom (%)",
+      "default": 4.5,
+      "kind": "number",
+      "min": 0,
+      "max": 16,
+      "step": 0.5,
+      "group": "Interaction"
+    },
+    {
+      "key": "seconds",
+      "label": "Between loops",
+      "default": "tick",
+      "group": "Interaction",
+      "options": [
+        {
+          "value": "tick",
+          "label": "Tick"
+        },
+        {
+          "value": "sweep",
+          "label": "Sweep"
+        },
+        {
+          "value": "still",
+          "label": "Hold still"
+        }
+      ],
+      "kind": "select"
+    },
+    {
+      "key": "idleSpeed",
+      "label": "Hand speed (%)",
+      "default": 100,
+      "kind": "number",
+      "min": 25,
+      "max": 400,
+      "step": 5,
+      "group": "Interaction"
+    },
+    {
+      "key": "rewind",
+      "label": "Replay rewind (ms)",
+      "default": 420,
+      "group": "Interaction",
+      "min": 120,
+      "max": 1000,
+      "step": 10,
+      "kind": "number"
+    }
+  ],
+  "assets": [
+    {
+      "path": "assets/geist-latin.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/OFL-Geist.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Show the full phrase and a stationary clock without playback or dragging.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Tangerine",
+      "settings": {
+        "ground": "#000000",
+        "ink": "#ffffff",
+        "accent": "#ff6329"
+      }
+    },
+    {
+      "name": "Paper",
+      "settings": {
+        "ground": "#ffffff",
+        "ink": "#111111",
+        "accent": "#ee4900"
+      }
+    },
+    {
+      "name": "Cobalt",
+      "settings": {
+        "ground": "#eff2fa",
+        "ink": "#121b33",
+        "accent": "#2354ff"
+      }
+    },
+    {
+      "name": "Acid",
+      "settings": {
+        "ground": "#0b100b",
+        "ink": "#f0f3eb",
+        "accent": "#c2f568"
+      }
+    },
+    {
+      "name": "Silver",
+      "settings": {
+        "ground": "#0f1012",
+        "ink": "#f4f5f8",
+        "accent": "#adbad1"
+      }
+    }
+  ]
+}

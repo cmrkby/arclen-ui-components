@@ -1,0 +1,577 @@
+{
+  "id": "team-grid",
+  "name": "Team Grid",
+  "category": "Sections",
+  "tier": "free",
+  "version": "1.0.0",
+  "description": "Studio portraits that break into a smile on hover. Open a profile or switch the whole team to outtakes.",
+  "keywords": [
+    "team",
+    "people",
+    "studio",
+    "about",
+    "portraits",
+    "video",
+    "crew",
+    "photos",
+    "outtakes",
+    "profile",
+    "cards",
+    "section"
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "settings": [
+    {
+      "key": "slides",
+      "label": "People",
+      "kind": "string-list",
+      "group": "Content",
+      "default": [
+        "{\"id\":\"rae\",\"name\":\"Rae Ellis\",\"role\":\"Art director\",\"bio\":\"Rae starts every shoot with pencil sketches and a box of colour swatches.\",\"alt\":\"Rae in a black blazer and silver hoops\",\"secondAlt\":\"Rae laughing against vermilion\",\"image\":\"rae\",\"alternate\":\"rae-outtake\"}",
+        "{\"id\":\"luca\",\"name\":\"Luca Ferri\",\"role\":\"Photographer\",\"bio\":\"Luca shoots on film and prints each portrait by hand in the darkroom.\",\"alt\":\"Luca wearing black acetate frames\",\"secondAlt\":\"Luca with a wry half-smile against vermilion\",\"image\":\"luca\",\"alternate\":\"luca-outtake\"}",
+        "{\"id\":\"mei\",\"name\":\"Mei Ito\",\"role\":\"Set designer\",\"bio\":\"Mei builds miniature sets in the workshop. She keeps every paint sample.\",\"alt\":\"Mei with a dark bob and a high collar\",\"secondAlt\":\"Mei laughing against vermilion\",\"image\":\"mei\",\"alternate\":\"mei-outtake\"}"
+      ],
+      "minItems": 1,
+      "maxItems": 9,
+      "maxItemLength": 7250000
+    },
+    {
+      "key": "heading",
+      "label": "Heading",
+      "kind": "text",
+      "group": "Copy",
+      "default": "The team",
+      "maxLength": 62
+    },
+    {
+      "key": "intro",
+      "label": "Introduction",
+      "kind": "text",
+      "group": "Copy",
+      "default": "",
+      "maxLength": 184
+    },
+    {
+      "key": "outtakes",
+      "label": "Second take label",
+      "kind": "text",
+      "group": "Copy",
+      "default": "Outtakes",
+      "maxLength": 26
+    },
+    {
+      "key": "portraits",
+      "label": "First take label",
+      "kind": "text",
+      "group": "Copy",
+      "default": "Portraits",
+      "maxLength": 26
+    },
+    {
+      "key": "width",
+      "label": "Maximum width (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 1160,
+      "min": 640,
+      "max": 1680,
+      "step": 10
+    },
+    {
+      "key": "columns",
+      "label": "Columns",
+      "kind": "number",
+      "group": "Layout",
+      "default": 3,
+      "min": 1,
+      "max": 4,
+      "step": 1
+    },
+    {
+      "key": "gap",
+      "label": "Gap (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 16,
+      "min": 4,
+      "max": 48,
+      "step": 1
+    },
+    {
+      "key": "radius",
+      "label": "Corners (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 16,
+      "min": 0,
+      "max": 64,
+      "step": 1
+    },
+    {
+      "key": "ratio",
+      "label": "Portrait shape",
+      "kind": "select",
+      "group": "Layout",
+      "default": "classic",
+      "options": [
+        {
+          "value": "classic",
+          "label": "4 × 5"
+        },
+        {
+          "value": "tall",
+          "label": "3 × 4"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "film",
+          "label": "2 × 3"
+        }
+      ]
+    },
+    {
+      "key": "showCount",
+      "label": "Show count",
+      "kind": "boolean",
+      "group": "Details",
+      "default": false
+    },
+    {
+      "key": "switcher",
+      "label": "Group switch",
+      "kind": "boolean",
+      "group": "Details",
+      "default": true
+    },
+    {
+      "key": "profiles",
+      "label": "Expandable profiles",
+      "kind": "boolean",
+      "group": "Details",
+      "default": true
+    },
+    {
+      "key": "shade",
+      "label": "Caption shadow (%)",
+      "kind": "number",
+      "group": "Details",
+      "default": 72,
+      "min": 30,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "inset",
+      "label": "Caption inset (px)",
+      "kind": "number",
+      "group": "Details",
+      "default": 24,
+      "min": 10,
+      "max": 44,
+      "step": 1
+    },
+    {
+      "key": "font",
+      "label": "Typeface",
+      "group": "Type",
+      "kind": "select",
+      "default": "geist",
+      "options": [
+        {
+          "value": "geist",
+          "label": "Geist"
+        },
+        {
+          "value": "system",
+          "label": "System sans"
+        },
+        {
+          "value": "serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "inherit",
+          "label": "Inherit site font"
+        }
+      ]
+    },
+    {
+      "key": "googleFont",
+      "label": "Google font",
+      "group": "Type",
+      "kind": "text",
+      "default": "",
+      "maxLength": 68
+    },
+    {
+      "key": "headingSize",
+      "label": "Heading (px)",
+      "kind": "number",
+      "group": "Type",
+      "default": 60,
+      "min": 32,
+      "max": 90,
+      "step": 1
+    },
+    {
+      "key": "nameSize",
+      "label": "Name (px)",
+      "kind": "number",
+      "group": "Type",
+      "default": 26,
+      "min": 16,
+      "max": 40,
+      "step": 1
+    },
+    {
+      "key": "roleSize",
+      "label": "Role (px)",
+      "kind": "number",
+      "group": "Type",
+      "default": 15,
+      "min": 12,
+      "max": 22,
+      "step": 1
+    },
+    {
+      "key": "weight",
+      "label": "Name weight",
+      "kind": "number",
+      "group": "Type",
+      "default": 500,
+      "min": 350,
+      "max": 720,
+      "step": 10
+    },
+    {
+      "key": "followTheme",
+      "label": "Follow site theme",
+      "group": "Colors",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "ground",
+      "label": "Background",
+      "group": "Colors",
+      "kind": "color",
+      "default": "#000000"
+    },
+    {
+      "key": "ink",
+      "label": "Highlight",
+      "group": "Colors",
+      "kind": "color",
+      "default": "#ffffff"
+    },
+    {
+      "key": "accent",
+      "label": "Accent",
+      "group": "Colors",
+      "kind": "color",
+      "default": "#ff6329"
+    },
+    {
+      "key": "animate",
+      "label": "Animate",
+      "kind": "boolean",
+      "group": "Motion",
+      "default": true
+    },
+    {
+      "key": "enter",
+      "label": "Entrance",
+      "kind": "boolean",
+      "group": "Motion",
+      "default": true
+    },
+    {
+      "key": "hover",
+      "label": "Hover & focus",
+      "kind": "boolean",
+      "group": "Motion",
+      "default": true
+    },
+    {
+      "key": "playClips",
+      "label": "Video portraits",
+      "kind": "boolean",
+      "group": "Motion",
+      "default": true
+    },
+    {
+      "key": "clipSpeed",
+      "label": "Video speed (%)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 120,
+      "min": 50,
+      "max": 200,
+      "step": 5
+    },
+    {
+      "key": "start",
+      "label": "Opening take",
+      "kind": "select",
+      "group": "Motion",
+      "default": "portrait",
+      "options": [
+        {
+          "value": "portrait",
+          "label": "Portraits"
+        },
+        {
+          "value": "outtake",
+          "label": "Outtakes"
+        }
+      ]
+    },
+    {
+      "key": "reveal",
+      "label": "Transition",
+      "kind": "select",
+      "group": "Motion",
+      "default": "down",
+      "options": [
+        {
+          "value": "down",
+          "label": "Soft sweep"
+        },
+        {
+          "value": "up",
+          "label": "Soft rise"
+        },
+        {
+          "value": "fade",
+          "label": "Dissolve"
+        }
+      ]
+    },
+    {
+      "key": "ease",
+      "label": "Curve",
+      "kind": "select",
+      "group": "Motion",
+      "default": "film",
+      "options": [
+        {
+          "value": "film",
+          "label": "Film"
+        },
+        {
+          "value": "snappy",
+          "label": "Quick"
+        },
+        {
+          "value": "linear",
+          "label": "Linear"
+        }
+      ]
+    },
+    {
+      "key": "duration",
+      "label": "Reveal (ms)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 520,
+      "min": 100,
+      "max": 1200,
+      "step": 10
+    },
+    {
+      "key": "stagger",
+      "label": "Group stagger (ms)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 75,
+      "min": 0,
+      "max": 220,
+      "step": 5
+    },
+    {
+      "key": "settle",
+      "label": "Hover delay (ms)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 35,
+      "min": 0,
+      "max": 320,
+      "step": 5
+    },
+    {
+      "key": "exit",
+      "label": "Return (ms)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 430,
+      "min": 100,
+      "max": 1500,
+      "step": 10
+    },
+    {
+      "key": "panel",
+      "label": "Profile reveal (ms)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 460,
+      "min": 100,
+      "max": 1000,
+      "step": 10
+    },
+    {
+      "key": "lift",
+      "label": "Portrait lift (%)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 11,
+      "min": 0,
+      "max": 20,
+      "step": 1
+    }
+  ],
+  "assets": [
+    {
+      "path": "assets/rae.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI. Fictional studio portraits created with OpenAI ImageGen."
+      }
+    },
+    {
+      "path": "assets/rae-outtake.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI. Fictional studio portraits created with OpenAI ImageGen."
+      }
+    },
+    {
+      "path": "assets/luca.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI. Fictional studio portraits created with OpenAI ImageGen."
+      }
+    },
+    {
+      "path": "assets/luca-outtake.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI. Final frame of a fictional portrait animated with Happy Wan on Higgsfield from original ImageGen portraits."
+      }
+    },
+    {
+      "path": "assets/mei.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI. Fictional studio portraits created with OpenAI ImageGen."
+      }
+    },
+    {
+      "path": "assets/mei-outtake.webp",
+      "contentType": "image/webp",
+      "gallery": true,
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI. Fictional studio portraits created with OpenAI ImageGen."
+      }
+    },
+    {
+      "path": "assets/rae.mp4",
+      "contentType": "video/mp4",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI. Fictional portrait animated with Happy Wan on Higgsfield."
+      }
+    },
+    {
+      "path": "assets/luca.mp4",
+      "contentType": "video/mp4",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI. Fictional portrait animated with Happy Wan on Higgsfield."
+      }
+    },
+    {
+      "path": "assets/mei.mp4",
+      "contentType": "video/mp4",
+      "rights": {
+        "kind": "original",
+        "attribution": "Arclen UI. Fictional portrait animated with Happy Wan on Higgsfield."
+      }
+    },
+    {
+      "path": "assets/geist-latin.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/OFL-Geist.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Instant changes on request, no automatic preview or entrance.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Dark",
+      "settings": {
+        "ground": "#000000",
+        "ink": "#ffffff",
+        "accent": "#ff6329"
+      }
+    },
+    {
+      "name": "Paper",
+      "settings": {
+        "ground": "#ffffff",
+        "ink": "#111111",
+        "accent": "#ee4900"
+      }
+    },
+    {
+      "name": "Cobalt",
+      "settings": {
+        "ground": "#182cb2",
+        "ink": "#fffdf0",
+        "accent": "#d0fc73"
+      }
+    },
+    {
+      "name": "Clay",
+      "settings": {
+        "ground": "#e9ded1",
+        "ink": "#291b17",
+        "accent": "#99381d"
+      }
+    }
+  ]
+}

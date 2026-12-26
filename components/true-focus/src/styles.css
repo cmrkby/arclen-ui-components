@@ -1,0 +1,240 @@
+@font-face {
+  font-family: TFGeist;
+  src: url('../assets/geist-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+.aui-true-focus, .aui-true-focus :where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+.aui-true-focus {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  background: var(--tf-bg);
+  color: var(--tf-ink);
+  --tf-edge: #979797;
+  -webkit-font-smoothing: antialiased;
+}
+.aui-true-focus[data-paper] { --tf-edge: #707070; }
+.aui-true-focus[data-theme="light"] {
+  --tf-bg: #fff;
+  --tf-ink: #111;
+  --tf-accent: #ee4900;
+}
+.aui-true-focus[data-theme="dark"] {
+  --tf-bg: #000;
+  --tf-ink: #fff;
+  --tf-accent: #ff6329;
+}
+.aui-true-focus[data-transparent] { background: transparent; }
+.aui-true-focus .tf-stage {
+  position: relative;
+  width: 100%;
+  --tf-pad: max(22px, .6em);
+  font-size: clamp(18px, var(--tf-size), var(--tf-max));
+  font-weight: var(--tf-weight);
+  font-synthesis: none;
+  line-height: var(--tf-leading);
+  letter-spacing: var(--tf-track);
+  word-spacing: var(--tf-space);
+  text-align: var(--tf-align);
+  text-transform: none;
+  border-radius: .2em;
+}
+.aui-true-focus .tf-stage[role="slider"] { touch-action: manipulation; }
+.aui-true-focus .tf-stage[role="slider"]:focus-visible {
+  outline: 1px solid var(--tf-edge);
+  outline-offset: -1px;
+}
+.aui-true-focus .tf-sharp { padding: var(--tf-pad) 5%; }
+.aui-true-focus .tf-line {
+  position: relative;
+  text-wrap: balance;
+  margin: 0;
+}
+.aui-true-focus .tf-word {
+  display: inline-block;
+  vertical-align: top;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-spacing: normal;
+}
+.aui-true-focus [role="slider"] .tf-word { cursor: pointer; }
+.aui-true-focus .tf-sight {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  color: var(--tf-accent);
+}
+.aui-true-focus [data-lens] .tf-sight { display: block; }
+.aui-true-focus .tf-corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--tf-length);
+  height: var(--tf-length);
+  border-top: var(--tf-stroke) solid;
+  border-left: var(--tf-stroke) solid;
+  border-top-left-radius: var(--tf-radius);
+  transform: translate(var(--tf-l), var(--tf-t));
+  filter: drop-shadow(0 0 .055em color-mix(in srgb, currentColor var(--tf-glow), transparent));
+}
+.aui-true-focus .tf-corner:nth-child(2) { transform: translate(calc(var(--tf-r) - 100%), var(--tf-t)) scaleX(-1); }
+.aui-true-focus .tf-corner:nth-child(3) { transform: translate(var(--tf-l), calc(var(--tf-b) - 100%)) scaleY(-1); }
+.aui-true-focus .tf-corner:nth-child(4) { transform: translate(calc(var(--tf-r) - 100%), calc(var(--tf-b) - 100%)) scale(-1); }
+/* Lens arcs. Each side is one continuous curve with a second, finer arc
+   outside its waist. Open the middle as it passes through the type. */
+.aui-true-focus [data-frame="aperture"] .tf-corner:nth-child(2),
+.aui-true-focus [data-frame="aperture"] .tf-corner:nth-child(3) { display: none; }
+.aui-true-focus [data-frame="aperture"] .tf-corner {
+  --tf-arc: min(calc(var(--tf-length) + var(--tf-radius) * .7), calc((var(--tf-r) - var(--tf-l)) * .32));
+  --tf-rim: max(3px, .105em);
+  width: calc(var(--tf-arc) + var(--tf-rim));
+  height: calc(var(--tf-b) - var(--tf-t));
+  margin-left: calc(-1 * var(--tf-rim));
+  border: 0;
+  background: linear-gradient(currentColor, currentColor) left center / calc(var(--tf-rim) + .047em) var(--tf-stroke) no-repeat;
+  --tf-clear: rgb(0 0 0 / calc(1 - var(--tf-open) * 1.45));
+  mask-image: linear-gradient(#0007, black 7% 10%, var(--tf-clear) 24% 76%, black 90% 93%, #0007);
+}
+.aui-true-focus [data-frame="aperture"] .tf-corner:nth-child(4) { margin-left: var(--tf-rim); }
+.aui-true-focus [data-frame="aperture"] .tf-corner::before,
+.aui-true-focus [data-frame="aperture"] .tf-corner::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 var(--tf-rim);
+  border: var(--tf-stroke) solid;
+  border-right: 0;
+  border-radius: 100% 0 0 100% / 50% 0 0 50%;
+}
+.aui-true-focus [data-frame="aperture"] .tf-corner::after {
+  inset: 15% auto 15% calc(var(--tf-rim) * .36);
+  width: calc(var(--tf-arc) * .48);
+  border-width: max(1px, var(--tf-stroke) * .55);
+  opacity: .64;
+  mask-image: linear-gradient(transparent, black 25% 75%, transparent);
+}
+/* Film gate. The flat cuts keep their weight on both halves of the bevel. */
+.aui-true-focus [data-frame="gate"] .tf-corner {
+  --tf-cut: min(var(--tf-length) * .72, calc(.035em + var(--tf-radius)));
+  --tf-line: max(1.5px, var(--tf-stroke) * 1.42);
+  --tf-inside: calc(var(--tf-cut) + var(--tf-line) * .42);
+  border: 0;
+  width: calc(var(--tf-length) * 1.12);
+  height: calc(var(--tf-length) * (1.66 - var(--tf-open) * .8));
+  max-height: calc((var(--tf-b) - var(--tf-t)) * .36);
+  background: currentColor;
+  clip-path: polygon(0 var(--tf-cut), var(--tf-cut) 0, 100% 0, 100% var(--tf-line), var(--tf-inside) var(--tf-line), var(--tf-line) var(--tf-inside), var(--tf-line) 100%, 0 100%);
+}
+.aui-true-focus [data-frame="gate"]::before,
+.aui-true-focus [data-frame="gate"]::after {
+  content: '';
+  position: absolute;
+  top: calc((var(--tf-b) + var(--tf-t)) / 2);
+  left: var(--tf-l);
+  height: .18em;
+  width: max(1px, var(--tf-stroke) * .75);
+  background: currentColor;
+  opacity: calc(.72 - var(--tf-open) * 2);
+  transform: translateY(-50%);
+}
+.aui-true-focus [data-frame="gate"]::after {
+  left: var(--tf-r);
+  transform: translate(-100%, -50%);
+}
+/* Registration marks. Keep the guides much quieter than the crosses. */
+.aui-true-focus [data-frame="register"] .tf-corner {
+  border: 0;
+  margin: calc(var(--tf-length) * -.5) 0 0 calc(var(--tf-length) * -.5);
+}
+.aui-true-focus [data-frame="register"] .tf-corner:nth-child(even) { margin-left: calc(var(--tf-length) * .5); }
+.aui-true-focus [data-frame="register"] .tf-corner:nth-child(n+3) { margin-top: calc(var(--tf-length) * .5); }
+.aui-true-focus [data-frame="register"] .tf-corner::before,
+.aui-true-focus [data-frame="register"] .tf-corner::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: var(--tf-stroke);
+  border-radius: var(--tf-radius);
+  background: currentColor;
+}
+.aui-true-focus [data-frame="register"] .tf-corner::after {
+  height: 100%;
+  width: var(--tf-stroke);
+}
+.aui-true-focus [data-frame="register"]::before {
+  content: '';
+  position: absolute;
+  left: var(--tf-l);
+  top: var(--tf-t);
+  width: calc(var(--tf-r) - var(--tf-l));
+  height: calc(var(--tf-b) - var(--tf-t));
+  border: 1px solid;
+  opacity: calc(.22 - var(--tf-open) * .19);
+  mask-image: linear-gradient(to right, black, transparent 30% 70%, black);
+}
+.aui-true-focus .tf-scale {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(0px, calc(var(--tf-r) - var(--tf-l) - var(--tf-length) * 2 - .2em), var(--tf-marks));
+  opacity: var(--tf-intensity);
+  transform: translate(calc((var(--tf-r) + var(--tf-l)) * .5 - 50%), calc(var(--tf-b) - 65%));
+  height: max(5px, .096em);
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 43%, black 57%, transparent);
+}
+.aui-true-focus .tf-scale[data-side="top"] {
+  transform: translate(calc((var(--tf-r) + var(--tf-l)) * .5 - 50%), calc(var(--tf-t) - 35%)) scaleY(-1);
+}
+.aui-true-focus .tf-ticks {
+  position: absolute;
+  inset: 0 -50%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transform: translateX(var(--tf-drift));
+}
+.aui-true-focus .tf-ticks i {
+  flex: 0 0 0;
+  position: relative;
+  height: 34%;
+}
+.aui-true-focus .tf-ticks i:nth-child(4n+1) { height: 62%; }
+.aui-true-focus .tf-ticks i::before,
+.aui-true-focus .tf-scale::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  background: currentColor;
+  height: 100%;
+  width: 1px;
+  opacity: .58;
+}
+.aui-true-focus .tf-scale::after {
+  width: max(1px, .018em);
+  opacity: 1;
+}
+@media (forced-colors: active), (prefers-contrast: more) {
+  .aui-true-focus .tf-stage[role="slider"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active), print {
+  .aui-true-focus [data-lens] .tf-sight { display: none; }
+  .aui-true-focus [data-lens] .tf-word { filter: none !important; opacity: 1 !important; color: inherit !important; }
+}

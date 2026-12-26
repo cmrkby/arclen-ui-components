@@ -1,0 +1,40 @@
+# Dot Veil
+
+A staggered screen of dots catches the light. The dots stay fixed as the light moves. Move the pointer over the surface or touch it to leave a short highlight. The effect never captures the pointer or blocks page scrolling.
+
+## Place it behind content
+
+Wrap a heading and links in DotVeil. They remain ordinary React children. Give the wrapper a minimum height for an open hero, or set a height on its parent for an empty backdrop. Keep the foreground text colour appropriate for your palette.
+
+```tsx
+<DotVeil style={{ minHeight: 480, color: 'white', display: 'grid', placeItems: 'center' }}>
+  <h1>Room to think.</h1>
+</DotVeil>
+```
+
+In HTML, place the mount node and foreground content inside a positioned element with the data-veil-host attribute. Position the mount node absolutely with inset zero behind the content. The shared parent receives pointer movement. Keep foreground controls outside the mount node.
+
+## Presets
+
+Silk is the default. A thin reflection follows the folds as they open and close. The cursor lifts the colour of nearby dots and leaves a short trail. Halo traces a silver arc on a near-black field. Its light stays still until you move the pointer or raise Drift speed. Tide rolls a blue crest over a slower returning current. Sweep sends a champagne highlight along two narrow ribbons. Design replaces the whole scene. On Motion, the light and cursor presets work independently and preserve your palette.
+
+The React and core entry points export scenes, lightPresets and cursorPresets. Apply a scene first, then override individual groups or values.
+
+```tsx
+<DotVeil {...scenes.Tide} {...cursorPresets.Direct} sheenRate={-80} />
+```
+
+- Under Motion, adjust Flow for the Drape and Swell shapes. Raise it to twist the light as it moves through the dots. Set it to zero for the simpler folds. This leaves the cursor settings alone.
+- Drift speed moves the folds and highlights together. Fold speed and Highlight speed scale them independently. A negative Highlight speed reverses the reflection. Set Fold speed to zero to keep the shape still. Set Brightness to zero for just the resting dots and the pointer.
+- Use Edge definition for crisper ridges and Secondary folds for their relative brightness. Set Dot growth to zero for fixed-size dots. Enable Limit resting dots to confine the pattern to a soft band at the top.
+- Core width adjusts the bright centre. Soft halo adjusts the light around it. Speed boost strengthens the glow during quick passes. Fade in and Fade out control entry and exit independently of the trail. Turn off Respond to touch to limit the effect to a mouse or pen.
+
+## Tune the light
+
+Choose a Light shape under Design to change the folds without switching palettes or motion settings. Drape folds back on itself. Swell makes overlapping waves. Ribbon splits the light into tapered bands. Arc curves the light along a horizon. Adjust Fold depth to flatten or steepen it.
+
+- Use Text area to position a soft patch of shade behind copy. Width and Height set how far the shade falls off. Portrait has an independent patch for tall layouts. Turn off Separate portrait shade to share one position at every size. Set Page below to the surface beneath the hero and Bottom fade to the length of the blend.
+- Increase Spread for broad light, or lower Fold depth to bring the ridges closer. Dot size is relative to spacing. Very large fields limit density to keep the number of dots near 26,000.
+- Set Drift speed to zero to keep a still composition with pointer response. Starting phase selects the pose. The bright reflection moves along the folds faster than the folds themselves.
+- Follow time controls how quickly the light catches up as you turn. Set it to zero for direct tracking. A quick pass brightens the centre of the glow. Each dot then fades where you touched it. Afterglow sets the fade time, with zero removing the trail.
+- Reduced motion holds the opening pose and disables pointer effects. Offscreen or paused instances stop requesting frames. Without script or canvas, a static dot pattern remains. The background is decorative and hidden from assistive technology.

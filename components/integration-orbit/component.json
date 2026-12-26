@@ -1,0 +1,866 @@
+{
+  "id": "integration-orbit",
+  "name": "Integration Orbit",
+  "category": "Sections",
+  "tier": "free",
+  "version": "1.0.0",
+  "description": "Two rings of tools orbit a studio mark. Pick a step to pair models, or drag a ring to explore each tool.",
+  "keywords": [
+    "integrations",
+    "logos",
+    "orbit",
+    "workflow",
+    "section"
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "settings": [
+    {
+      "key": "slides",
+      "label": "Integrations",
+      "group": "Content",
+      "default": [
+        "{\"id\":\"midjourney\",\"title\":\"Midjourney\",\"detail\":\"Explore a visual direction for a campaign.\",\"mark\":\"midjourney\",\"row\":\"top\",\"stage\":2}",
+        "{\"id\":\"claude\",\"title\":\"Claude\",\"detail\":\"Turn a rough outline into a first draft.\",\"mark\":\"claude\",\"row\":\"top\",\"stage\":1}",
+        "{\"id\":\"perplexity\",\"title\":\"Perplexity\",\"detail\":\"Trace a claim back to its sources.\",\"mark\":\"perplexity\",\"row\":\"top\",\"stage\":0}",
+        "{\"id\":\"runway\",\"title\":\"Runway\",\"detail\":\"Turn a storyboard frame into a scene.\",\"mark\":\"runway\",\"row\":\"top\",\"stage\":0}",
+        "{\"id\":\"grok\",\"title\":\"Grok\",\"detail\":\"Follow the conversation around a launch.\",\"mark\":\"grok\",\"row\":\"top\",\"stage\":0}",
+        "{\"id\":\"ideogram\",\"title\":\"Ideogram\",\"detail\":\"Set a headline into a poster design.\",\"mark\":\"ideogram\",\"row\":\"top\",\"stage\":0}",
+        "{\"id\":\"elevenlabs\",\"title\":\"ElevenLabs\",\"detail\":\"Record a voiceover from a script.\",\"mark\":\"elevenlabs\",\"row\":\"top\",\"stage\":4}",
+        "{\"id\":\"kling\",\"title\":\"Kling\",\"detail\":\"Animate a still with a slow camera move.\",\"mark\":\"kling\",\"row\":\"top\",\"stage\":3}",
+        "{\"id\":\"gemini\",\"title\":\"Gemini\",\"detail\":\"Find the key moments in a long recording.\",\"mark\":\"gemini\",\"row\":\"bottom\",\"stage\":1}",
+        "{\"id\":\"flux\",\"title\":\"Flux\",\"detail\":\"Light a product shot from a written brief.\",\"mark\":\"flux\",\"row\":\"bottom\",\"stage\":2}",
+        "{\"id\":\"seedance\",\"title\":\"Seedance\",\"detail\":\"Cut between shots in time with the music.\",\"mark\":\"seedance\",\"row\":\"bottom\",\"stage\":3}",
+        "{\"id\":\"suno\",\"title\":\"Suno\",\"detail\":\"Sketch a soundtrack for a short film.\",\"mark\":\"suno\",\"row\":\"bottom\",\"stage\":4}",
+        "{\"id\":\"mistral\",\"title\":\"Mistral\",\"detail\":\"Pull the numbers out of a scanned invoice.\",\"mark\":\"mistral\",\"row\":\"bottom\",\"stage\":0}",
+        "{\"id\":\"chatgpt\",\"title\":\"ChatGPT\",\"detail\":\"Draft an answer from your project notes.\",\"mark\":\"chatgpt\",\"row\":\"bottom\",\"stage\":0}",
+        "{\"id\":\"recraft\",\"title\":\"Recraft\",\"detail\":\"Draw a set of matching vector icons.\",\"mark\":\"recraft\",\"row\":\"bottom\",\"stage\":0}",
+        "{\"id\":\"deepseek\",\"title\":\"DeepSeek\",\"detail\":\"Work through a bug with a failing test.\",\"mark\":\"deepseek\",\"row\":\"bottom\",\"stage\":0}"
+      ],
+      "kind": "string-list",
+      "minItems": 1,
+      "maxItems": 24,
+      "maxItemLength": 155000
+    },
+    {
+      "key": "label",
+      "label": "Section label",
+      "default": "Model integrations",
+      "kind": "text",
+      "group": "Content",
+      "maxLength": 70
+    },
+    {
+      "key": "badge",
+      "label": "Eyebrow",
+      "default": "Integrations",
+      "kind": "text",
+      "group": "Content",
+      "maxLength": 32
+    },
+    {
+      "key": "heading",
+      "label": "Heading",
+      "default": "From brief to final cut.",
+      "kind": "text",
+      "group": "Content",
+      "maxLength": 78
+    },
+    {
+      "key": "body",
+      "label": "Summary",
+      "default": "Pair models for each part of a campaign. Keep your script, frames and soundtrack in one project.",
+      "kind": "text",
+      "group": "Content",
+      "maxLength": 160
+    },
+    {
+      "key": "title1",
+      "label": "Step 1",
+      "default": "Script",
+      "kind": "text",
+      "group": "Content",
+      "maxLength": 36
+    },
+    {
+      "key": "note1",
+      "label": "Description 1",
+      "default": "Outline the story and refine the dialogue.",
+      "kind": "text",
+      "group": "Content",
+      "maxLength": 160
+    },
+    {
+      "key": "title2",
+      "label": "Step 2",
+      "default": "Art direction",
+      "kind": "text",
+      "group": "Content",
+      "maxLength": 36
+    },
+    {
+      "key": "note2",
+      "label": "Description 2",
+      "default": "Set the lighting and frame the product shot.",
+      "kind": "text",
+      "group": "Content",
+      "maxLength": 160
+    },
+    {
+      "key": "title3",
+      "label": "Step 3",
+      "default": "Motion",
+      "kind": "text",
+      "group": "Content",
+      "maxLength": 36
+    },
+    {
+      "key": "note3",
+      "label": "Description 3",
+      "default": "Animate keyframes and match the cut.",
+      "kind": "text",
+      "group": "Content",
+      "maxLength": 160
+    },
+    {
+      "key": "title4",
+      "label": "Step 4",
+      "default": "Sound",
+      "kind": "text",
+      "group": "Content",
+      "maxLength": 36
+    },
+    {
+      "key": "note4",
+      "label": "Description 4",
+      "default": "Record a voiceover and score the edit.",
+      "kind": "text",
+      "group": "Content",
+      "maxLength": 160
+    },
+    {
+      "key": "intro",
+      "label": "Show header",
+      "default": true,
+      "kind": "boolean",
+      "group": "Design"
+    },
+    {
+      "key": "eyebrow",
+      "label": "Show eyebrow",
+      "default": true,
+      "kind": "boolean",
+      "group": "Design"
+    },
+    {
+      "key": "steps",
+      "label": "Show steps",
+      "default": true,
+      "kind": "boolean",
+      "group": "Design"
+    },
+    {
+      "key": "icons",
+      "label": "Step icons",
+      "default": true,
+      "kind": "boolean",
+      "group": "Design"
+    },
+    {
+      "key": "illustrated",
+      "label": "Studio illustrations",
+      "default": true,
+      "kind": "boolean",
+      "group": "Design"
+    },
+    {
+      "key": "figureSize",
+      "label": "Figure size (%)",
+      "default": 100,
+      "kind": "number",
+      "group": "Design",
+      "min": 70,
+      "max": 150,
+      "step": 5
+    },
+    {
+      "key": "figureMotion",
+      "label": "Animate figures",
+      "default": true,
+      "kind": "boolean",
+      "group": "Design"
+    },
+    {
+      "key": "ticks",
+      "label": "Dial marks",
+      "default": true,
+      "kind": "boolean",
+      "group": "Design"
+    },
+    {
+      "key": "rays",
+      "label": "Connections",
+      "default": true,
+      "kind": "boolean",
+      "group": "Design"
+    },
+    {
+      "key": "width",
+      "label": "Content width (px)",
+      "default": 1056,
+      "kind": "number",
+      "group": "Design",
+      "min": 520,
+      "max": 1440,
+      "step": 4
+    },
+    {
+      "key": "padding",
+      "label": "Section padding (px)",
+      "default": 68,
+      "kind": "number",
+      "group": "Design",
+      "min": 0,
+      "max": 180,
+      "step": 2
+    },
+    {
+      "key": "span",
+      "label": "Orbit width (%)",
+      "default": 82,
+      "kind": "number",
+      "group": "Design",
+      "min": 58,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "size",
+      "label": "Logo disc (%)",
+      "default": 100,
+      "kind": "number",
+      "group": "Design",
+      "min": 68,
+      "max": 126,
+      "step": 1
+    },
+    {
+      "key": "iconSize",
+      "label": "Mark size (%)",
+      "default": 44,
+      "kind": "number",
+      "group": "Design",
+      "min": 25,
+      "max": 68,
+      "step": 1
+    },
+    {
+      "key": "hub",
+      "label": "Hub size (%)",
+      "default": 100,
+      "kind": "number",
+      "group": "Design",
+      "min": 66,
+      "max": 145,
+      "step": 1
+    },
+    {
+      "key": "hubLogo",
+      "label": "Center logo",
+      "default": "",
+      "kind": "image",
+      "group": "Content",
+      "maxLength": 60000
+    },
+    {
+      "key": "hubMode",
+      "label": "Center treatment",
+      "default": "original",
+      "kind": "select",
+      "group": "Design",
+      "options": [
+        {
+          "value": "original",
+          "label": "Full color"
+        },
+        {
+          "value": "alpha",
+          "label": "Transparency"
+        },
+        {
+          "value": "dark",
+          "label": "Dark on light"
+        },
+        {
+          "value": "light",
+          "label": "Light on dark"
+        }
+      ]
+    },
+    {
+      "key": "hubMark",
+      "label": "Center mark (%)",
+      "default": 43,
+      "kind": "number",
+      "group": "Design",
+      "min": 24,
+      "max": 75,
+      "step": 1
+    },
+    {
+      "key": "separation",
+      "label": "Inner radius (%)",
+      "default": 69,
+      "kind": "number",
+      "group": "Design",
+      "min": 54,
+      "max": 75,
+      "step": 1
+    },
+    {
+      "key": "lines",
+      "label": "Line contrast (%)",
+      "default": 16,
+      "kind": "number",
+      "group": "Design",
+      "min": 0,
+      "max": 48,
+      "step": 1
+    },
+    {
+      "key": "dim",
+      "label": "Idle logo (%)",
+      "default": 74,
+      "kind": "number",
+      "group": "Design",
+      "min": 35,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "lift",
+      "label": "Logo lift (%)",
+      "default": 3,
+      "kind": "number",
+      "group": "Design",
+      "min": 0,
+      "max": 12,
+      "step": 1
+    },
+    {
+      "key": "glow",
+      "label": "Light (%)",
+      "default": 86,
+      "kind": "number",
+      "group": "Design",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "reach",
+      "label": "Pointer radius (%)",
+      "default": 32,
+      "kind": "number",
+      "group": "Design",
+      "min": 10,
+      "max": 75,
+      "step": 1
+    },
+    {
+      "key": "pulse",
+      "label": "Pulse (%)",
+      "default": 80,
+      "kind": "number",
+      "group": "Design",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "font",
+      "label": "Typeface",
+      "group": "Type",
+      "kind": "select",
+      "default": "geist",
+      "options": [
+        {
+          "value": "geist",
+          "label": "Geist"
+        },
+        {
+          "value": "system",
+          "label": "System sans"
+        },
+        {
+          "value": "serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "inherit",
+          "label": "Inherit site font"
+        }
+      ]
+    },
+    {
+      "key": "googleFont",
+      "label": "Google font",
+      "group": "Type",
+      "kind": "text",
+      "default": "",
+      "maxLength": 68
+    },
+    {
+      "key": "headingSize",
+      "label": "Headline (px)",
+      "default": 48,
+      "group": "Type",
+      "kind": "number",
+      "min": 24,
+      "max": 90,
+      "step": 1
+    },
+    {
+      "key": "weight",
+      "label": "Headline weight",
+      "default": 510,
+      "group": "Type",
+      "kind": "number",
+      "min": 300,
+      "max": 760,
+      "step": 10
+    },
+    {
+      "key": "bodySize",
+      "label": "Description (px)",
+      "group": "Type",
+      "default": 16,
+      "kind": "number",
+      "min": 13,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "key": "followTheme",
+      "label": "Follow site theme",
+      "group": "Palette",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "ground",
+      "label": "Background",
+      "group": "Palette",
+      "kind": "color",
+      "default": "#000000"
+    },
+    {
+      "key": "ink",
+      "label": "Highlight",
+      "group": "Palette",
+      "kind": "color",
+      "default": "#ffffff"
+    },
+    {
+      "key": "accent",
+      "label": "Accent",
+      "group": "Palette",
+      "kind": "color",
+      "default": "#b7bfcc"
+    },
+    {
+      "key": "animate",
+      "label": "Automatic movement",
+      "default": true,
+      "kind": "boolean",
+      "group": "Motion"
+    },
+    {
+      "key": "speed",
+      "label": "Outer turn (s)",
+      "default": 72,
+      "kind": "number",
+      "group": "Motion",
+      "min": 20,
+      "max": 220,
+      "step": 1
+    },
+    {
+      "key": "innerSpeed",
+      "label": "Inner turn (s)",
+      "default": 68,
+      "kind": "number",
+      "group": "Motion",
+      "min": 20,
+      "max": 220,
+      "step": 1
+    },
+    {
+      "key": "reverse",
+      "label": "Reverse rings",
+      "default": false,
+      "kind": "boolean",
+      "group": "Motion"
+    },
+    {
+      "key": "offset",
+      "label": "Opening angle (°)",
+      "default": -8,
+      "kind": "number",
+      "group": "Motion",
+      "min": -180,
+      "max": 180,
+      "step": 1
+    },
+    {
+      "key": "innerOffset",
+      "label": "Inner angle (°)",
+      "default": 17,
+      "kind": "number",
+      "group": "Motion",
+      "min": -180,
+      "max": 180,
+      "step": 1
+    },
+    {
+      "key": "align",
+      "label": "Pair travel (ms)",
+      "default": 940,
+      "kind": "number",
+      "group": "Motion",
+      "min": 0,
+      "max": 2400,
+      "step": 10
+    },
+    {
+      "key": "arrival",
+      "label": "Arrival",
+      "default": "smooth",
+      "kind": "select",
+      "group": "Motion",
+      "options": [
+        {
+          "value": "smooth",
+          "label": "Smooth"
+        },
+        {
+          "value": "glide",
+          "label": "Glide"
+        },
+        {
+          "value": "spring",
+          "label": "Spring"
+        }
+      ]
+    },
+    {
+      "key": "innerTime",
+      "label": "Inner travel (%)",
+      "default": 100,
+      "kind": "number",
+      "group": "Motion",
+      "min": 50,
+      "max": 160,
+      "step": 5
+    },
+    {
+      "key": "lead",
+      "label": "Move first",
+      "default": "together",
+      "kind": "select",
+      "group": "Motion",
+      "options": [
+        {
+          "value": "together",
+          "label": "Together"
+        },
+        {
+          "value": "outer",
+          "label": "Outer ring"
+        },
+        {
+          "value": "inner",
+          "label": "Inner ring"
+        }
+      ]
+    },
+    {
+      "key": "lag",
+      "label": "Ring delay (ms)",
+      "default": 120,
+      "kind": "number",
+      "group": "Motion",
+      "min": 0,
+      "max": 600,
+      "step": 10
+    },
+    {
+      "key": "spread",
+      "label": "Pair angle (°)",
+      "default": 14,
+      "kind": "number",
+      "group": "Motion",
+      "min": 12,
+      "max": 36,
+      "step": 1
+    },
+    {
+      "key": "tilt",
+      "label": "Pair tilt (°)",
+      "default": 0,
+      "kind": "number",
+      "group": "Motion",
+      "min": -24,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "key": "brake",
+      "label": "Slow down (ms)",
+      "default": 390,
+      "kind": "number",
+      "group": "Motion",
+      "min": 0,
+      "max": 1400,
+      "step": 10
+    },
+    {
+      "key": "resumeTime",
+      "label": "Resume (ms)",
+      "default": 860,
+      "kind": "number",
+      "group": "Motion",
+      "min": 0,
+      "max": 2200,
+      "step": 10
+    },
+    {
+      "key": "follow",
+      "label": "Light follow (ms)",
+      "default": 240,
+      "kind": "number",
+      "group": "Motion",
+      "min": 0,
+      "max": 1000,
+      "step": 10
+    },
+    {
+      "key": "transfer",
+      "label": "Light path",
+      "default": "blend",
+      "kind": "select",
+      "group": "Motion",
+      "options": [
+        {
+          "value": "blend",
+          "label": "Crossfade"
+        },
+        {
+          "value": "sweep",
+          "label": "Along rings"
+        }
+      ]
+    },
+    {
+      "key": "sweepTime",
+      "label": "Sweep time (ms)",
+      "default": 520,
+      "kind": "number",
+      "group": "Motion",
+      "min": 80,
+      "max": 1800,
+      "step": 10
+    },
+    {
+      "key": "fadeTime",
+      "label": "Fade out (ms)",
+      "default": 240,
+      "kind": "number",
+      "group": "Motion",
+      "min": 0,
+      "max": 1800,
+      "step": 10
+    },
+    {
+      "key": "pool",
+      "label": "Light width (°)",
+      "default": 34,
+      "kind": "number",
+      "group": "Motion",
+      "min": 8,
+      "max": 90,
+      "step": 1
+    },
+    {
+      "key": "lightAngle",
+      "label": "Light angle (°)",
+      "default": 0,
+      "kind": "number",
+      "group": "Motion",
+      "min": -60,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "key": "period",
+      "label": "Pulse interval (ms)",
+      "default": 2900,
+      "kind": "number",
+      "group": "Motion",
+      "min": 800,
+      "max": 7200,
+      "step": 50
+    },
+    {
+      "key": "direction",
+      "label": "Pulse direction",
+      "default": "inward",
+      "kind": "select",
+      "group": "Motion",
+      "options": [
+        {
+          "value": "inward",
+          "label": "To center"
+        },
+        {
+          "value": "outward",
+          "label": "To logos"
+        },
+        {
+          "value": "relay",
+          "label": "Outer to inner"
+        },
+        {
+          "value": "reverse",
+          "label": "Inner to outer"
+        }
+      ]
+    },
+    {
+      "key": "pulseLength",
+      "label": "Pulse length (%)",
+      "default": 25,
+      "kind": "number",
+      "group": "Motion",
+      "min": 8,
+      "max": 65,
+      "step": 1
+    },
+    {
+      "key": "phaseGap",
+      "label": "Phase offset (%)",
+      "default": 48,
+      "kind": "number",
+      "group": "Motion",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "hover",
+      "label": "Inspect on hover",
+      "default": true,
+      "kind": "boolean",
+      "group": "Motion"
+    },
+    {
+      "key": "grace",
+      "label": "Hover grace (ms)",
+      "default": 85,
+      "kind": "number",
+      "group": "Motion",
+      "min": 0,
+      "max": 500,
+      "step": 5
+    },
+    {
+      "key": "drag",
+      "label": "Drag rings",
+      "default": true,
+      "kind": "boolean",
+      "group": "Motion"
+    },
+    {
+      "key": "glide",
+      "label": "Coast (ms)",
+      "default": 780,
+      "kind": "number",
+      "group": "Motion",
+      "min": 0,
+      "max": 2200,
+      "step": 10
+    }
+  ],
+  "assets": [
+    {
+      "path": "assets/geist-latin.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/OFL-Geist.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/lobe-icons-license.txt",
+      "rights": {
+        "kind": "licensed",
+        "license": "MIT",
+        "attribution": "LobeHub provided 17 marks. The Ideogram symbol was supplied separately. Brand marks belong to their respective owners."
+      },
+      "contentType": "text/plain"
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Show a still diagram with immediate manual selection and no automatic rotation.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Platinum",
+      "settings": {
+        "ground": "#000000",
+        "ink": "#ffffff",
+        "accent": "#b7bfcc"
+      }
+    },
+    {
+      "name": "Ember",
+      "settings": {
+        "ground": "#000000",
+        "ink": "#ffffff",
+        "accent": "#ff6329"
+      }
+    },
+    {
+      "name": "Porcelain",
+      "settings": {
+        "ground": "#f6f5f2",
+        "ink": "#171717",
+        "accent": "#284bdf"
+      }
+    },
+    {
+      "name": "Glacier",
+      "settings": {
+        "ground": "#08101c",
+        "ink": "#f4f8ff",
+        "accent": "#80d6ff"
+      }
+    }
+  ]
+}

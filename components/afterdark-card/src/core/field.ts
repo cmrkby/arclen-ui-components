@@ -21,6 +21,48 @@ const shapes: Shape[] = [
 ];
 const turn = Math.PI * 2;
 
+// The blur is intrinsic to the artwork. Bake it once at a fixed scale so a
+// moving shape never needs a full-screen filter pass, even on high-DPR phones.
+export function prepareField(nodes: NodeListOf<HTMLElement>, s: Settings, previous?: Settings) {
+  const tones = ['flame', 'light', 'coal'] as const;
+  const view = nodes[0]?.ownerDocument.defaultView;
+  if (!view?.CanvasRenderingContext2D) return;
+  nodes.forEach((node, i) => {
+    const tone = tones[i % 3];
+    if (previous && previous.shape === s.shape && previous.blur === s.blur && previous[tone] === s[tone]) return;
+    const canvas = node.querySelector('canvas') ?? node.ownerDocument.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx?.roundRect) return;
+    // Keep even the narrowest blend sampled at 12 pixels per standard deviation.
+    const scale = Math.max(0.25, 12 / s.blur);
+    const w = (width * shapes[i][2] * scale) / 100;
+    const h = w / ratio[s.shape];
+    const sigma = scale * s.blur;
+    canvas.width = Math.ceil(w + 6 * sigma);
+    canvas.height = Math.ceil(h + 6 * sigma);
+    canvas.style.width = (100 * canvas.width) / w + '%';
+    canvas.style.height = (100 * canvas.height) / h + '%';
+    ctx.fillStyle = s[tone];
+    let x = (canvas.width - w) / 2;
+    if (typeof ctx.filter === 'string') {
+      ctx.filter = 'blur(' + sigma + 'px)';
+    } else {
+      // WebKit without Canvas filters can draw just the shadow of an off-canvas shape.
+      ctx.shadowBlur = 2 * sigma;
+      ctx.shadowOffsetX = canvas.width;
+      ctx.shadowColor = s[tone];
+      x -= canvas.width;
+    }
+    ctx.beginPath();
+    ctx.roundRect(x, (canvas.height - h) / 2, w, h, { x: w * 0.4, y: h * 0.4 });
+    ctx.fill();
+    if (!canvas.parentNode) {
+      node.append(canvas);
+      node.classList.add('ad-baked');
+    }
+  });
+}
+
 export function position(s: Settings, index: number, progress: number) {
   const [, , , rotation, offset] = shapes[index];
   const phase = (1 + offset + progress) % 1;

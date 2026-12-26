@@ -1,5 +1,5 @@
 import { escapeText, resolveSettings, type Settings } from './settings';
-import { field, position, ratio, relative, width, height } from './field';
+import { field, position, prepareField, ratio, relative, width, height } from './field';
 export { defaults, resolveSettings, type Settings } from './settings';
 
 const fonts = {
@@ -85,6 +85,7 @@ export function mount(host: HTMLElement, input: unknown = {}) {
   const text = caption.querySelector('span')!;
   const shapes = card.querySelectorAll<HTMLElement>('.ad-shapes i');
   const texture = card.querySelector<HTMLElement>('.ad-texture')!;
+  prepareField(shapes, settings);
   let phase = settings.start / 100;
   let grainTime = 0;
   let grainFrame = -1;
@@ -181,6 +182,7 @@ export function mount(host: HTMLElement, input: unknown = {}) {
         if (link) root.insertAdjacentHTML('afterbegin', link);
       }
       card.style.cssText = material(settings);
+      prepareField(shapes, settings, old);
       caption.hidden = !settings.showCaption;
       if (old.caption !== settings.caption) text.textContent = settings.caption;
       fitCaption();

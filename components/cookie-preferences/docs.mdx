@@ -1,0 +1,50 @@
+# Cookie Preferences
+
+Show a notice, let people choose optional categories, then keep an Edit button within reach. The essential category is always on. Preferences and Analytics start off. The component keeps the last decision in memory until unmount.
+
+## React
+
+```tsx
+<CookiePreferences
+  cookieHref="/cookies"
+  privacyHref="/privacy"
+  onChange={(choices, reason) => handleDecision(choices, reason)}
+/>
+```
+
+The choices object has two boolean keys, `preferences` and `analytics`. The reason is `accept`, `reject` or `save`. Use `onAccept(choices)`, `onReject(choices)` and `onSave(choices)` for individual actions. `onManage()` runs when the editor opens, including from Edit. Cancel and Escape discard unsaved changes without emitting a decision.
+
+Pass a previous decision as `defaultValue` to start with a summary. To control the decision, use `value={choices}` and update it in `onChange`. A controlled value of `null` displays the notice.
+
+## HTML and vanilla JavaScript
+
+Listen on the component host. Events bubble, so a page with several instances can also listen on a parent.
+
+```js
+const notice = document.querySelector('[data-arclen-ui="cookie-preferences"]')
+notice.addEventListener('cookie-preferences:change', event => {
+  const { choices, reason } = event.detail
+  handleDecision(choices, reason)
+})
+notice.addEventListener('cookie-preferences:manage', showEditorHelp)
+```
+
+Call `event.preventDefault()` on the change event to leave the current view open. When mounting the core directly, use the returned controller’s `setValue(choices)` to restore a decision or `setValue(null)` to clear it. Neither emits a change.
+
+## Host responsibilities
+
+The host supplies policy URLs, decides how to store and restore choices, and controls when services can run. This component writes no cookies or browser storage and starts no trackers. Set the labels and descriptions to match your site. An empty policy URL hides that link. Use a site path or a full HTTP or HTTPS URL. Links open in a separate tab.
+
+The bundled typeface and symbol work offline. Choosing a Google font requests that family online, so use a local typeface if the notice must make no external requests.
+
+## Accessibility and motion
+
+The catalogue has preview buttons for the notice, editor and three saved outcomes. They only change the demo. They never set a visitor’s choices or go into an export. Use Replay to start over.
+
+Choose side-by-side or stacked actions with `buttonLayout`. Use `alignment` to center the cookie, heading and message. `showDetails` hides category descriptions visually when off. Each switch retains its accessible description. The saved summary has its own minimum height, corner radius, cookie size, text size and Edit style.
+
+Panel time (`duration`) sets the base duration in milliseconds. Open, Cancel, Save and Reopen are percentages of that time. At the defaults the editor opens in 356 ms and returns to the notice in 292 ms. Saving and reopening take 400 ms. Easing controls how the panel changes size. Row stagger spreads the category entrances apart. Check delay sets where the check starts within the fold.
+
+The editor opens in place. The two actions join into a single Save button and the cookie moves into the saved summary. The accent crumb becomes a check when loose crumbs are enabled. Set Panel time to zero for immediate view changes. Switch time controls how quickly each toggle travels when motion is enabled.
+
+The editor stays in the page. Tab reaches each option, Space changes a switch and Escape cancels. The summary announces the decision and reopens the editor. Reduced motion skips panel and switch movement. Without JavaScript a native disclosure lists the categories and any supplied policy links remain available. Saving requires JavaScript.

@@ -2,9 +2,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import manifest from './component.json';
 import { defaults, mount, render, resolveSettings } from './src/core';
-import { position } from './src/core/field';
+import { position, prepareField } from './src/core/field';
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
 
 describe('Afterdark Card', () => {
   it('opens with the first palette and all nine shapes before JavaScript', () => {
@@ -90,6 +93,46 @@ describe('Afterdark Card', () => {
       }
     },
   );
+
+  it('reuses the blurred layers across motion edits and repaints only changed colours', () => {
+    const host = document.createElement('div');
+    host.innerHTML = render();
+    const nodes = host.querySelectorAll<HTMLElement>('.ad-shapes i');
+    vi.stubGlobal('CanvasRenderingContext2D', class {});
+    const fill = vi.fn();
+    const context = { filter: 'none', beginPath: vi.fn(), roundRect: vi.fn(), fill };
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context as unknown as CanvasRenderingContext2D);
+    prepareField(nodes, defaults);
+    const layers = [...host.querySelectorAll('canvas')];
+    expect(layers).toHaveLength(9);
+    expect(fill).toHaveBeenCalledTimes(9);
+    expect(context.filter).toBe('blur(26px)');
+    const fast = { ...defaults, period: 10, scale: 120, start: 25 };
+    prepareField(nodes, fast, defaults);
+    expect(fill).toHaveBeenCalledTimes(9);
+    const warm = { ...fast, flame: '#ff4411' };
+    prepareField(nodes, warm, fast);
+    expect(fill).toHaveBeenCalledTimes(12);
+    const soft = { ...warm, blur: 140 };
+    prepareField(nodes, soft, warm);
+    expect(context.filter).toBe('blur(35px)');
+    expect(fill).toHaveBeenCalledTimes(21);
+    const height = layers[0].height;
+    prepareField(nodes, { ...soft, shape: 'portrait' }, soft);
+    expect(layers[0].height).toBeGreaterThan(height);
+    expect([...host.querySelectorAll('canvas')]).toEqual(layers);
+    expect(fill).toHaveBeenCalledTimes(30);
+  });
+
+  it('keeps the CSS field when a drawing context is unavailable', () => {
+    const host = document.createElement('div');
+    host.innerHTML = render();
+    vi.stubGlobal('CanvasRenderingContext2D', class {});
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+    prepareField(host.querySelectorAll('.ad-shapes i'), defaults);
+    expect(host.querySelectorAll('.ad-shapes i:not(.ad-baked)')).toHaveLength(9);
+    expect(host.querySelector('canvas')).toBeNull();
+  });
 
   it('keeps one clock across live edits, pause, replay, visibility and reduced motion', () => {
     const host = document.createElement('div');

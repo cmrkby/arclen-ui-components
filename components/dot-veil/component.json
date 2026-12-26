@@ -1,0 +1,636 @@
+{
+  "id": "dot-veil",
+  "name": "Dot Veil",
+  "category": "Backgrounds",
+  "tier": "free",
+  "version": "1.0.0",
+  "description": "Light moves across a fixed field of dots. Trace a soft highlight with the pointer and fade the lower edge into the page.",
+  "keywords": [
+    "background",
+    "dots",
+    "light",
+    "staggered",
+    "halftone",
+    "hero",
+    "pointer",
+    "shader"
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "poster": "poster.webp",
+  "assets": [],
+  "settings": [
+    {
+      "key": "spacing",
+      "label": "Spacing (px)",
+      "group": "Lattice",
+      "kind": "number",
+      "default": 7,
+      "min": 4,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "key": "size",
+      "label": "Dot size (%)",
+      "group": "Lattice",
+      "kind": "number",
+      "default": 47,
+      "min": 12,
+      "max": 88,
+      "step": 1
+    },
+    {
+      "key": "offset",
+      "label": "Row offset (%)",
+      "group": "Lattice",
+      "kind": "number",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "base",
+      "label": "Resting dots (%)",
+      "group": "Lattice",
+      "kind": "number",
+      "default": 15,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "growth",
+      "label": "Dot growth (%)",
+      "group": "Lattice",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "profile",
+      "label": "Light shape",
+      "group": "Light",
+      "kind": "select",
+      "default": "drape",
+      "options": [
+        {
+          "value": "drape",
+          "label": "Drape"
+        },
+        {
+          "value": "swell",
+          "label": "Swell"
+        },
+        {
+          "value": "ribbon",
+          "label": "Ribbon"
+        },
+        {
+          "value": "arc",
+          "label": "Arc"
+        }
+      ]
+    },
+    {
+      "key": "exposure",
+      "label": "Brightness (%)",
+      "group": "Light",
+      "kind": "number",
+      "default": 96,
+      "min": 0,
+      "max": 160,
+      "step": 1
+    },
+    {
+      "key": "spread",
+      "label": "Spread (%)",
+      "group": "Light",
+      "kind": "number",
+      "default": 88,
+      "min": 20,
+      "max": 200,
+      "step": 1
+    },
+    {
+      "key": "height",
+      "label": "Light position (%)",
+      "group": "Light",
+      "kind": "number",
+      "default": 42,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "curve",
+      "label": "Fold depth (%)",
+      "group": "Light",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 155,
+      "step": 1
+    },
+    {
+      "key": "tilt",
+      "label": "Slope (%)",
+      "group": "Light",
+      "kind": "number",
+      "default": 0,
+      "min": -80,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "key": "sharpness",
+      "label": "Edge definition (%)",
+      "group": "Light",
+      "kind": "number",
+      "default": 108,
+      "min": 20,
+      "max": 200,
+      "step": 1
+    },
+    {
+      "key": "layers",
+      "label": "Secondary folds (%)",
+      "group": "Light",
+      "kind": "number",
+      "default": 91,
+      "min": 0,
+      "max": 150,
+      "step": 1
+    },
+    {
+      "key": "margin",
+      "label": "Edge fade (%)",
+      "group": "Fade",
+      "kind": "number",
+      "default": 10,
+      "min": 0,
+      "max": 50,
+      "step": 1
+    },
+    {
+      "key": "fade",
+      "label": "Bottom fade (%)",
+      "group": "Fade",
+      "kind": "number",
+      "default": 31,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "bloom",
+      "label": "Top glow (%)",
+      "group": "Fade",
+      "kind": "number",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "upper",
+      "label": "Limit resting dots",
+      "group": "Fade",
+      "kind": "boolean",
+      "default": false
+    },
+    {
+      "key": "bandWidth",
+      "label": "Field width (px)",
+      "group": "Fade",
+      "kind": "number",
+      "default": 768,
+      "min": 240,
+      "max": 2200,
+      "step": 1
+    },
+    {
+      "key": "bandHeight",
+      "label": "Field height (%)",
+      "group": "Fade",
+      "kind": "number",
+      "default": 58,
+      "min": 10,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "quiet",
+      "label": "Shade (%)",
+      "group": "Text area",
+      "kind": "number",
+      "default": 51,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "shadeX",
+      "label": "Horizontal (%)",
+      "group": "Text area",
+      "kind": "number",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "shadeY",
+      "label": "Vertical (%)",
+      "group": "Text area",
+      "kind": "number",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "shadeWidth",
+      "label": "Width (%)",
+      "group": "Text area",
+      "kind": "number",
+      "default": 21,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "shadeHeight",
+      "label": "Height (%)",
+      "group": "Text area",
+      "kind": "number",
+      "default": 19,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "speed",
+      "label": "Drift speed (%)",
+      "group": "Drift",
+      "kind": "number",
+      "default": 40,
+      "min": 0,
+      "max": 170,
+      "step": 1
+    },
+    {
+      "key": "flow",
+      "label": "Flow (%)",
+      "group": "Drift",
+      "kind": "number",
+      "default": 80,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "sway",
+      "label": "Travel (%)",
+      "group": "Drift",
+      "kind": "number",
+      "default": 55,
+      "min": 0,
+      "max": 150,
+      "step": 1
+    },
+    {
+      "key": "phase",
+      "label": "Starting phase (°)",
+      "group": "Drift",
+      "kind": "number",
+      "default": 0,
+      "min": 0,
+      "max": 360,
+      "step": 1
+    },
+    {
+      "key": "reverse",
+      "label": "Reverse direction",
+      "group": "Drift",
+      "kind": "boolean",
+      "default": false
+    },
+    {
+      "key": "rollRate",
+      "label": "Fold speed (%)",
+      "group": "Drift",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 250,
+      "step": 1
+    },
+    {
+      "key": "sheen",
+      "label": "Highlight strength (%)",
+      "group": "Reflection",
+      "kind": "number",
+      "default": 100,
+      "min": 0,
+      "max": 160,
+      "step": 1
+    },
+    {
+      "key": "sheenRate",
+      "label": "Highlight speed (%)",
+      "group": "Reflection",
+      "kind": "number",
+      "default": 100,
+      "min": -250,
+      "max": 250,
+      "step": 1
+    },
+    {
+      "key": "sheenWidth",
+      "label": "Highlight width (%)",
+      "group": "Reflection",
+      "kind": "number",
+      "default": 88,
+      "min": 30,
+      "max": 250,
+      "step": 1
+    },
+    {
+      "key": "portrait",
+      "label": "Separate portrait shade",
+      "group": "Portrait",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "portraitShade",
+      "label": "Shade (%)",
+      "group": "Portrait",
+      "kind": "number",
+      "default": 84,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "portraitX",
+      "label": "Horizontal (%)",
+      "group": "Portrait",
+      "kind": "number",
+      "default": 27,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "portraitY",
+      "label": "Vertical (%)",
+      "group": "Portrait",
+      "kind": "number",
+      "default": 70,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "portraitWidth",
+      "label": "Width (%)",
+      "group": "Portrait",
+      "kind": "number",
+      "default": 37,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "portraitHeight",
+      "label": "Height (%)",
+      "group": "Portrait",
+      "kind": "number",
+      "default": 26,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "interactive",
+      "label": "Follow pointer",
+      "group": "Pointer",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "radius",
+      "label": "Radius (px)",
+      "group": "Pointer",
+      "kind": "number",
+      "default": 122,
+      "min": 32,
+      "max": 400,
+      "step": 1
+    },
+    {
+      "key": "strength",
+      "label": "Intensity (%)",
+      "group": "Pointer",
+      "kind": "number",
+      "default": 38,
+      "min": 0,
+      "max": 150,
+      "step": 1
+    },
+    {
+      "key": "response",
+      "label": "Follow time (ms)",
+      "group": "Pointer",
+      "kind": "number",
+      "default": 96,
+      "min": 0,
+      "max": 450,
+      "step": 1
+    },
+    {
+      "key": "trail",
+      "label": "Afterglow (ms)",
+      "group": "Pointer",
+      "kind": "number",
+      "default": 390,
+      "min": 0,
+      "max": 1600,
+      "step": 1
+    },
+    {
+      "key": "touch",
+      "label": "Respond to touch",
+      "group": "Pointer",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "coreWidth",
+      "label": "Core width (%)",
+      "group": "Glow",
+      "kind": "number",
+      "default": 124,
+      "min": 10,
+      "max": 300,
+      "step": 1
+    },
+    {
+      "key": "halo",
+      "label": "Soft halo (%)",
+      "group": "Glow",
+      "kind": "number",
+      "default": 66,
+      "min": 0,
+      "max": 180,
+      "step": 1
+    },
+    {
+      "key": "boost",
+      "label": "Speed boost (%)",
+      "group": "Glow",
+      "kind": "number",
+      "default": 32,
+      "min": 0,
+      "max": 200,
+      "step": 1
+    },
+    {
+      "key": "rise",
+      "label": "Fade in (ms)",
+      "group": "Glow",
+      "kind": "number",
+      "default": 188,
+      "min": 0,
+      "max": 800,
+      "step": 1
+    },
+    {
+      "key": "release",
+      "label": "Fade out (ms)",
+      "group": "Glow",
+      "kind": "number",
+      "default": 168,
+      "min": 0,
+      "max": 1100,
+      "step": 1
+    },
+    {
+      "key": "followTheme",
+      "label": "Follow site theme",
+      "group": "Palette",
+      "kind": "boolean",
+      "default": true
+    },
+    {
+      "key": "ground",
+      "label": "Background",
+      "group": "Palette",
+      "kind": "color",
+      "default": "#09090b"
+    },
+    {
+      "key": "ink",
+      "label": "Resting dots",
+      "group": "Palette",
+      "kind": "color",
+      "default": "#716861"
+    },
+    {
+      "key": "accent",
+      "label": "Light",
+      "group": "Palette",
+      "kind": "color",
+      "default": "#ff6629"
+    },
+    {
+      "key": "glint",
+      "label": "Highlight",
+      "group": "Palette",
+      "kind": "color",
+      "default": "#fff2d9"
+    },
+    {
+      "key": "page",
+      "label": "Page below",
+      "group": "Palette",
+      "kind": "color",
+      "default": "#09090b"
+    }
+  ],
+  "motion": {
+    "reducedMotion": "The light holds its starting position. Pointer effects and drift stop.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Ember",
+      "settings": {
+        "ground": "#09090b",
+        "ink": "#716861",
+        "accent": "#ff6629",
+        "glint": "#fff2d9",
+        "page": "#09090b"
+      }
+    },
+    {
+      "name": "Platinum",
+      "settings": {
+        "ground": "#090b0d",
+        "ink": "#535963",
+        "accent": "#9ca8b6",
+        "glint": "#faffff",
+        "page": "#090b0d"
+      }
+    },
+    {
+      "name": "Ultramarine",
+      "settings": {
+        "ground": "#060914",
+        "ink": "#272d54",
+        "accent": "#4762fc",
+        "glint": "#c4faff",
+        "page": "#060914"
+      }
+    },
+    {
+      "name": "Garnet",
+      "settings": {
+        "ground": "#100609",
+        "ink": "#593036",
+        "accent": "#e32147",
+        "glint": "#ffb993",
+        "page": "#100609"
+      }
+    },
+    {
+      "name": "Verdigris",
+      "settings": {
+        "ground": "#021211",
+        "ink": "#2d5350",
+        "accent": "#39ab92",
+        "glint": "#daffde",
+        "page": "#021211"
+      }
+    },
+    {
+      "name": "Porcelain",
+      "settings": {
+        "ground": "#faf9f6",
+        "ink": "#b3a696",
+        "accent": "#d87844",
+        "glint": "#40140b",
+        "page": "#faf9f6"
+      }
+    }
+  ]
+}

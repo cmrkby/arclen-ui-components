@@ -1,0 +1,45 @@
+# Staggered Text
+
+Reveal a heading one word, letter or wrapped line at a time. Click the clock to replay. Drag left to rewind, then release to continue. With the clock focused, press Left or Right to advance by a tenth of the sequence. Home and End select the opening and closing frames. Press Enter or Space to restart.
+
+## In a page
+
+Pass a string child to use your own heading in the flow of a page. This turns off the clock, makes the background transparent and plays the entrance once. Set the typeface to Inherit to use the surrounding font. Geist ships locally under the SIL Open Font License. Selecting a Google font requests its stylesheet online.
+
+```tsx
+import { StaggeredText } from "./components/staggered-text";
+
+<StaggeredText as="h1" size={88} align="start" unit="words">
+  Good things|take time.
+</StaggeredText>
+```
+
+Use a vertical bar or a newline for a deliberate line break. Change the separator to show literal bars. Line mode also groups words that wrap onto a new line. Letter mode keeps emoji and combining marks together and preserves whole words in joined scripts. Word and letter delays include an extra pause between lines. For letters, the interval is 24% of the word stagger. The sequence caps the total stagger at 4.2 seconds for long headlines.
+
+## Word timing
+
+Choose Original, Ripple, Drop or Drift in the Motion panel. Use Rhythm to keep the intervals even, speed up toward the end, slow down or ease into and out of the phrase. Easing controls how each word travels. Start size, pivot and fold change the shape of that movement.
+
+Choose Words, select a word under Word timing and set Pause before. For example, use `pauses="0,0,0,280"` to add 280 ms before “time.” Pauses are in reading order, even when the last word enters first. They stay at the same positions if you edit the text. Words on the same beat can wait independently. Later beats wait for the longest pause on that beat. Clear pauses removes all individual delays. In Letters mode, use Word pause to give the spaces between words more time.
+
+From clock starts the reveal at the dial and works outward. When the clock is hidden it starts in the center. Clock spacing at 100% reserves one word beat or two letter intervals. At 0% the dial shares the next word’s beat. At the end of a sentence, spacing changes the interval after the last word. The clock always shares a row in Lines mode.
+
+## Clock
+
+Graphite is the default. Set `face` to `noir` for Graphite, `paper` for Ivory or `orange` for Classic. Diameter, clearance and vertical shift are percentages of the type size. Positive shift lowers the dial. Switch faces without replaying the words.
+
+Under Design, open Hands to choose the hour, minute and second where the hands land. The dial shows animation progress. Hide the seconds hand or choose a separate color for it. The reflection slider adjusts the glass highlight.
+
+Under Motion, Clock cue sets when the dial moves. In sequence blends the hand sweep with the clock’s own beat. Choose the first or last word to start with that word, or Custom to set the start as a percentage of the reveal. Under Dial movement, adjust the rotation and starting size of the case. Hand direction affects both the opening sweep and the pause between loops.
+
+## Playback
+
+Original lifts each word into focus. Drop comes from above. Ripple starts with the center letters and Drift moves a line at a time. Choose a preset, then adjust its timing. Switching presets leaves custom word pauses in place.
+
+Loop holds the finished sentence, then clears the words in entry order, in reverse or together. Set seconds to tick, sweep or still during this pause. Hand speed at 100% advances one mark per second. Spins controls the number of turns during the entrance. A manual replay winds back by the shorter arc.
+
+Once in view plays once. On request opens on the complete headline. Leave the clock enabled to replay by hand. Still shows the finished headline. The clock is decorative when dragging is disabled.
+
+In React, set play to false, then true to drive an entrance. Use paused to suspend the current frame and onAnimationComplete for the end of an entrance. The JavaScript controller supports update, replay, pause, resume, seek and destroy. Seek accepts 0 through 1 and holds the selected frame until replay.
+
+The text remains readable before JavaScript runs. Screen readers get a single continuous phrase. Reduced motion and forced colors display settled type. Playback pauses outside the viewport and when the page is hidden.

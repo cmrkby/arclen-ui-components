@@ -1,0 +1,52 @@
+# Integration Rows
+
+Place two rows of tools between sections of a page. Scroll down to move the top row right and the lower row left. Reverse rows changes both directions. On a narrow screen, drag a row sideways. Vertical swipes stay with the page.
+
+In Spotlight, hover over a name to preview it. Click or tap to keep that tool selected after the pointer leaves. Use Tab or the arrow keys to browse. Home and End move to the first and last controls. A link opens its destination in the current tab outside the catalogue.
+
+Choose Rows only to hide the large logo and show each qualifier beside its name. The compact layout leaves unlinked items as plain text. In the full catalogue preview, scroll over the component to test the opposing movement. The thumbnail cycles through examples. Turn on Auto switch to cycle in the component itself.
+
+## Supply tools
+
+```tsx
+<IntegrationRows
+  opening={1}
+  integrations={[
+    {title: 'Claude', mark: 'claude', detail: 'Shape an outline into a first draft.', tag: 'Writing'},
+    {title: 'Studio', image: '/studio.png', logoMode: 'alpha', fit: 'contain', alt: 'Studio', row: 'bottom',
+     detail: 'Send a draft for review.', tag: 'Review', href: '/studio', phoneZoom: 118}
+  ]}
+/>
+```
+
+React accepts one to 24 integrations. The vanilla controller takes the same records serialized individually with `slides: integrations.map(item => JSON.stringify(item))`. Set row to top or bottom. Omit either row to use one. First item uses the order of the records, starting at 1.
+
+The rows use the supplied Ideogram symbol and 17 marks from [Lobe Icons](https://github.com/lobehub/lobe-icons/tree/master/packages/static-svg) under MIT. Use midjourney, chatgpt, kling, gemini, claude, grok, ideogram, perplexity, runway, elevenlabs, deepseek, muse, seedance, flux, mistral, qwen, suno or recraft. Seedance uses ByteDance’s mark. Generic options include orbit, prism and fold. The names and logos belong to their respective owners.
+
+## Upload a logo
+
+In **Cards**, select a tool or add one. Drop an SVG, PNG, JPEG, WebP, GIF or AVIF onto **Upload logo**. The editor saves a still image locally with your settings. SVGs become transparent raster images at up to 512 px. The original file stays on your device. Choose **Show first** to make the tool the opening selection.
+
+**Transparency** uses the alpha channel as the silhouette. For flat backgrounds, choose **Dark on light** or **Light on dark**. These treatments follow the accent and the Dot matrix or Solid style. **Full color** keeps the image intact in both sizes and skips the dot effect. Remove an upload to restore the built-in mark.
+
+Use `logoMode` values `alpha`, `dark`, `light` or `original` in code. Existing records without a treatment keep their original colors. For animated dots, supply a local image with readable pixels. Images hosted on another origin may fall back to full color. Links and images accept HTTPS, root-relative and ./ paths.
+
+**Contain** fits the entire image. **Cover** fills the square. Set x and y between 0 and 100 and zoom between 100 and 200. Optional phoneX, phoneY and phoneZoom apply at widths of 700 px and below. Each phone value inherits its desktop setting until changed.
+
+## Dot transitions
+
+Choose a starting point in **Motion**. **Flow** keeps shared dots in place. **Ripple** uses Flow with an outward sweep, reversed curves and a soft landing. **Scatter** sends dots along repeatable arcs. **Scan** changes brightness on a fixed grid. Hovering again redirects a transition in progress.
+
+Logo change sets the total time. Direction determines where the change starts. Wave delay or Scan delay spreads dot starts across that time. Choose zero for simultaneous starts. Dot easing controls how each dot settles. In Flow and Scatter, Curve changes the bend and Match radius limits the search for nearby dots as a percentage of the logo width. Scatter distance controls the size of the arcs. Highlights add light and Dot pulse increases the radius in motion. Neither changes the settled shape.
+
+## Row movement
+
+The Balanced preset uses opposite directions and gives the lower row 22% less travel. Gentle slows the response. Direct follows the page without easing. Sweep concentrates the motion near the middle. Active range sets the portion of the viewport crossing that moves the rows. Phone travel scales that distance below 701 px.
+
+Turn on **Independent rows** to set the lower row’s distance, easing and starting offset separately. Choose Together for parallel motion. Set either travel to zero to hold that row still. Reverse rows changes both directions. The available space limits how far each row can move.
+
+Drag speed scales pointer movement. Drag glide controls the coast after release. Recenter sets how quickly an off-center selection comes into view. Hover delay filters quick passes over names and Return delay controls when the pinned tool returns.
+
+Replay restarts the entrance. Pause, resume and destroy are available on the controller.
+
+Reduced motion skips animation, cycling and page-driven movement. Direct dragging remains available. Offscreen instances stop animating. Without JavaScript the rows wrap, the first logo displays as a solid mark and links work. Geist is local. Selecting a Google font requests that font externally.

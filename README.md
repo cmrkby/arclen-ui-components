@@ -6,6 +6,17 @@ Source for the free components in the [Arclen UI library](https://arclenui.dev/c
 
 | Component | Package |
 | --- | --- |
+| True Focus | [`components/true-focus`](components/true-focus) |
+| Scale Sliders | [`components/scale-sliders`](components/scale-sliders) |
+| Cookie Preferences | [`components/cookie-preferences`](components/cookie-preferences) |
+| Shiny Text | [`components/shiny-text`](components/shiny-text) |
+| Team Grid | [`components/team-grid`](components/team-grid) |
+| Staggered Text | [`components/staggered-text`](components/staggered-text) |
+| Blog Grid | [`components/blog-grid`](components/blog-grid) |
+| Integration Rows | [`components/integration-rows`](components/integration-rows) |
+| Integration Ticker | [`components/integration-ticker`](components/integration-ticker) |
+| Integration Orbit | [`components/integration-orbit`](components/integration-orbit) |
+| Dot Veil | [`components/dot-veil`](components/dot-veil) |
 | Folder Card | [`components/folder-card`](components/folder-card) |
 | Cursor Draw | [`components/cursor-draw`](components/cursor-draw) |
 | How We Work 01 | [`components/value-ledger`](components/value-ledger) |
