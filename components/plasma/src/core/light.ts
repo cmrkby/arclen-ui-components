@@ -218,7 +218,10 @@ export function createLight(canvas:HTMLCanvasElement){
  function colour(loc:WebGLUniformLocation|null,value:string){
   const n=parseInt(value.slice(1),16);gl!.uniform3f(loc,(n>>16)/255,((n>>8)&255)/255,(n&255)/255);
  }
+ const info=gl.getExtension('WEBGL_debug_renderer_info');
+ const renderer=String(gl.getParameter(info?info.UNMASKED_RENDERER_WEBGL:gl.RENDERER));
  return {
+  software:/swiftshader|llvmpipe|lavapipe|softpipe|software rasterizer|microsoft basic render driver/i.test(renderer),
   destroy,
   configure(s:Settings,w:number,h:number){
    gl.viewport(0,0,canvas.width,canvas.height);

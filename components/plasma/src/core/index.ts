@@ -5,9 +5,11 @@ import {foreground,photo,render,variables} from './view';
 export {defaults,resolveSettings,type Settings} from './settings';
 export {render} from './view';
 
-export function drawingSize(w:number,h:number,dpr:number,s:Settings,factor=1){
+export function drawingSize(w:number,h:number,dpr:number,s:Settings,factor=1,software=false){
  // Keep the same aspect ratio on wide monitors and high-density phones.
- const ratio=Math.min(Math.min(dpr,s.dpr)*s.resolution/100,Math.sqrt(1350000/(w*h)),3060/Math.max(w,h))*factor;
+ // CPU rasterization can queue several full-size frames before slow-frame feedback arrives.
+ const pixels=s.adaptive&&software?64_000:1_350_000;
+ const ratio=Math.min(Math.min(dpr,s.dpr)*s.resolution/100,Math.sqrt(pixels/(w*h)),3060/Math.max(w,h))*factor;
  return [Math.max(1,Math.floor(w*ratio)),Math.max(1,Math.floor(h*ratio))];
 }
 export function cue(s:Settings,elapsed:number){
@@ -84,7 +86,7 @@ export function mount(host:HTMLElement,input:unknown={}){
  }
  function configure(){
   if(!gpu)return;
-  const size=drawingSize(w,h,win.devicePixelRatio||1,s,factor);
+  const size=drawingSize(w,h,win.devicePixelRatio||1,s,factor,gpu.software);
   if(canvas.width!==size[0])canvas.width=size[0];
   if(canvas.height!==size[1])canvas.height=size[1];
   gpu.configure(s,w,h);
@@ -95,7 +97,9 @@ export function mount(host:HTMLElement,input:unknown={}){
   if(!active())return;
   bounds=undefined;
   if(now+.6<due){request();return}
-  const interval=1000/(stroke.moving?s.activeFps:s.fps);
+  const fps=stroke.moving?s.activeFps:s.fps;
+  const limit=s.adaptive&&gpu?.software?Math.min(fps,stroke.moving?30:24):fps;
+  const interval=1000/limit;
   const span=previous?Math.max(0,now-previous):0,dt=Math.min(Math.max(interval,64),span);
   previous=now;due=(due&&now-due<interval?due:now)+interval;
   if(session)sessionTick(now);

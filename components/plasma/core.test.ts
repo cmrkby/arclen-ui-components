@@ -107,6 +107,15 @@ it('bounds high-density rendering and preserves aspect ratio',()=>{
  }
  assert.deepEqual(drawingSize(500,700,1,defaults),[400,560]);
 });
+it('bounds software rasterization before the first frame and respects the adaptive switch',()=>{
+ for(const [w,h] of [[1440,372],[390,844],[2560,1440]]){
+  const [a,b]=drawingSize(w,h,2,defaults,1,true);
+  assert.ok(a*b<=64000);
+  assert.ok(Math.abs(a/b/(w/h)-1)<.01);
+  const manual={...defaults,adaptive:false};
+  assert.deepEqual(drawingSize(w,h,2,manual,1,true),drawingSize(w,h,2,manual));
+ }
+});
 it('keeps user copy inert and only emits safe nonempty destinations',()=>{
  const text='<img onerror=alert(1)>';
  const f=fixture({mode:'hero',heading:text,href:'javascript:alert(1)',secondHref:'/about',googleFont:"x';color:red"});
