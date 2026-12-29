@@ -6,6 +6,9 @@ Source for the free components in the [Arclen UI library](https://arclenui.dev/c
 
 | Component | Package |
 | --- | --- |
+| Shader Button | [`components/shader-button`](components/shader-button) |
+| Plasma | [`components/plasma`](components/plasma) |
+| FAQ Spotlight | [`components/faq-spotlight`](components/faq-spotlight) |
 | True Focus | [`components/true-focus`](components/true-focus) |
 | Scale Sliders | [`components/scale-sliders`](components/scale-sliders) |
 | Cookie Preferences | [`components/cookie-preferences`](components/cookie-preferences) |

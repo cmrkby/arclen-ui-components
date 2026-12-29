@@ -1,0 +1,31 @@
+# Shader Button
+
+Cinder has a soft copper glow that follows the pointer. Hold to draw the dots towards the contact point. Release to send a single ripple through them.
+
+## React
+
+```tsx
+import { ShaderButton } from './components/shader-button';
+
+<ShaderButton onClick={openProject} icon="arrow">
+  Start a project
+</ShaderButton>
+```
+
+Use a string child or the label prop. A supplied label takes precedence. The native button has type button, so it will not submit a surrounding form. Connect onClick to your own action. The preview only shows the press response. A disabled button cannot be activated.
+
+## Tuning
+
+Cinder uses staggered copper dots. Glacier has a regular grid, Silver lights the bottom edge and Iris lights both ends. Choose Smooth for light without dots. Adjust the spacing, diameter and contrast to suit the final button size. The preview canvas colour only applies in the catalogue. The installed button sits directly on your page. Geist ships locally. Selecting a Google font makes a request to Google Fonts and uses a local fallback while loading.
+
+Motion controls how quickly the glow follows the pointer and how far the button moves when pressed. Cinder starts with a 105 ms follow time and a 3% press depth. Set Follow time to zero for direct tracking. Turn off Breathe at rest for a still button that responds to input.
+
+For a stronger effect, turn on Sculpted finish under Design → Lighting. This adds curved highlights, a spring on release and a second ripple. Light bands sets the contrast of the highlights. Under Motion, Refraction bends the dots on hover and Compression draws them together on press. Rebound and Echo control the spring and second ripple. Turn off Sculpted finish to return to the softer effect without losing these settings.
+
+Switch off Release wave to keep only the press response or turn off Animate for a static finish.
+
+## HTML and accessibility
+
+Keep component.js, component.css and the assets folder beside the HTML. Listen for click on the native button inside the element with data-arclen-ui="shader-button". The core exports render and mount. A mounted controller accepts partial updates and supports pause, resume, replay and destroy. Destroy removes observers and events.
+
+Space and Enter use native activation. The focus ring stays visible, long labels wrap and the minimum height is 44 pixels. The surface pauses when hidden. Reduced motion keeps the label and static lighting. Without canvas or JavaScript the button uses CSS lighting. In forced colours the label and outline use system colours. Check contrast after editing the palette.
