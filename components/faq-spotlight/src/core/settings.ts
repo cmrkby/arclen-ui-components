@@ -2,7 +2,7 @@ import manifest from '../../component.json';
 
 export type Topic={id:string;label:string;icon:string;items:{id:string;q:string;a:string}[]};
 export type Settings={
- eyebrow:string;heading:string;intro:string;search:boolean;placeholder:string;empty:string;
+ eyebrow:string;heading:string;intro:string;search:boolean;highlight:boolean;placeholder:string;empty:string;
  support:boolean;help:string;note:string;contact:string;href:string;topics:string[];
  start:number;first:boolean;multiple:boolean;remember:boolean;icons:boolean;counts:boolean;art:boolean;rails:boolean;
  indicator:'plus'|'chevron'|'arrow';surface:'cards'|'lines';width:number;inset:number;pad:number;
@@ -10,7 +10,7 @@ export type Settings={
  font:'geist'|'system'|'mono'|'serif'|'inherit';googleFont:string;size:number;phoneSize:number;
  weight:number;tracking:number;question:number;body:number;followTheme:boolean;
  ground:string;tile:string;ink:string;accent:string;muted:number;border:number;
- spot:boolean;reach:number;light:number;tint:number;animate:boolean;duration:number;switchTime:number;stagger:number;lift:number;
+ wash:number;spot:boolean;reach:number;light:number;tint:number;animate:boolean;duration:number;switchTime:number;stagger:number;lift:number;
 };
 export const defaults=Object.fromEntries(manifest.settings.map(f=>[f.key,f.default])) as Settings;
 export const unpack=(s:Settings)=>s.topics.map(raw=>JSON.parse(raw) as Topic);

@@ -1,6 +1,6 @@
 # FAQ Spotlight
 
-Readers can open several answers, switch topics and come back to the same passages. Search includes the topic name, question and answer. Clear the field or press Escape to return to the previous topic.
+Readers can open several answers, switch topics and come back to the same passages. Search includes the topic name, question and answer. Matches are highlighted in the original text, including accented words. Set `highlight={false}` to keep results plain. Clear the field or press Escape to return to the previous topic.
 
 ## Use
 
@@ -10,7 +10,7 @@ import { FAQSpotlight } from './components/faq-spotlight';
 <FAQSpotlight heading="Common questions" href="mailto:hello@example.com" />
 ```
 
-Replace the example email before publishing. Leave the link empty to hide it, or turn off the entire support card. The paper plane uses the accent colour and ships as inline SVG.
+Replace the example email before publishing. Leave the link empty to hide it, or turn off the entire support card. The paper plane uses the accent colour and ships as inline SVG. Adjust `wash` between 0 and 24 to control the accent behind the selected topic, open cards and support illustration.
 
 ## Questions
 
