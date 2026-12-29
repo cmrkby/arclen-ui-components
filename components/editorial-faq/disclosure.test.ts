@@ -25,6 +25,15 @@ it('shares the existing settings contract and supports every preset without medi
  expect(resolveSettings({ink:'red;background:blue',duration:0,indicator:'x',row:1000})).toMatchObject({ink:defaults.ink,duration:100,indicator:'cross',row:44});
  expect(render({heading:'<svg onload="alert()"/>'})).not.toContain('<svg');
 });
+it('keeps a configured light palette on first render and after resolving it again',()=>{
+ const previous={...defaults};
+ const installed={theme:'light' as const,ground:'#dbeafe',ink:'#243048',accent:'#134599',followTheme:false};
+ try{
+  Object.assign(defaults,installed);
+  expect(resolveSettings()).toMatchObject(installed);
+  expect(render(resolveSettings())).toContain(installed.ground);
+ }finally{Object.assign(defaults,previous)}
+});
 it('keeps keyboard focus, pairs and open rows when the appearance changes',()=>{
  const f=fixture({...manifest.previews.find(p=>p.name==='Editorial')!.settings,multiple:true});
  try{

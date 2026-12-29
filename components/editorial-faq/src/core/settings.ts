@@ -38,8 +38,9 @@ export function resolveSettings(input:unknown={}):Settings{
   }
   if(value!==undefined)Object.assign(s,{[f.key]:value});
  }
- // Older installs only set theme. Preserve explicit swatches on custom palettes.
- if(s.theme==='light'){
+ // Only apply the legacy theme switch to a dark install. A configured light
+ // install already has its selected swatches in the manifest.
+ if(s.theme==='light'&&defaults.theme!=='light'){
   const light={ground:'#faf9f7',ink:'#202020',accent:'#202020'};
   for(const key of ['ground','ink','accent'] as const){
    if(!Object.hasOwn(props,key)||(s.followTheme&&s[key]===defaults[key]))s[key]=light[key];
