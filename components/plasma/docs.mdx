@@ -1,0 +1,38 @@
+# Plasma
+
+A translucent plume of light. The default Solstice look includes a one-minute breathing timer. You can replace the timer with a heading and links, or place the effect behind your own content.
+
+```tsx
+import { Plasma } from './components/plasma';
+
+<Plasma mode="hero" heading="Room to think." action="Get started"
+  href="/start" second="Learn more" secondHref="/about" />
+```
+
+## Layer the effect over an image
+
+Give the parent a height when using Fill parent. Use Set height for a standalone section with separate desktop and phone heights.
+
+```tsx
+<div style={{ height: 520, background: "url('/ridge.webp') center / cover" }}>
+  <Plasma surface="transparent" mode="none" color="#e25423" single />
+</div>
+```
+
+To add an image inside Plasma, choose Photograph in Artwork and upload a raster image. The editor stores it with your settings. Describe meaningful images and leave the alternative text empty for decorative imagery. The phone crop and light position have independent controls at widths up to 600 px.
+
+## Controls
+
+Use Design for the light, plume shape, text and sizing. Use Artwork to place the plume and set its backdrop. Motion sets the starting phase, direction, speed and response to input. Turn off flow to frame a still. Turn off pointer response to freeze it completely.
+
+Solstice has a hot leading edge and a slower sheet behind it. In Design, Layer depth separates those sheets, Fine strands draws thinner lines along each fold and Mist fills in the shadows. Heat contrast adjusts how quickly the colour reaches the hot centre. Choose Solstice Soft to return to the original diffuse folds while keeping the same pointer controls.
+
+In Motion, use Pull to attract the light or choose a negative value to push it away. Parallax moves the whole field. A quick swipe carries more light than a slow one. Wake sets the strength of that movement and Trail length controls how long the trailing folds lag behind. Use Cursor glow to adjust the extra light and Press swell to adjust the response to clicks and taps. Turn off Touch response to keep the effect on mouse and pen only.
+
+In Content, choose a breathing session, links or the effect alone. Begin starts the selected length and Finish returns to the heading. Escape also ends a session with focus inside the component. A hidden or paused scene suspends the timer. In link mode replace the example destinations. Leave either label empty to remove that link.
+
+## Rendering
+
+WebGL draws the effect on a transparent canvas. A CSS gradient remains if WebGL is unavailable or the context is lost. There are no remote shader dependencies. Reduced motion keeps the scene still and the timer cues change without animation. Forced colours hides the decorative background. Geist ships locally with its licence. Selecting a Google font requests only that chosen family.
+
+The default frame limits are 30 fps for the flow and 60 fps during input. The renderer returns to the flow limit when the wake settles. The drawing buffer is capped at 1.35 million pixels. Adaptive rendering can lower resolution further when frames are slow. The component pauses offscreen and resumes without fast-forwarding. The HTML and React versions share the same renderer. Keep the assets beside the HTML bundle. The core supports update, pause, resume and destroy.

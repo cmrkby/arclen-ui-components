@@ -1,0 +1,624 @@
+{
+  "id": "faq-spotlight",
+  "version": "1.0.0",
+  "name": "FAQ Spotlight",
+  "tier": "free",
+  "category": "Accordions",
+  "description": "A searchable FAQ with topic filters, independent answers and a soft light that traces the edges of nearby cards.",
+  "keywords": [
+    "faq",
+    "questions",
+    "accordion",
+    "search",
+    "spotlight",
+    "support",
+    "topics"
+  ],
+  "settings": [
+    {
+      "key": "eyebrow",
+      "label": "Eyebrow",
+      "kind": "text",
+      "group": "Content",
+      "default": "",
+      "maxLength": 60
+    },
+    {
+      "key": "heading",
+      "label": "Heading",
+      "kind": "text",
+      "group": "Content",
+      "default": "Frequently asked questions",
+      "maxLength": 130
+    },
+    {
+      "key": "intro",
+      "label": "Introduction",
+      "kind": "text",
+      "group": "Content",
+      "default": "",
+      "maxLength": 320
+    },
+    {
+      "key": "search",
+      "label": "Show search",
+      "kind": "boolean",
+      "group": "Content",
+      "default": true
+    },
+    {
+      "key": "placeholder",
+      "label": "Search placeholder",
+      "kind": "text",
+      "group": "Content",
+      "default": "Search questions",
+      "maxLength": 75
+    },
+    {
+      "key": "empty",
+      "label": "No results",
+      "kind": "text",
+      "group": "Content",
+      "default": "No matching questions",
+      "maxLength": 100
+    },
+    {
+      "key": "support",
+      "label": "Show support card",
+      "kind": "boolean",
+      "group": "Content",
+      "default": true
+    },
+    {
+      "key": "help",
+      "label": "Support heading",
+      "kind": "text",
+      "group": "Content",
+      "default": "Still have questions?",
+      "maxLength": 85
+    },
+    {
+      "key": "note",
+      "label": "Support message",
+      "kind": "text",
+      "group": "Content",
+      "default": "",
+      "maxLength": 220
+    },
+    {
+      "key": "contact",
+      "label": "Link label",
+      "kind": "text",
+      "group": "Content",
+      "default": "Contact support",
+      "maxLength": 65
+    },
+    {
+      "key": "href",
+      "label": "Link destination",
+      "kind": "text",
+      "group": "Content",
+      "default": "mailto:support@example.com",
+      "maxLength": 500
+    },
+    {
+      "key": "topics",
+      "label": "Topics",
+      "kind": "string-list",
+      "group": "Content",
+      "default": [
+        "{\"id\":\"start\",\"label\":\"Getting started\",\"icon\":\"compass\",\"items\":[{\"id\":\"start0\",\"q\":\"What does Cadence do?\",\"a\":\"Cadence records your meetings and turns them into searchable notes. Select a sentence in the summary to hear the moment it came from.\"},{\"id\":\"start1\",\"q\":\"How do I record my first meeting?\",\"a\":\"Open Cadence, choose New recording and select your microphone. Once everyone agrees to be recorded, press Record. You can pause at any time.\"},{\"id\":\"start2\",\"q\":\"Does a bot need to join the call?\",\"a\":\"No. The desktop app captures your microphone and the call audio on your computer. There’s no extra participant in the meeting.\"},{\"id\":\"start3\",\"q\":\"Can I upload a recording I already have?\",\"a\":\"Yes. Drop an MP3, M4A, WAV or MP4 into your library. Cadence will transcribe it and add a summary alongside the original file.\"},{\"id\":\"start4\",\"q\":\"Which languages can I use?\",\"a\":\"Choose a spoken language before recording or leave detection on. You can also set a different language for your summary.\"}]}",
+        "{\"id\":\"audio\",\"label\":\"Recording\",\"icon\":\"audio\",\"items\":[{\"id\":\"audio0\",\"q\":\"Can I record without an internet connection?\",\"a\":\"Yes. Cadence saves the recording on your device and starts the transcript when you reconnect.\"},{\"id\":\"audio1\",\"q\":\"Can I change microphones during a call?\",\"a\":\"Open the input menu next to the recording timer and choose a new microphone. Your recording continues in the same file.\"},{\"id\":\"audio2\",\"q\":\"How do I rename a speaker?\",\"a\":\"Select a speaker label in the transcript, type the name and choose whether to update that passage or every matching label.\"},{\"id\":\"audio3\",\"q\":\"Can I remove a private conversation?\",\"a\":\"Select the passage, open the edit menu and choose Cut audio and text. Review the edit before you save it.\"},{\"id\":\"audio4\",\"q\":\"What happens if I close the window?\",\"a\":\"On desktop, recording continues in the menu bar. Use the recording indicator to bring back the controls or stop the session.\"}]}",
+        "{\"id\":\"team\",\"label\":\"Sharing\",\"icon\":\"team\",\"items\":[{\"id\":\"team0\",\"q\":\"Who can see my notes?\",\"a\":\"New recordings are private. Invite someone by email or move a recording into a shared folder to give others access.\"},{\"id\":\"team1\",\"q\":\"Can I share a single clip?\",\"a\":\"Highlight the relevant lines in the transcript and choose Share clip. The link opens just that excerpt.\"},{\"id\":\"team2\",\"q\":\"Can guests leave comments?\",\"a\":\"Give a guest comment access when you invite them. They can reply at a timestamp without editing the transcript.\"},{\"id\":\"team3\",\"q\":\"How do I export a transcript?\",\"a\":\"Open the recording and choose Export. Select plain text for your notes or SRT for captions.\"},{\"id\":\"team4\",\"q\":\"How do I turn off a shared link?\",\"a\":\"Open Share and switch off Link access. People invited by email keep their access until you remove them.\"}]}",
+        "{\"id\":\"billing\",\"label\":\"Plans & billing\",\"icon\":\"wallet\",\"items\":[{\"id\":\"billing0\",\"q\":\"Can I try Cadence for free?\",\"a\":\"The free plan includes two hours of transcription each month. You can use those hours for new meetings or imported recordings.\"},{\"id\":\"billing1\",\"q\":\"How are transcription minutes counted?\",\"a\":\"Only the length of the audio counts. A half-hour meeting uses 30 minutes, even if several people speak.\"},{\"id\":\"billing2\",\"q\":\"What happens when I reach my limit?\",\"a\":\"You can keep recording. New audio waits in your library until your minutes renew or you upgrade.\"},{\"id\":\"billing3\",\"q\":\"Where can I find my invoices?\",\"a\":\"Go to Settings, open Billing and select an invoice date to download a PDF. Workspace owners can see all team invoices.\"},{\"id\":\"billing4\",\"q\":\"Can I cancel at any time?\",\"a\":\"Yes. Choose Manage plan in Billing. Your current plan runs until the end of the billing period, then the workspace returns to the free plan.\"}]}"
+      ],
+      "minItems": 1,
+      "maxItems": 8,
+      "maxItemLength": 16000
+    },
+    {
+      "key": "start",
+      "label": "Starting topic",
+      "kind": "number",
+      "group": "Layout",
+      "default": 1,
+      "min": 1,
+      "max": 8,
+      "step": 1
+    },
+    {
+      "key": "first",
+      "label": "Open first answer",
+      "kind": "boolean",
+      "group": "Layout",
+      "default": true
+    },
+    {
+      "key": "multiple",
+      "label": "Allow multiple answers",
+      "kind": "boolean",
+      "group": "Layout",
+      "default": true
+    },
+    {
+      "key": "remember",
+      "label": "Remember open answers",
+      "kind": "boolean",
+      "group": "Layout",
+      "default": true
+    },
+    {
+      "key": "icons",
+      "label": "Topic icons",
+      "kind": "boolean",
+      "group": "Layout",
+      "default": true
+    },
+    {
+      "key": "counts",
+      "label": "Question counts",
+      "kind": "boolean",
+      "group": "Layout",
+      "default": false
+    },
+    {
+      "key": "art",
+      "label": "Paper plane",
+      "kind": "boolean",
+      "group": "Layout",
+      "default": true
+    },
+    {
+      "key": "rails",
+      "label": "Side borders",
+      "kind": "boolean",
+      "group": "Layout",
+      "default": false
+    },
+    {
+      "key": "indicator",
+      "label": "Expand icon",
+      "kind": "select",
+      "group": "Layout",
+      "default": "plus",
+      "options": [
+        {
+          "value": "plus",
+          "label": "Plus and minus"
+        },
+        {
+          "value": "chevron",
+          "label": "Chevron"
+        },
+        {
+          "value": "arrow",
+          "label": "Arrow"
+        }
+      ]
+    },
+    {
+      "key": "surface",
+      "label": "Answer style",
+      "kind": "select",
+      "group": "Layout",
+      "default": "cards",
+      "options": [
+        {
+          "value": "cards",
+          "label": "Cards"
+        },
+        {
+          "value": "lines",
+          "label": "Dividers"
+        }
+      ]
+    },
+    {
+      "key": "width",
+      "label": "Content width (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 1080,
+      "min": 720,
+      "max": 1440,
+      "step": 10
+    },
+    {
+      "key": "inset",
+      "label": "Side margin (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 60,
+      "min": 12,
+      "max": 144,
+      "step": 2
+    },
+    {
+      "key": "pad",
+      "label": "Vertical padding (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 66,
+      "min": 0,
+      "max": 180,
+      "step": 2
+    },
+    {
+      "key": "sidebar",
+      "label": "Topic width (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 282,
+      "min": 215,
+      "max": 370,
+      "step": 1
+    },
+    {
+      "key": "gutter",
+      "label": "Column gap (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 58,
+      "min": 16,
+      "max": 120,
+      "step": 2
+    },
+    {
+      "key": "space",
+      "label": "Header gap (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 46,
+      "min": 16,
+      "max": 110,
+      "step": 2
+    },
+    {
+      "key": "gap",
+      "label": "Question gap (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 10,
+      "min": 0,
+      "max": 32,
+      "step": 1
+    },
+    {
+      "key": "radius",
+      "label": "Corner radius (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 18,
+      "min": 0,
+      "max": 42,
+      "step": 1
+    },
+    {
+      "key": "row",
+      "label": "Row padding (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 23,
+      "min": 10,
+      "max": 48,
+      "step": 1
+    },
+    {
+      "key": "font",
+      "label": "Typeface",
+      "kind": "select",
+      "group": "Typography",
+      "default": "geist",
+      "options": [
+        {
+          "value": "geist",
+          "label": "Geist"
+        },
+        {
+          "value": "system",
+          "label": "System UI"
+        },
+        {
+          "value": "mono",
+          "label": "Monospace"
+        },
+        {
+          "value": "serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "inherit",
+          "label": "Inherit"
+        }
+      ]
+    },
+    {
+      "key": "googleFont",
+      "label": "Google font",
+      "kind": "text",
+      "group": "Typography",
+      "default": "",
+      "maxLength": 70
+    },
+    {
+      "key": "followTheme",
+      "label": "Follow site",
+      "kind": "boolean",
+      "group": "Colour",
+      "default": true
+    },
+    {
+      "key": "size",
+      "label": "Heading (px)",
+      "kind": "number",
+      "group": "Typography",
+      "default": 49,
+      "min": 28,
+      "max": 76,
+      "step": 1
+    },
+    {
+      "key": "phoneSize",
+      "label": "Phone heading (px)",
+      "kind": "number",
+      "group": "Typography",
+      "default": 36,
+      "min": 22,
+      "max": 52,
+      "step": 1
+    },
+    {
+      "key": "weight",
+      "label": "Heading weight",
+      "kind": "number",
+      "group": "Typography",
+      "default": 510,
+      "min": 350,
+      "max": 720,
+      "step": 10
+    },
+    {
+      "key": "tracking",
+      "label": "Tracking (‰)",
+      "kind": "number",
+      "group": "Typography",
+      "default": -49,
+      "min": -75,
+      "max": 5,
+      "step": 1
+    },
+    {
+      "key": "question",
+      "label": "Question (px)",
+      "kind": "number",
+      "group": "Typography",
+      "default": 19,
+      "min": 15,
+      "max": 29,
+      "step": 1
+    },
+    {
+      "key": "body",
+      "label": "Answer (px)",
+      "kind": "number",
+      "group": "Typography",
+      "default": 16,
+      "min": 14,
+      "max": 22,
+      "step": 1
+    },
+    {
+      "key": "ground",
+      "label": "Background",
+      "kind": "color",
+      "group": "Colour",
+      "default": "#0a0a0b"
+    },
+    {
+      "key": "tile",
+      "label": "Cards",
+      "kind": "color",
+      "group": "Colour",
+      "default": "#151516"
+    },
+    {
+      "key": "ink",
+      "label": "Text",
+      "kind": "color",
+      "group": "Colour",
+      "default": "#f7f6f3"
+    },
+    {
+      "key": "accent",
+      "label": "Accent",
+      "kind": "color",
+      "group": "Colour",
+      "default": "#ff8953"
+    },
+    {
+      "key": "muted",
+      "label": "Secondary text (%)",
+      "kind": "number",
+      "group": "Colour",
+      "default": 68,
+      "min": 50,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "border",
+      "label": "Border contrast (%)",
+      "kind": "number",
+      "group": "Colour",
+      "default": 10,
+      "min": 0,
+      "max": 35,
+      "step": 1
+    },
+    {
+      "key": "spot",
+      "label": "Pointer spotlight",
+      "kind": "boolean",
+      "group": "Motion",
+      "default": true
+    },
+    {
+      "key": "reach",
+      "label": "Light radius (px)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 235,
+      "min": 70,
+      "max": 500,
+      "step": 5
+    },
+    {
+      "key": "light",
+      "label": "Light strength (%)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 60,
+      "min": 5,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "tint",
+      "label": "Accent in light (%)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 48,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "animate",
+      "label": "Animate transitions",
+      "kind": "boolean",
+      "group": "Motion",
+      "default": true
+    },
+    {
+      "key": "duration",
+      "label": "Answer time (ms)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 320,
+      "min": 80,
+      "max": 750,
+      "step": 10
+    },
+    {
+      "key": "switchTime",
+      "label": "Topic change (ms)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 245,
+      "min": 80,
+      "max": 600,
+      "step": 5
+    },
+    {
+      "key": "stagger",
+      "label": "Row delay (ms)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 24,
+      "min": 0,
+      "max": 80,
+      "step": 2
+    },
+    {
+      "key": "lift",
+      "label": "Row travel (px)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 7,
+      "min": 0,
+      "max": 24,
+      "step": 1
+    }
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "assets": [
+    {
+      "path": "assets/geist-latin.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/OFL-Geist.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "pauseOffscreen": true,
+    "reducedMotion": "Instant answers and topic changes. No pointer tracking."
+  },
+  "previews": [
+    {
+      "name": "Ember",
+      "settings": {
+        "ground": "#0a0a0b",
+        "tile": "#151516",
+        "ink": "#f7f6f3",
+        "accent": "#ff8953",
+        "surface": "cards",
+        "radius": 18,
+        "indicator": "plus",
+        "icons": true,
+        "counts": false,
+        "art": true,
+        "gap": 10
+      }
+    },
+    {
+      "name": "Daylight",
+      "settings": {
+        "ground": "#f6f5f2",
+        "tile": "#ffffff",
+        "ink": "#1c1b1a",
+        "accent": "#cf4f22",
+        "surface": "cards",
+        "radius": 14,
+        "indicator": "chevron",
+        "icons": true,
+        "counts": false,
+        "art": true,
+        "gap": 10
+      }
+    },
+    {
+      "name": "Ink",
+      "settings": {
+        "ground": "#0b1016",
+        "tile": "#151e28",
+        "ink": "#f3f7ff",
+        "accent": "#95bcff",
+        "surface": "lines",
+        "radius": 12,
+        "indicator": "arrow",
+        "icons": false,
+        "counts": true,
+        "art": true,
+        "gap": 4
+      }
+    }
+  ]
+}

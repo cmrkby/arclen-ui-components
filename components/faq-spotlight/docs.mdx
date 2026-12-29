@@ -1,0 +1,37 @@
+# FAQ Spotlight
+
+Readers can open several answers, switch topics and come back to the same passages. Search includes the topic name, question and answer. Clear the field or press Escape to return to the previous topic.
+
+## Use
+
+```tsx
+import { FAQSpotlight } from './components/faq-spotlight';
+
+<FAQSpotlight heading="Common questions" href="mailto:hello@example.com" />
+```
+
+Replace the example email before publishing. Leave the link empty to hide it, or turn off the entire support card. The paper plane uses the accent colour and ships as inline SVG.
+
+## Questions
+
+In Questions, select the starting topic, edit its label or icon, and choose a question below it. Use Earlier and Later to reorder either list. Each topic holds up to ten questions. You can add up to eight topics. The first topic is number 1.
+
+For programmatic changes, pass topics as an array of JSON strings. Give each topic and each question a unique, stable ID of up to 30 letters, numbers, underscores or hyphens. The icon can be compass, audio, team, wallet, lock, book, settings or chat.
+
+```tsx
+const topics = [JSON.stringify({
+  id: 'team', label: 'Team', icon: 'team',
+  items: [{ id: 'invite', q: 'How do I invite a guest?', a: 'Open Share and enter their email.' }]
+})];
+<FAQSpotlight topics={topics} support={false} />
+```
+
+## Behavior
+
+Use Tab to reach controls. Arrow keys, Home and End navigate topics and question headings. Enter or Space toggles the focused question. By default each topic remembers which answers are open. Disable multiple answers to keep one open per topic.
+
+The native disclosures work without JavaScript. In that case every topic appears in reading order and search is hidden. Reduced motion skips transitions and pointer tracking. The light also turns off when the section is out of view. Geist is bundled with its licence. Choosing a Google font requests that family from Google, with Geist as the local fallback.
+
+## HTML
+
+Keep the script, stylesheet and assets beside the HTML fragment. The snippet includes the selected settings. For a custom mount, import the framework-neutral core. Its controller supports update, pause, resume and destroy.

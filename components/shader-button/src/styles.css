@@ -1,0 +1,123 @@
+@font-face {
+  font-family: ShaderGeist;
+  src: url('../assets/geist-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.aui-shader-button {
+  appearance: none;
+  display: inline-grid;
+  grid-template-columns: minmax(0,1fr);
+  position: relative;
+  isolation: isolate;
+  vertical-align: middle;
+  max-width: 100%;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--sb-radius);
+  background: none;
+  color: var(--sb-ink);
+  font-family: var(--sb-font);
+  font-size: var(--sb-size);
+  font-weight: var(--sb-weight);
+  letter-spacing: var(--sb-tracking);
+  line-height: 1.19;
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  cursor: pointer;
+}
+.aui-shader-button, .aui-shader-button * { box-sizing: border-box; }
+.aui-shader-button::before {
+  content: "";
+  position: absolute;
+  inset: 4% 2%;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--sb-bloom);
+  background: linear-gradient(115deg,var(--sb-light),transparent 43% 54%,var(--sb-light));
+  filter: blur(.88em);
+}
+.aui-shader-button .sb-face {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-items: center;
+  min-height: max(44px,var(--sb-height));
+  padding-block: .4em;
+  position: relative;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--sb-base);
+  box-shadow: 0 3px 6px -3px #0009,0 1px 1px #0006;
+  pointer-events: none;
+}
+.aui-shader-button .sb-face::before, .aui-shader-button .sb-face::after,
+.aui-shader-button canvas {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.aui-shader-button .sb-face::before {
+  content: "";
+  opacity: var(--sb-fill);
+  background:
+    radial-gradient(ellipse 58% 120% at 17% 118%,var(--sb-light),transparent 73%),
+    radial-gradient(ellipse 46% 110% at 86% -20%,var(--sb-light),transparent 78%);
+}
+.aui-shader-button .sb-face::after {
+  content: "";
+  opacity: var(--sb-dots);
+  background: radial-gradient(circle,#0009 21%,transparent 36%) center / var(--sb-pitch) var(--sb-pitch);
+  box-shadow: inset 0 0 0 1px #fff4;
+}
+.aui-shader-button[data-painted] .sb-face::before, .aui-shader-button[data-painted] .sb-face::after { content: none; }
+.aui-shader-button .sb-label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: min(var(--sb-gap),7vw);
+  padding-inline: min(var(--sb-padding),11vw);
+  text-shadow: 0 1px 3px #0006;
+}
+.aui-shader-button .sb-copy { min-width: 0; overflow-wrap: anywhere; text-wrap: balance; }
+.aui-shader-button svg { width: var(--sb-icon); height: var(--sb-icon); flex: none; }
+.aui-shader-button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 7px #171717; }
+.aui-shader-button:disabled { cursor: not-allowed; opacity: .54; }
+.aui-shader-button:disabled::before { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .aui-shader-button .sb-face { transition: transform .28s cubic-bezier(.22,1,.36,1); }
+  .aui-shader-button:enabled:active .sb-face, .aui-shader-button[data-held] .sb-face {
+    transition-duration: 95ms;
+    transform: scale(var(--sb-press));
+  }
+  /* Only the sculpted surface uses the spring driven by the canvas clock. */
+  .aui-shader-button[data-sculpted][data-painted] .sb-face {
+    transition: none;
+    transform: none;
+  }
+  .aui-shader-button svg { transition: transform .22s cubic-bezier(.22,1,.36,1); }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .aui-shader-button:enabled:hover svg { transform: translate(var(--sb-x),var(--sb-y)); }
+  .aui-shader-button[data-sculpted]:enabled:hover svg {
+    transition: transform .36s cubic-bezier(.18,1.45,.28,1);
+  }
+  .aui-shader-button[data-sculpted]:enabled[data-held] svg {
+    transform: translate(calc(var(--sb-x) * -.3),calc(var(--sb-y) * -.3));
+    transition: transform .12s cubic-bezier(.2,.84,.28,1);
+  }
+}
+@media (forced-colors:active) {
+  .aui-shader-button { border: 2px solid ButtonText; }
+  .aui-shader-button:focus-visible { outline-color: Highlight; }
+  .aui-shader-button::before, .aui-shader-button canvas, .aui-shader-button .sb-face::before, .aui-shader-button .sb-face::after { display:none; }
+  .aui-shader-button .sb-label { text-shadow:none; }
+}

@@ -1,0 +1,635 @@
+{
+  "id": "shader-button",
+  "version": "1.0.0",
+  "name": "Shader Button",
+  "tier": "free",
+  "category": "Buttons",
+  "description": "A halftone button with light that follows your pointer. Press and release to send a ripple through the dots.",
+  "keywords": [
+    "button",
+    "halftone",
+    "shader",
+    "press",
+    "ripple",
+    "glow"
+  ],
+  "settings": [
+    {
+      "key": "label",
+      "label": "Label",
+      "kind": "text",
+      "group": "Content",
+      "default": "Start a project",
+      "maxLength": 64
+    },
+    {
+      "key": "icon",
+      "label": "Icon",
+      "kind": "select",
+      "group": "Content",
+      "default": "arrow",
+      "options": [
+        {
+          "value": "arrow",
+          "label": "Arrow"
+        },
+        {
+          "value": "diagonal",
+          "label": "North east"
+        },
+        {
+          "value": "chevron",
+          "label": "Chevron"
+        },
+        {
+          "value": "plus",
+          "label": "Plus"
+        },
+        {
+          "value": "download",
+          "label": "Download"
+        },
+        {
+          "value": "play",
+          "label": "Play"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "key": "position",
+      "label": "Icon side",
+      "kind": "select",
+      "group": "Content",
+      "default": "right",
+      "options": [
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        }
+      ]
+    },
+    {
+      "key": "disabled",
+      "label": "Disabled",
+      "kind": "boolean",
+      "group": "Content",
+      "default": false
+    },
+    {
+      "key": "height",
+      "label": "Height (px)",
+      "kind": "number",
+      "group": "Shape",
+      "default": 80,
+      "min": 44,
+      "max": 124,
+      "step": 2
+    },
+    {
+      "key": "padding",
+      "label": "Side padding (px)",
+      "kind": "number",
+      "group": "Shape",
+      "default": 40,
+      "min": 10,
+      "max": 84,
+      "step": 1
+    },
+    {
+      "key": "radius",
+      "label": "Corner radius (px)",
+      "kind": "number",
+      "group": "Shape",
+      "default": 62,
+      "min": 0,
+      "max": 62,
+      "step": 1
+    },
+    {
+      "key": "gap",
+      "label": "Icon gap (px)",
+      "kind": "number",
+      "group": "Shape",
+      "default": 20,
+      "min": 4,
+      "max": 48,
+      "step": 1
+    },
+    {
+      "key": "iconSize",
+      "label": "Icon size (%)",
+      "kind": "number",
+      "group": "Shape",
+      "default": 110,
+      "min": 60,
+      "max": 160,
+      "step": 5
+    },
+    {
+      "key": "stroke",
+      "label": "Icon stroke",
+      "kind": "number",
+      "group": "Shape",
+      "default": 2,
+      "min": 1,
+      "max": 3,
+      "step": 0.1
+    },
+    {
+      "key": "font",
+      "label": "Typeface",
+      "kind": "select",
+      "group": "Typography",
+      "default": "geist",
+      "options": [
+        {
+          "value": "geist",
+          "label": "Geist"
+        },
+        {
+          "value": "system",
+          "label": "System UI"
+        },
+        {
+          "value": "mono",
+          "label": "Monospace"
+        },
+        {
+          "value": "serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "inherit",
+          "label": "Inherit"
+        }
+      ]
+    },
+    {
+      "key": "googleFont",
+      "label": "Google font",
+      "kind": "text",
+      "group": "Typography",
+      "default": "",
+      "maxLength": 70
+    },
+    {
+      "key": "size",
+      "label": "Type size (px)",
+      "kind": "number",
+      "group": "Typography",
+      "default": 26,
+      "min": 12,
+      "max": 44,
+      "step": 1
+    },
+    {
+      "key": "weight",
+      "label": "Weight",
+      "kind": "number",
+      "group": "Typography",
+      "default": 530,
+      "min": 300,
+      "max": 800,
+      "step": 10
+    },
+    {
+      "key": "tracking",
+      "label": "Tracking (‰)",
+      "kind": "number",
+      "group": "Typography",
+      "default": -27,
+      "min": -75,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "key": "followTheme",
+      "label": "Follow site",
+      "kind": "boolean",
+      "group": "Colour",
+      "default": true
+    },
+    {
+      "key": "ground",
+      "label": "Preview canvas",
+      "kind": "color",
+      "group": "Colour",
+      "default": "#070707"
+    },
+    {
+      "key": "base",
+      "label": "Surface",
+      "kind": "color",
+      "group": "Colour",
+      "default": "#1c100d"
+    },
+    {
+      "key": "ink",
+      "label": "Label",
+      "kind": "color",
+      "group": "Colour",
+      "default": "#fff9f4"
+    },
+    {
+      "key": "accent",
+      "label": "Light",
+      "kind": "color",
+      "group": "Colour",
+      "default": "#ff540e"
+    },
+    {
+      "key": "flare",
+      "label": "Highlight",
+      "kind": "color",
+      "group": "Colour",
+      "default": "#ffc18a"
+    },
+    {
+      "key": "mesh",
+      "label": "Pattern",
+      "kind": "select",
+      "group": "Halftone",
+      "default": "offset",
+      "options": [
+        {
+          "value": "offset",
+          "label": "Staggered"
+        },
+        {
+          "value": "grid",
+          "label": "Grid"
+        },
+        {
+          "value": "slant",
+          "label": "Diagonal"
+        },
+        {
+          "value": "none",
+          "label": "Smooth"
+        }
+      ]
+    },
+    {
+      "key": "pitch",
+      "label": "Spacing (px)",
+      "kind": "number",
+      "group": "Halftone",
+      "default": 4,
+      "min": 2.5,
+      "max": 9,
+      "step": 0.25
+    },
+    {
+      "key": "diameter",
+      "label": "Dot size (%)",
+      "kind": "number",
+      "group": "Halftone",
+      "default": 55,
+      "min": 15,
+      "max": 94,
+      "step": 1
+    },
+    {
+      "key": "contrast",
+      "label": "Texture (%)",
+      "kind": "number",
+      "group": "Halftone",
+      "default": 74,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "light",
+      "label": "Interior (%)",
+      "kind": "number",
+      "group": "Lighting",
+      "default": 83,
+      "min": 0,
+      "max": 130,
+      "step": 1
+    },
+    {
+      "key": "sculpted",
+      "label": "Sculpted finish",
+      "kind": "boolean",
+      "group": "Lighting",
+      "default": false
+    },
+    {
+      "key": "flow",
+      "label": "Light bands (%)",
+      "kind": "number",
+      "group": "Lighting",
+      "default": 73,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "edge",
+      "label": "Edge (%)",
+      "kind": "number",
+      "group": "Lighting",
+      "default": 86,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "bloom",
+      "label": "Outer glow (%)",
+      "kind": "number",
+      "group": "Lighting",
+      "default": 35,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "direction",
+      "label": "Light placement",
+      "kind": "select",
+      "group": "Lighting",
+      "default": "rise",
+      "options": [
+        {
+          "value": "rise",
+          "label": "Rising"
+        },
+        {
+          "value": "fall",
+          "label": "Falling"
+        },
+        {
+          "value": "side",
+          "label": "Ends"
+        },
+        {
+          "value": "bottom",
+          "label": "Below"
+        }
+      ]
+    },
+    {
+      "key": "animate",
+      "label": "Animate",
+      "kind": "boolean",
+      "group": "Breathing",
+      "default": true
+    },
+    {
+      "key": "breath",
+      "label": "Breathe at rest",
+      "kind": "boolean",
+      "group": "Breathing",
+      "default": true
+    },
+    {
+      "key": "period",
+      "label": "Cycle (s)",
+      "kind": "number",
+      "group": "Breathing",
+      "default": 5.2,
+      "min": 1.5,
+      "max": 12,
+      "step": 0.1
+    },
+    {
+      "key": "depth",
+      "label": "Variation (%)",
+      "kind": "number",
+      "group": "Breathing",
+      "default": 58,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "pointer",
+      "label": "Follow pointer",
+      "kind": "boolean",
+      "group": "Hover",
+      "default": true
+    },
+    {
+      "key": "power",
+      "label": "Intensity (%)",
+      "kind": "number",
+      "group": "Hover",
+      "default": 72,
+      "min": 0,
+      "max": 120,
+      "step": 1
+    },
+    {
+      "key": "reach",
+      "label": "Spread (%)",
+      "kind": "number",
+      "group": "Hover",
+      "default": 42,
+      "min": 10,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "response",
+      "label": "Follow time (ms)",
+      "kind": "number",
+      "group": "Hover",
+      "default": 105,
+      "min": 0,
+      "max": 320,
+      "step": 5
+    },
+    {
+      "key": "refraction",
+      "label": "Refraction (%)",
+      "kind": "number",
+      "group": "Hover",
+      "default": 64,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "wave",
+      "label": "Release wave",
+      "kind": "boolean",
+      "group": "Press",
+      "default": true
+    },
+    {
+      "key": "duration",
+      "label": "Duration (ms)",
+      "kind": "number",
+      "group": "Press",
+      "default": 760,
+      "min": 260,
+      "max": 1600,
+      "step": 10
+    },
+    {
+      "key": "pressure",
+      "label": "Ripple strength (%)",
+      "kind": "number",
+      "group": "Press",
+      "default": 72,
+      "min": 0,
+      "max": 120,
+      "step": 1
+    },
+    {
+      "key": "echo",
+      "label": "Echo (%)",
+      "kind": "number",
+      "group": "Press",
+      "default": 46,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "travel",
+      "label": "Press depth (%)",
+      "kind": "number",
+      "group": "Press",
+      "default": 3,
+      "min": 0,
+      "max": 7,
+      "step": 0.5
+    },
+    {
+      "key": "compression",
+      "label": "Compression (%)",
+      "kind": "number",
+      "group": "Press",
+      "default": 66,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "rebound",
+      "label": "Rebound (%)",
+      "kind": "number",
+      "group": "Press",
+      "default": 45,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "nudge",
+      "label": "Icon travel (px)",
+      "kind": "number",
+      "group": "Press",
+      "default": 4,
+      "min": 0,
+      "max": 12,
+      "step": 1
+    }
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "assets": [
+    {
+      "path": "assets/geist-latin.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/OFL-Geist.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "reducedMotion": "Static light and texture. Focus and activation remain available.",
+    "pauseOffscreen": true
+  },
+  "previews": [
+    {
+      "name": "Cinder",
+      "settings": {
+        "ground": "#070707",
+        "base": "#1c100d",
+        "ink": "#fff9f4",
+        "accent": "#ff540e",
+        "flare": "#ffc18a",
+        "mesh": "offset",
+        "direction": "rise",
+        "pitch": 4,
+        "diameter": 55,
+        "light": 83,
+        "bloom": 35
+      }
+    },
+    {
+      "name": "Glacier",
+      "settings": {
+        "ground": "#05090e",
+        "base": "#0c1b2e",
+        "ink": "#f7fcff",
+        "accent": "#3389ff",
+        "flare": "#b5faff",
+        "direction": "fall",
+        "pitch": 3.75,
+        "mesh": "grid",
+        "light": 90
+      }
+    },
+    {
+      "name": "Silver",
+      "settings": {
+        "ground": "#101010",
+        "base": "#181819",
+        "ink": "#ffffff",
+        "accent": "#a2a2aa",
+        "flare": "#ffffff",
+        "mesh": "slant",
+        "direction": "bottom",
+        "light": 62,
+        "diameter": 42,
+        "bloom": 14
+      }
+    },
+    {
+      "name": "Iris",
+      "settings": {
+        "ground": "#09070f",
+        "base": "#1b1030",
+        "ink": "#fffaff",
+        "accent": "#8041ff",
+        "flare": "#ffaedf",
+        "mesh": "offset",
+        "direction": "side",
+        "light": 98,
+        "diameter": 65,
+        "pitch": 4.5,
+        "bloom": 48
+      }
+    }
+  ]
+}

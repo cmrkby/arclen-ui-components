@@ -1,14 +1,16 @@
 {
   "id": "editorial-faq",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "tier": "free",
   "name": "Editorial FAQ",
   "category": "Accordions",
-  "description": "An accessible, responsive FAQ with original interruptible motion.",
+  "description": "A text-only FAQ with numbered or plain rows, smooth transitions and adjustable typography. Keep one answer open or compare several.",
   "keywords": [
     "faq",
     "accordion",
-    "questions"
+    "questions",
+    "bare",
+    "disclosure"
   ],
   "settings": [
     {
@@ -33,11 +35,11 @@
       "label": "Answers",
       "group": "Content",
       "default": [
-        "The same interaction can live in either format. In React, pass your questions and answers as props. For a plain HTML page, use the standalone markup, styles and small script together.",
-        "Start with your own questions and answers, then adjust the type, spacing, corner radius and colours. The layout should fit your content, whether an answer is one sentence or a few short paragraphs.",
-        "These FAQ previews use browser animation features and a small amount of JavaScript. There are no third-party animation dependencies, font requests or remote assets.",
-        "Yes. Tab moves between question buttons, and Enter or Space opens an answer. Focus stays on the question you chose. People who prefer reduced motion see the answer change without the animated travel.",
-        "Yes. The answer area follows its content rather than a fixed height. Keep each answer focused, put the useful information first, and test your longest answer on a small screen."
+        "Both work. Pass questions and answers as React props, or use the included HTML, stylesheet and script.",
+        "Start with a preset, then adjust the type, dividers and spacing. Your questions stay in place as you switch looks.",
+        "No. The browser handles the motion. You can change the timing or turn it off entirely.",
+        "Yes. Use Tab or the arrow keys to move between questions. Press Enter or Space to open an answer.",
+        "Each answer can hold up to 500 characters. You can add line breaks and adjust the reading width."
       ],
       "minItems": 1,
       "maxItems": 12,
@@ -67,9 +69,9 @@
     {
       "key": "maxWidth",
       "kind": "number",
-      "label": "Maximum width (0 uses style default)",
+      "label": "Maximum width (px)",
       "group": "Layout",
-      "default": 0,
+      "default": 712,
       "min": 0,
       "max": 1440,
       "step": 8,
@@ -78,12 +80,364 @@
     {
       "key": "motionScale",
       "kind": "number",
-      "label": "Motion duration",
+      "label": "Duration multiplier",
       "group": "Motion",
       "default": 1,
       "min": 0,
       "max": 2,
       "step": 0.1
+    },
+    {
+      "key": "heading",
+      "label": "Heading",
+      "kind": "text",
+      "group": "Content",
+      "default": "",
+      "maxLength": 100
+    },
+    {
+      "key": "multiple",
+      "label": "Allow multiple answers",
+      "kind": "boolean",
+      "group": "Content",
+      "default": false
+    },
+    {
+      "key": "indicator",
+      "label": "Indicator",
+      "kind": "select",
+      "group": "Layout",
+      "default": "cross",
+      "options": [
+        {
+          "value": "cross",
+          "label": "Plus to cross"
+        },
+        {
+          "value": "minus",
+          "label": "Plus to minus"
+        },
+        {
+          "value": "chevron",
+          "label": "Chevron"
+        }
+      ]
+    },
+    {
+      "key": "edges",
+      "label": "Outer dividers",
+      "kind": "boolean",
+      "group": "Layout",
+      "default": true
+    },
+    {
+      "key": "inset",
+      "label": "Side padding (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 0,
+      "min": 0,
+      "max": 96,
+      "step": 1
+    },
+    {
+      "key": "pad",
+      "label": "Vertical padding (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 0,
+      "min": 0,
+      "max": 120,
+      "step": 1
+    },
+    {
+      "key": "row",
+      "label": "Row padding (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 25,
+      "min": 12,
+      "max": 44,
+      "step": 1
+    },
+    {
+      "key": "gap",
+      "label": "Answer gap (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 12,
+      "min": 4,
+      "max": 36,
+      "step": 1
+    },
+    {
+      "key": "measure",
+      "label": "Answer width (ch)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 60,
+      "min": 28,
+      "max": 90,
+      "step": 1
+    },
+    {
+      "key": "symbol",
+      "label": "Icon size (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 20,
+      "min": 14,
+      "max": 30,
+      "step": 1
+    },
+    {
+      "key": "font",
+      "label": "Typeface",
+      "kind": "select",
+      "group": "Typography",
+      "default": "geist",
+      "options": [
+        {
+          "value": "geist",
+          "label": "Geist"
+        },
+        {
+          "value": "system",
+          "label": "System UI"
+        },
+        {
+          "value": "mono",
+          "label": "Monospace"
+        },
+        {
+          "value": "serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "inherit",
+          "label": "Inherit"
+        }
+      ]
+    },
+    {
+      "key": "followTheme",
+      "label": "Follow site",
+      "kind": "boolean",
+      "group": "Colour",
+      "default": true
+    },
+    {
+      "key": "size",
+      "label": "Heading (px)",
+      "kind": "number",
+      "group": "Typography",
+      "default": 40,
+      "min": 24,
+      "max": 72,
+      "step": 1
+    },
+    {
+      "key": "question",
+      "label": "Question (px)",
+      "kind": "number",
+      "group": "Typography",
+      "default": 18,
+      "min": 15,
+      "max": 32,
+      "step": 0.5
+    },
+    {
+      "key": "phoneSize",
+      "label": "Phone question (px)",
+      "kind": "number",
+      "group": "Typography",
+      "default": 16.5,
+      "min": 15,
+      "max": 25,
+      "step": 0.5
+    },
+    {
+      "key": "weight",
+      "label": "Question weight",
+      "kind": "number",
+      "group": "Typography",
+      "default": 500,
+      "min": 350,
+      "max": 750,
+      "step": 5
+    },
+    {
+      "key": "tracking",
+      "label": "Tracking (‰)",
+      "kind": "number",
+      "group": "Typography",
+      "default": -18,
+      "min": -55,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "key": "body",
+      "label": "Answer (px)",
+      "kind": "number",
+      "group": "Typography",
+      "default": 15,
+      "min": 13,
+      "max": 23,
+      "step": 0.5
+    },
+    {
+      "key": "leading",
+      "label": "Answer line height (%)",
+      "kind": "number",
+      "group": "Typography",
+      "default": 160,
+      "min": 125,
+      "max": 200,
+      "step": 5
+    },
+    {
+      "key": "ground",
+      "label": "Background",
+      "kind": "color",
+      "group": "Colour",
+      "default": "#0a0a0b"
+    },
+    {
+      "key": "ink",
+      "label": "Text",
+      "kind": "color",
+      "group": "Colour",
+      "default": "#f1f0ed"
+    },
+    {
+      "key": "accent",
+      "label": "Active icon",
+      "kind": "color",
+      "group": "Colour",
+      "default": "#f1f0ed"
+    },
+    {
+      "key": "muted",
+      "label": "Answer contrast (%)",
+      "kind": "number",
+      "group": "Colour",
+      "default": 66,
+      "min": 50,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "border",
+      "label": "Divider contrast (%)",
+      "kind": "number",
+      "group": "Colour",
+      "default": 14,
+      "min": 0,
+      "max": 50,
+      "step": 1
+    },
+    {
+      "key": "animate",
+      "label": "Animate transitions",
+      "kind": "boolean",
+      "group": "Motion",
+      "default": true
+    },
+    {
+      "key": "ease",
+      "label": "Easing",
+      "kind": "select",
+      "group": "Motion",
+      "default": "smooth",
+      "options": [
+        {
+          "value": "smooth",
+          "label": "Smooth"
+        },
+        {
+          "value": "swift",
+          "label": "Swift"
+        },
+        {
+          "value": "soft",
+          "label": "Soft"
+        }
+      ]
+    },
+    {
+      "key": "duration",
+      "label": "Answer time (ms)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 300,
+      "min": 100,
+      "max": 800,
+      "step": 10
+    },
+    {
+      "key": "close",
+      "label": "Collapse time (ms)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 220,
+      "min": 80,
+      "max": 640,
+      "step": 10
+    },
+    {
+      "key": "turn",
+      "label": "Icon time (ms)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 260,
+      "min": 80,
+      "max": 640,
+      "step": 10
+    },
+    {
+      "key": "lift",
+      "label": "Answer travel (px)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 4,
+      "min": 0,
+      "max": 16,
+      "step": 1
+    },
+    {
+      "key": "hover",
+      "label": "Hover indent (px)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 0,
+      "min": 0,
+      "max": 12,
+      "step": 1
+    },
+    {
+      "key": "numbered",
+      "kind": "boolean",
+      "label": "Show numbers",
+      "group": "Layout",
+      "default": false
+    },
+    {
+      "key": "inactive",
+      "kind": "number",
+      "label": "Closed question contrast (%)",
+      "group": "Colour",
+      "default": 100,
+      "min": 45,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "transparent",
+      "kind": "boolean",
+      "label": "Transparent background",
+      "group": "Colour",
+      "default": false
     }
   ],
   "targets": [
@@ -94,11 +448,21 @@
   "dependencies": {},
   "assets": [
     {
-      "path": "poster.webp",
-      "contentType": "image/webp",
+      "path": "assets/geist-latin.woff2",
+      "contentType": "font/woff2",
       "rights": {
-        "kind": "original",
-        "attribution": "Original Editorial FAQ rendering created for Arclen UI."
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/OFL-Geist.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
       }
     }
   ],
@@ -109,19 +473,119 @@
   },
   "previews": [
     {
-      "name": "Default",
-      "settings": {}
-    },
-    {
-      "name": "Light",
+      "name": "Bare",
       "settings": {
-        "theme": "light"
+        "maxWidth": 712,
+        "indicator": "cross",
+        "row": 25,
+        "gap": 12,
+        "measure": 60,
+        "symbol": 20,
+        "question": 18,
+        "body": 15,
+        "tracking": -18,
+        "phoneSize": 16.5,
+        "weight": 500,
+        "leading": 160,
+        "muted": 66,
+        "inactive": 100,
+        "border": 14,
+        "edges": true,
+        "numbered": false,
+        "hover": 0,
+        "transparent": false,
+        "theme": "dark",
+        "ground": "#0a0a0b",
+        "ink": "#f1f0ed",
+        "accent": "#f1f0ed",
+        "followTheme": true
       }
     },
     {
-      "name": "All closed",
+      "name": "Editorial",
       "settings": {
-        "initialOpen": -1
+        "maxWidth": 0,
+        "indicator": "minus",
+        "row": 24,
+        "gap": 10,
+        "measure": 64,
+        "symbol": 17,
+        "question": 18,
+        "body": 15,
+        "tracking": -16,
+        "phoneSize": 16.5,
+        "weight": 500,
+        "leading": 165,
+        "muted": 65,
+        "inactive": 72,
+        "border": 16,
+        "edges": true,
+        "numbered": true,
+        "hover": 3,
+        "transparent": true,
+        "theme": "dark",
+        "ground": "#0a0a0b",
+        "ink": "#f1f0ed",
+        "accent": "#f1f0ed",
+        "followTheme": true
+      }
+    },
+    {
+      "name": "Compact",
+      "settings": {
+        "maxWidth": 608,
+        "indicator": "chevron",
+        "row": 17,
+        "gap": 8,
+        "measure": 60,
+        "symbol": 17,
+        "question": 16,
+        "body": 14,
+        "tracking": -12,
+        "phoneSize": 15.5,
+        "weight": 520,
+        "leading": 160,
+        "muted": 66,
+        "inactive": 100,
+        "border": 14,
+        "edges": false,
+        "numbered": false,
+        "hover": 0,
+        "transparent": true,
+        "theme": "dark",
+        "ground": "#0a0a0b",
+        "ink": "#f1f0ed",
+        "accent": "#f1f0ed",
+        "followTheme": true
+      }
+    },
+    {
+      "name": "Linen",
+      "settings": {
+        "maxWidth": 752,
+        "indicator": "minus",
+        "row": 28,
+        "gap": 15,
+        "measure": 60,
+        "symbol": 20,
+        "question": 20,
+        "body": 16,
+        "tracking": -24,
+        "phoneSize": 16.5,
+        "weight": 480,
+        "leading": 160,
+        "muted": 66,
+        "inactive": 100,
+        "border": 14,
+        "edges": true,
+        "numbered": false,
+        "hover": 0,
+        "transparent": false,
+        "theme": "light",
+        "ground": "#f6f4ef",
+        "ink": "#24211f",
+        "accent": "#934521",
+        "followTheme": false
       }
     }
   ]

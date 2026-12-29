@@ -1,0 +1,1086 @@
+{
+  "id": "plasma",
+  "version": "1.0.0",
+  "name": "Plasma",
+  "tier": "free",
+  "category": "Backgrounds",
+  "description": "A translucent plume of light that curls around your content. Use it on its own, over a photo or with a breathing timer.",
+  "keywords": [
+    "plasma",
+    "light",
+    "shader",
+    "waves",
+    "background",
+    "breathing",
+    "transparent"
+  ],
+  "settings": [
+    {
+      "key": "ground",
+      "label": "Background",
+      "kind": "color",
+      "group": "Colour",
+      "default": "#070607"
+    },
+    {
+      "key": "color",
+      "label": "Plasma",
+      "kind": "color",
+      "group": "Colour",
+      "default": "#ff450c"
+    },
+    {
+      "key": "core",
+      "label": "Hot centre",
+      "kind": "color",
+      "group": "Colour",
+      "default": "#ffe1ae"
+    },
+    {
+      "key": "ink",
+      "label": "Text",
+      "kind": "color",
+      "group": "Colour",
+      "default": "#fff9f1"
+    },
+    {
+      "key": "single",
+      "label": "Single tint",
+      "kind": "boolean",
+      "group": "Colour",
+      "default": false
+    },
+    {
+      "key": "opacity",
+      "label": "Opacity (%)",
+      "kind": "number",
+      "group": "Colour",
+      "default": 96,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "exposure",
+      "label": "Brightness (%)",
+      "kind": "number",
+      "group": "Colour",
+      "default": 100,
+      "min": 10,
+      "max": 200,
+      "step": 1
+    },
+    {
+      "key": "glow",
+      "label": "Bloom (%)",
+      "kind": "number",
+      "group": "Colour",
+      "default": 62,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "heat",
+      "label": "Heat contrast (%)",
+      "kind": "number",
+      "group": "Colour",
+      "default": 98,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "grain",
+      "label": "Grain (%)",
+      "kind": "number",
+      "group": "Colour",
+      "default": 13,
+      "min": 0,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "key": "shade",
+      "label": "Protect text (%)",
+      "kind": "number",
+      "group": "Colour",
+      "default": 83,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "followTheme",
+      "label": "Follow site",
+      "kind": "boolean",
+      "group": "Colour",
+      "default": true
+    },
+    {
+      "key": "scale",
+      "label": "Scale (%)",
+      "kind": "number",
+      "group": "Form",
+      "default": 100,
+      "min": 45,
+      "max": 220,
+      "step": 1
+    },
+    {
+      "key": "x",
+      "label": "Horizontal (%)",
+      "kind": "number",
+      "group": "Form",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "y",
+      "label": "Vertical (%)",
+      "kind": "number",
+      "group": "Form",
+      "default": 73,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "angle",
+      "label": "Tilt (°)",
+      "kind": "number",
+      "group": "Form",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "step": 1
+    },
+    {
+      "key": "sweep",
+      "label": "Arc (%)",
+      "kind": "number",
+      "group": "Form",
+      "default": 75,
+      "min": -100,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "width",
+      "label": "Thickness (%)",
+      "kind": "number",
+      "group": "Form",
+      "default": 100,
+      "min": 20,
+      "max": 200,
+      "step": 1
+    },
+    {
+      "key": "swirl",
+      "label": "Curl (%)",
+      "kind": "number",
+      "group": "Form",
+      "default": 62,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "softness",
+      "label": "Softness (%)",
+      "kind": "number",
+      "group": "Form",
+      "default": 46,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "detail",
+      "label": "Texture (%)",
+      "kind": "number",
+      "group": "Form",
+      "default": 52,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "depth",
+      "label": "Layer depth (%)",
+      "kind": "number",
+      "group": "Form",
+      "default": 94,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "lace",
+      "label": "Fine strands (%)",
+      "kind": "number",
+      "group": "Form",
+      "default": 86,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "haze",
+      "label": "Mist (%)",
+      "kind": "number",
+      "group": "Form",
+      "default": 69,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "mirror",
+      "label": "Flip horizontally",
+      "kind": "boolean",
+      "group": "Form",
+      "default": false
+    },
+    {
+      "key": "fill",
+      "label": "Height",
+      "kind": "select",
+      "group": "Layout",
+      "default": "stretch",
+      "options": [
+        {
+          "value": "fixed",
+          "label": "Set height"
+        },
+        {
+          "value": "stretch",
+          "label": "Fill parent"
+        }
+      ]
+    },
+    {
+      "key": "height",
+      "label": "Height (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 640,
+      "min": 180,
+      "max": 1400,
+      "step": 10
+    },
+    {
+      "key": "phoneHeight",
+      "label": "Phone height (px)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 600,
+      "min": 200,
+      "max": 1200,
+      "step": 10
+    },
+    {
+      "key": "surface",
+      "label": "Backdrop",
+      "kind": "select",
+      "group": "Layout",
+      "default": "solid",
+      "options": [
+        {
+          "value": "solid",
+          "label": "Colour"
+        },
+        {
+          "value": "photo",
+          "label": "Photograph"
+        },
+        {
+          "value": "transparent",
+          "label": "Transparent"
+        }
+      ]
+    },
+    {
+      "key": "image",
+      "label": "Photograph",
+      "kind": "image",
+      "group": "Layout",
+      "default": "",
+      "maxLength": 2000000
+    },
+    {
+      "key": "alt",
+      "label": "Alternative text",
+      "kind": "text",
+      "group": "Layout",
+      "default": "",
+      "maxLength": 300
+    },
+    {
+      "key": "cropX",
+      "label": "Photo X (%)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "cropY",
+      "label": "Photo Y (%)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "veil",
+      "label": "Photo shade (%)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 55,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "mobile",
+      "label": "Custom phone framing",
+      "kind": "boolean",
+      "group": "Layout",
+      "default": true
+    },
+    {
+      "key": "phoneX",
+      "label": "Phone X (%)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "phoneY",
+      "label": "Phone Y (%)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 73,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "phoneScale",
+      "label": "Phone scale (%)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 100,
+      "min": 45,
+      "max": 220,
+      "step": 1
+    },
+    {
+      "key": "phoneCrop",
+      "label": "Phone photo X (%)",
+      "kind": "number",
+      "group": "Layout",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "mode",
+      "label": "Foreground",
+      "kind": "select",
+      "group": "Content",
+      "default": "breath",
+      "options": [
+        {
+          "value": "breath",
+          "label": "Breathing timer"
+        },
+        {
+          "value": "hero",
+          "label": "Heading and links"
+        },
+        {
+          "value": "none",
+          "label": "Effect only"
+        }
+      ]
+    },
+    {
+      "key": "heading",
+      "label": "Heading",
+      "kind": "text",
+      "group": "Content",
+      "default": "A moment to breathe.",
+      "maxLength": 130
+    },
+    {
+      "key": "intro",
+      "label": "Description",
+      "kind": "text",
+      "group": "Content",
+      "default": "",
+      "maxLength": 320
+    },
+    {
+      "key": "mark",
+      "label": "Show symbol",
+      "kind": "boolean",
+      "group": "Content",
+      "default": true
+    },
+    {
+      "key": "markSize",
+      "label": "Symbol (px)",
+      "kind": "number",
+      "group": "Content",
+      "default": 46,
+      "min": 18,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "align",
+      "label": "Alignment",
+      "kind": "select",
+      "group": "Content",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Centre"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "key": "anchor",
+      "label": "Text position (%)",
+      "kind": "number",
+      "group": "Content",
+      "default": 47,
+      "min": 20,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "key": "measure",
+      "label": "Text width (px)",
+      "kind": "number",
+      "group": "Content",
+      "default": 870,
+      "min": 260,
+      "max": 1300,
+      "step": 10
+    },
+    {
+      "key": "spacing",
+      "label": "Spacing (px)",
+      "kind": "number",
+      "group": "Content",
+      "default": 27,
+      "min": 8,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "key": "action",
+      "label": "Primary label",
+      "kind": "text",
+      "group": "Content",
+      "default": "Get started",
+      "maxLength": 56
+    },
+    {
+      "key": "href",
+      "label": "Primary link",
+      "kind": "text",
+      "group": "Content",
+      "default": "#start",
+      "maxLength": 500
+    },
+    {
+      "key": "second",
+      "label": "Secondary label",
+      "kind": "text",
+      "group": "Content",
+      "default": "Learn more",
+      "maxLength": 56
+    },
+    {
+      "key": "secondHref",
+      "label": "Secondary link",
+      "kind": "text",
+      "group": "Content",
+      "default": "#more",
+      "maxLength": 500
+    },
+    {
+      "key": "radius",
+      "label": "Button radius (px)",
+      "kind": "number",
+      "group": "Content",
+      "default": 32,
+      "min": 0,
+      "max": 32,
+      "step": 1
+    },
+    {
+      "key": "minutes",
+      "label": "Starting length",
+      "kind": "select",
+      "group": "Session",
+      "default": "1",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 minute"
+        },
+        {
+          "value": "2",
+          "label": "2 minutes"
+        },
+        {
+          "value": "3",
+          "label": "3 minutes"
+        },
+        {
+          "value": "5",
+          "label": "5 minutes"
+        },
+        {
+          "value": "10",
+          "label": "10 minutes"
+        }
+      ]
+    },
+    {
+      "key": "begin",
+      "label": "Start label",
+      "kind": "text",
+      "group": "Session",
+      "default": "Begin",
+      "maxLength": 36
+    },
+    {
+      "key": "inhale",
+      "label": "Inhale cue",
+      "kind": "text",
+      "group": "Session",
+      "default": "Breathe in.",
+      "maxLength": 80
+    },
+    {
+      "key": "exhale",
+      "label": "Exhale cue",
+      "kind": "text",
+      "group": "Session",
+      "default": "Breathe out.",
+      "maxLength": 80
+    },
+    {
+      "key": "end",
+      "label": "End label",
+      "kind": "text",
+      "group": "Session",
+      "default": "Finish",
+      "maxLength": 36
+    },
+    {
+      "key": "inTime",
+      "label": "Inhale (sec)",
+      "kind": "number",
+      "group": "Session",
+      "default": 4,
+      "min": 2,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "key": "outTime",
+      "label": "Exhale (sec)",
+      "kind": "number",
+      "group": "Session",
+      "default": 6,
+      "min": 2,
+      "max": 12,
+      "step": 1
+    },
+    {
+      "key": "swell",
+      "label": "Light response (%)",
+      "kind": "number",
+      "group": "Session",
+      "default": 56,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "font",
+      "label": "Typeface",
+      "kind": "select",
+      "group": "Typography",
+      "default": "geist",
+      "options": [
+        {
+          "value": "geist",
+          "label": "Geist"
+        },
+        {
+          "value": "system",
+          "label": "System UI"
+        },
+        {
+          "value": "mono",
+          "label": "Monospace"
+        },
+        {
+          "value": "serif",
+          "label": "Georgia"
+        },
+        {
+          "value": "inherit",
+          "label": "Inherit"
+        }
+      ]
+    },
+    {
+      "key": "googleFont",
+      "label": "Google font",
+      "kind": "text",
+      "group": "Typography",
+      "default": "",
+      "maxLength": 70
+    },
+    {
+      "key": "size",
+      "label": "Heading (px)",
+      "kind": "number",
+      "group": "Typography",
+      "default": 77,
+      "min": 24,
+      "max": 140,
+      "step": 1
+    },
+    {
+      "key": "phoneSize",
+      "label": "Phone heading (px)",
+      "kind": "number",
+      "group": "Typography",
+      "default": 48,
+      "min": 22,
+      "max": 84,
+      "step": 1
+    },
+    {
+      "key": "weight",
+      "label": "Weight",
+      "kind": "number",
+      "group": "Typography",
+      "default": 465,
+      "min": 300,
+      "max": 720,
+      "step": 5
+    },
+    {
+      "key": "tracking",
+      "label": "Tracking (‰)",
+      "kind": "number",
+      "group": "Typography",
+      "default": -57,
+      "min": -85,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "key": "body",
+      "label": "Description (px)",
+      "kind": "number",
+      "group": "Typography",
+      "default": 18,
+      "min": 14,
+      "max": 26,
+      "step": 1
+    },
+    {
+      "key": "animate",
+      "label": "Animate flow",
+      "kind": "boolean",
+      "group": "Motion",
+      "default": true
+    },
+    {
+      "key": "direction",
+      "label": "Direction",
+      "kind": "select",
+      "group": "Motion",
+      "default": "forward",
+      "options": [
+        {
+          "value": "forward",
+          "label": "Forward"
+        },
+        {
+          "value": "reverse",
+          "label": "Reverse"
+        },
+        {
+          "value": "alternate",
+          "label": "Back and forth"
+        }
+      ]
+    },
+    {
+      "key": "speed",
+      "label": "Speed (%)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 85,
+      "min": 0,
+      "max": 300,
+      "step": 5
+    },
+    {
+      "key": "phase",
+      "label": "Starting phase",
+      "kind": "number",
+      "group": "Motion",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "period",
+      "label": "Turn every (sec)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 10,
+      "min": 3,
+      "max": 30,
+      "step": 1
+    },
+    {
+      "key": "interactive",
+      "label": "Pointer response",
+      "kind": "boolean",
+      "group": "Motion",
+      "default": true
+    },
+    {
+      "key": "touch",
+      "label": "Touch response",
+      "kind": "boolean",
+      "group": "Motion",
+      "default": true
+    },
+    {
+      "key": "reach",
+      "label": "Radius (%)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 44,
+      "min": 10,
+      "max": 90,
+      "step": 1
+    },
+    {
+      "key": "strength",
+      "label": "Pull (%)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 71,
+      "min": -100,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "parallax",
+      "label": "Parallax (%)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 52,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "wake",
+      "label": "Wake (%)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 76,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "trail",
+      "label": "Trail length (ms)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 260,
+      "min": 60,
+      "max": 640,
+      "step": 20
+    },
+    {
+      "key": "ignite",
+      "label": "Cursor glow (%)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 68,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "press",
+      "label": "Press swell (%)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 83,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "response",
+      "label": "Follow (ms)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 110,
+      "min": 40,
+      "max": 600,
+      "step": 10
+    },
+    {
+      "key": "release",
+      "label": "Settle (ms)",
+      "kind": "number",
+      "group": "Motion",
+      "default": 540,
+      "min": 100,
+      "max": 1600,
+      "step": 20
+    },
+    {
+      "key": "fps",
+      "label": "Flow frame limit",
+      "kind": "number",
+      "group": "Rendering",
+      "default": 30,
+      "min": 10,
+      "max": 60,
+      "step": 5
+    },
+    {
+      "key": "activeFps",
+      "label": "Input frame limit",
+      "kind": "number",
+      "group": "Rendering",
+      "default": 60,
+      "min": 10,
+      "max": 60,
+      "step": 5
+    },
+    {
+      "key": "resolution",
+      "label": "Resolution (%)",
+      "kind": "number",
+      "group": "Rendering",
+      "default": 80,
+      "min": 30,
+      "max": 120,
+      "step": 5
+    },
+    {
+      "key": "dpr",
+      "label": "Pixel ratio cap",
+      "kind": "number",
+      "group": "Rendering",
+      "default": 1.5,
+      "min": 1,
+      "max": 3,
+      "step": 0.25
+    },
+    {
+      "key": "adaptive",
+      "label": "Adapt to slow frames",
+      "kind": "boolean",
+      "group": "Rendering",
+      "default": true
+    }
+  ],
+  "targets": [
+    "react",
+    "html",
+    "vanilla"
+  ],
+  "dependencies": {},
+  "assets": [
+    {
+      "path": "assets/geist-latin.woff2",
+      "contentType": "font/woff2",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    {
+      "path": "assets/OFL-Geist.txt",
+      "contentType": "text/plain",
+      "rights": {
+        "kind": "licensed",
+        "attribution": "The Geist Project Authors",
+        "license": "SIL Open Font License 1.1"
+      }
+    }
+  ],
+  "poster": "poster.webp",
+  "motion": {
+    "pauseOffscreen": true,
+    "reducedMotion": "A still plume. The optional timer changes cues without animation."
+  },
+  "previews": [
+    {
+      "name": "Solstice",
+      "settings": {
+        "ground": "#070607",
+        "color": "#ff450c",
+        "core": "#ffe1ae",
+        "ink": "#fff9f1",
+        "angle": 0,
+        "phase": 0,
+        "y": 73,
+        "swirl": 62,
+        "detail": 52,
+        "softness": 46,
+        "sweep": 75,
+        "depth": 94,
+        "lace": 86,
+        "haze": 69,
+        "heat": 98
+      }
+    },
+    {
+      "name": "Solstice Soft",
+      "settings": {
+        "ground": "#070607",
+        "color": "#ff450c",
+        "core": "#ffe1ae",
+        "ink": "#fff9f1",
+        "angle": 0,
+        "phase": 0,
+        "y": 73,
+        "swirl": 62,
+        "detail": 52,
+        "softness": 46,
+        "sweep": 75,
+        "depth": 0,
+        "lace": 0,
+        "haze": 0,
+        "heat": 0
+      }
+    },
+    {
+      "name": "Boreal",
+      "settings": {
+        "ground": "#031011",
+        "color": "#29cba9",
+        "core": "#c1ffed",
+        "ink": "#effffa",
+        "angle": 18,
+        "phase": 64,
+        "y": 38,
+        "swirl": 76,
+        "detail": 55,
+        "softness": 74,
+        "sweep": 46,
+        "depth": 77,
+        "lace": 53,
+        "haze": 86,
+        "heat": 66
+      }
+    },
+    {
+      "name": "Iris",
+      "settings": {
+        "ground": "#080714",
+        "color": "#7661ed",
+        "core": "#f6d5ff",
+        "ink": "#fffaff",
+        "angle": -33,
+        "phase": 28,
+        "y": 48,
+        "swirl": 48,
+        "detail": 67,
+        "softness": 64,
+        "sweep": 82,
+        "depth": 80,
+        "lace": 70,
+        "haze": 53,
+        "heat": 55
+      }
+    },
+    {
+      "name": "Pearl",
+      "settings": {
+        "ground": "#0b0c0f",
+        "color": "#9cacc4",
+        "core": "#fffef9",
+        "ink": "#fbfcff",
+        "angle": 8,
+        "phase": 37,
+        "y": 64,
+        "swirl": 35,
+        "detail": 24,
+        "softness": 46,
+        "sweep": 48,
+        "depth": 63,
+        "lace": 32,
+        "haze": 78,
+        "heat": 38
+      }
+    },
+    {
+      "name": "Silt",
+      "settings": {
+        "ground": "#f9f6f0",
+        "color": "#e55e30",
+        "core": "#6c1908",
+        "ink": "#241510",
+        "angle": -10,
+        "phase": 12,
+        "y": 65,
+        "swirl": 66,
+        "detail": 45,
+        "softness": 38,
+        "sweep": 60,
+        "depth": 69,
+        "lace": 65,
+        "haze": 48,
+        "heat": 19
+      }
+    }
+  ]
+}
