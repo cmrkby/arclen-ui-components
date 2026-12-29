@@ -20,21 +20,25 @@ function icon(key:string){
 // Separate facets let the support illustration pick up any palette. No SVG
 // identifiers, external assets or gradient definitions shared between instances.
 const plane=`<svg class="fs-plane" aria-hidden="true" viewBox="0 0 280 105" fill="none" preserveAspectRatio="xMidYMid slice">
- <path class="fs-trail" d="M-9 80C32 46 84 112 113 67S81 43 98 69Q116 100 186 53" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 6"/>
- <g class="fs-flight" stroke-width=".7" stroke-linejoin="round" stroke="currentColor">
-  <path fill="color-mix(in srgb,currentColor 66%,black)" d="M170 51 184 79 243 17Z"/>
-  <path fill="color-mix(in srgb,currentColor 46%,black)" d="m184 79 21-14-17-9Z"/>
-  <path fill="color-mix(in srgb,currentColor 45%,white)" d="m135 36 108-19-73 34Z"/>
-  <path fill="color-mix(in srgb,currentColor 76%,white)" d="m135 36 108-19-82 30Z"/>
-  <path fill="currentColor" d="m243 17-55 39 32 30Z"/>
-  <path fill="color-mix(in srgb,currentColor 78%,white)" d="m243 17-55 39 14 13Z"/>
-  <path d="m170 51 73-34-55 39" stroke="#fff" opacity=".5"/>
+ <path class="fs-trail" d="M-4 88C28 66 66 98 91 78C113 61 97 36 84 49C63 70 108 106 166 58" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-dasharray="3 5"/>
+ <circle cx="39" cy="81" r="5.5" stroke="currentColor" opacity=".32"/>
+ <circle cx="39" cy="81" r="2" fill="currentColor"/>
+ <g class="fs-flight" stroke-linejoin="round">
+  <path fill="color-mix(in srgb,currentColor 54%,black)" d="M168 53 182 86 244 15Z"/>
+  <path fill="color-mix(in srgb,currentColor 30%,black)" d="M182 86 210 68 187 58Z"/>
+  <path fill="color-mix(in srgb,currentColor 66%,white)" d="M119 36 244 15 168 54Z"/>
+  <path fill="color-mix(in srgb,currentColor 38%,white)" d="M119 36 244 15 153 48Z"/>
+  <path fill="color-mix(in srgb,currentColor 79%,white)" d="M244 15 187 58 222 90Z"/>
+  <path fill="currentColor" d="M244 15 205 74 222 90Z"/>
+  <path fill="color-mix(in srgb,currentColor 82%,black)" d="M244 15 187 58 182 86Z"/>
+  <path stroke="white" stroke-width="1.1" opacity=".68" d="M119 36 244 15 168 54M222 90 187 58 244 15"/>
+  <path stroke="currentColor" stroke-width=".8" d="M168 54 182 86 187 58"/>
  </g>
 </svg>`;
 export function style(s:Settings){
  const family=s.googleFont?"'"+s.googleFont+"',FaqGeist,sans-serif":{geist:'FaqGeist,sans-serif',mono:'ui-monospace,monospace',system:'system-ui,sans-serif',serif:'Georgia,serif',inherit:'inherit'}[s.font];
  const {ink,tile,ground,accent,weight}=s;
- const vars={ink,tile,ground,accent,weight,family,track:s.tracking/1000+'em',muted:s.muted+'%',line:s.border+'%',tint:s.tint+'%',power:s.light/100,time:s.duration+'ms',
+ const vars={ink,tile,ground,accent,weight,family,track:s.tracking/1000+'em',muted:s.muted+'%',line:s.border+'%',wash:s.wash+'%',tint:s.tint+'%',power:s.light/100,time:s.duration+'ms',
   ...Object.fromEntries((['width','inset','sidebar','gutter','space','row','radius','gap','pad','size','phoneSize','body','question','reach'] as const).map(k=>[k,s[k]+'px']))};
  return Object.entries(vars).map(([k,v])=>'--fs-'+k+':'+v).join(';');
 }

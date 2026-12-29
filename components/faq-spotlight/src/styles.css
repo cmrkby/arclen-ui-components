@@ -4,7 +4,9 @@
  font-family:var(--fs-family);font-size:var(--fs-body);line-height:1.5;-webkit-font-smoothing:antialiased;
  --fs-dim:color-mix(in srgb,var(--fs-ink) var(--fs-muted),var(--fs-tile));
  --fs-edge:color-mix(in srgb,var(--fs-ink) var(--fs-line),transparent);
- --fs-chrome:color-mix(in srgb,var(--fs-tile) 92%,var(--fs-ink));
+ --fs-chrome:color-mix(in srgb,var(--fs-tile) 95%,var(--fs-ink));
+ --fs-glow:color-mix(in srgb,var(--fs-accent) var(--fs-wash),transparent);
+ --fs-rim:color-mix(in srgb,var(--fs-accent) calc(var(--fs-wash)*2),var(--fs-edge));
  --fs-light:color-mix(in srgb,var(--fs-accent) var(--fs-tint),var(--fs-ink));
  --fs-ease:cubic-bezier(.22,.86,.25,1);isolation:isolate;text-align:left;overflow-wrap:anywhere;
 }
@@ -30,7 +32,13 @@
 .aui-faq-spotlight .fs-search{
  display:flex;align-items:center;gap:10px;border-radius:99px;padding:0 8px 0 17px;flex:none;
  width:clamp(218px,22cqw,268px);height:48px;color:var(--fs-dim);
- background:color-mix(in srgb,var(--fs-tile) 72%,var(--fs-ground));box-shadow:inset 0 0 0 1px var(--fs-edge)
+ background:color-mix(in srgb,var(--fs-tile) 72%,var(--fs-ground));box-shadow:inset 0 0 0 1px var(--fs-edge),inset 0 2px 5px #00000009
+}
+.aui-faq-spotlight .fs-search:focus-within{outline-color:var(--fs-accent);outline-width:2px}
+.aui-faq-spotlight .fs-search:focus-within>svg{color:var(--fs-accent)}
+.aui-faq-spotlight mark{
+ color:inherit;background:color-mix(in srgb,var(--fs-accent) 23%,transparent);
+ border-radius:.22em;box-shadow:0 1px 0 color-mix(in srgb,var(--fs-accent) 62%,transparent)
 }
 .aui-faq-spotlight svg:not(.fs-plane){flex-shrink:0}
 .aui-faq-spotlight input{min-width:0;width:100%;height:100%;font-size:15px;letter-spacing:-.018em;outline:none;color:var(--fs-ink);appearance:none}
@@ -49,11 +57,14 @@
 }
 .aui-faq-spotlight .fs-tab span{min-width:0}
 .aui-faq-spotlight .fs-tab small{margin-left:auto;font-size:13px;color:var(--fs-dim);font-variant-numeric:tabular-nums}
-.aui-faq-spotlight .fs-tab[aria-pressed=true]{background:var(--fs-tile);color:var(--fs-ink);box-shadow:inset 0 0 0 1px var(--fs-edge)}
+.aui-faq-spotlight .fs-tab[aria-pressed=true]{
+ background:linear-gradient(110deg,var(--fs-glow),transparent 80%),var(--fs-tile);
+ color:var(--fs-ink);box-shadow:inset 0 0 0 1px var(--fs-rim)
+}
 .aui-faq-spotlight .fs-tab[aria-pressed=true] svg{color:var(--fs-accent)}
 .aui-faq-spotlight .fs-answers{grid-area:answers;min-width:0}
 .aui-faq-spotlight .fs-group{display:flex;flex-direction:column;gap:var(--fs-gap)}
-.aui-faq-spotlight .fs-group+.fs-group:not([hidden]) h3{margin-top:22px}
+.aui-faq-spotlight .fs-group:not([hidden])~.fs-group:not([hidden]) h3{margin-top:22px}
 .aui-faq-spotlight[data-live]:not([data-filter]) .fs-group h3,.aui-faq-spotlight .fs-status:empty{display:none}
 .aui-faq-spotlight .fs-status,.aui-faq-spotlight .fs-group h3{display:block;font-size:14px;font-weight:500;color:var(--fs-dim);margin-bottom:6px}
 .aui-faq-spotlight .fs-status{margin-bottom:18px}
@@ -73,8 +84,9 @@
  .aui-faq-spotlight :is(.fs-tab,.fs-box)[data-lit]::before{opacity:var(--fs-power);transition:opacity .16s ease}
 }
 .aui-faq-spotlight details[open]:not([data-closing]){
- box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fs-ink) calc(var(--fs-line) + 6%),transparent);
- background-color:color-mix(in srgb,var(--fs-tile) 98%,var(--fs-ink))
+ box-shadow:inset 0 0 0 1px var(--fs-rim),inset 0 2px 0 #ffffff04;
+ background-color:color-mix(in srgb,var(--fs-tile) 99%,var(--fs-ink));
+ background-image:radial-gradient(75% 145% at 100% 0%,var(--fs-glow),transparent 92%)
 }
 .aui-faq-spotlight summary{
  display:flex;justify-content:space-between;align-items:center;gap:18px;list-style:none;min-height:48px;
@@ -85,11 +97,13 @@
 .aui-faq-spotlight summary span:first-child{min-width:0}
 .aui-faq-spotlight .fs-icon{
  display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;
+ box-shadow:inset 0 0 0 1px var(--fs-edge),0 1px 2px #00000009;
  color:var(--fs-ink);background:var(--fs-chrome);transition:background-color .18s ease,transform .17s ease,color .18s ease
 }
 .aui-faq-spotlight .fs-icon svg,.aui-faq-spotlight .fs-stem{transition:transform .26s var(--fs-ease);transform-origin:center}
 .aui-faq-spotlight details[open]:not([data-closing]) .fs-icon{
- color:var(--fs-accent);background:color-mix(in srgb,var(--fs-accent) 13%,var(--fs-tile))
+ box-shadow:inset 0 0 0 1px var(--fs-rim);
+ color:var(--fs-accent);background:color-mix(in srgb,var(--fs-accent) 10%,var(--fs-tile))
 }
 .aui-faq-spotlight details[open]:not([data-closing]) .fs-stem{transform:rotate(90deg)}
 .aui-faq-spotlight[data-indicator=chevron] details[open]:not([data-closing]) .fs-icon svg{transform:rotate(180deg)}
@@ -108,7 +122,13 @@
 .aui-faq-spotlight[data-surface=lines] :is(summary,.fs-fold p){padding-left:0;padding-right:6px}
 .aui-faq-spotlight aside.fs-box{
  grid-area:support;overflow:hidden;align-self:start;
- background-image:radial-gradient(90% 85% at 84% 3%,color-mix(in srgb,var(--fs-accent) 12%,transparent),transparent)
+ background-image:radial-gradient(100% 84% at 84% 0%,color-mix(in srgb,var(--fs-accent) calc(var(--fs-wash)*2.8),transparent),transparent 90%);
+ box-shadow:inset 0 0 0 1px var(--fs-rim)
+}
+.aui-faq-spotlight aside:has(.fs-plane)::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(circle at 50% 50%,var(--fs-accent) .8px,transparent 1px) 0 0/13px 13px;
+ opacity:.26;mask-image:linear-gradient(168deg,black,transparent 62%)
 }
 .aui-faq-spotlight aside>div{padding:24px}
 .aui-faq-spotlight aside h3{font-size:21px;font-weight:510;line-height:1.25;letter-spacing:-.035em}
@@ -119,13 +139,13 @@
 }
 .aui-faq-spotlight aside a svg{width:16px;height:16px;transition:transform .22s var(--fs-ease)}
 .aui-faq-spotlight .fs-plane{display:block;width:100%;height:auto;color:var(--fs-accent);margin-bottom:-15px}
-.aui-faq-spotlight .fs-trail{opacity:.58}
-.aui-faq-spotlight .fs-flight{transition:transform .38s var(--fs-ease);transform-origin:68% 50%}
+.aui-faq-spotlight .fs-trail{opacity:.76}
+.aui-faq-spotlight .fs-flight{filter:drop-shadow(0 7px 7px #0002);transition:transform .38s var(--fs-ease);transform-origin:68% 50%}
 @media(hover:hover) and (pointer:fine){
  .aui-faq-spotlight .fs-tab:hover,.aui-faq-spotlight aside a:hover{color:var(--fs-ink)}
  .aui-faq-spotlight .fs-tab[aria-pressed=false]:hover{background:color-mix(in srgb,var(--fs-tile) 60%,transparent)}
  .aui-faq-spotlight summary:hover .fs-icon{background:color-mix(in srgb,var(--fs-ink) 15%,var(--fs-tile))}
- .aui-faq-spotlight aside:has(a:hover) .fs-flight{transform:translate(6px,-4px) rotate(-4deg)}
+ .aui-faq-spotlight aside:has(a:is(:hover,:focus-visible)) .fs-flight{transform:translate(6px,-4px) rotate(-4deg)}
  .aui-faq-spotlight aside a:hover svg{transform:translate(2px,-2px)}
 }
 .aui-faq-spotlight summary:active .fs-icon{transform:scale(.9)}

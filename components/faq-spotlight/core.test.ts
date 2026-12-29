@@ -12,7 +12,8 @@ function fixture(input:unknown={}){
  const rows=Array.from(host.querySelectorAll('details'));
  const search=host.querySelector('input')!;
  function filter(value:string){
-  search.value=value;search.dispatchEvent(new Event('input',{bubbles:true}));
+  const input=host.querySelector('input')!;
+  input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));
  }
  const press=(n:number)=>rows[n].querySelector('summary')!.click();
  return {host,api,tabs,rows,search,filter,press,close(){api.destroy();host.remove()}};
@@ -77,4 +78,35 @@ it('keeps each instance independent and cancels work on destroy',()=>{
  assert.equal(f.host.querySelector('h2')!.textContent,defaults.heading);
  assert.equal(f.host.querySelectorAll('details[hidden]').length,0);
  assert.ok(g.host.querySelector('[data-live]'));f.close();g.close();
+});
+it('marks folded matches without changing original punctuation, accents or markup',()=>{
+ const q='Café or cafe\u0301?',a='Use <script> & [a+b] in a note.';
+ const f=fixture({topics:[JSON.stringify({id:'x',icon:'book',label:'Library',items:[{id:'one',q,a}]})]});
+ f.filter('cafe CAF [a+b] library');
+ const marks=()=>Array.from(f.host.querySelectorAll('mark'),node=>node.textContent);
+ assert.deepEqual(marks(),['Library','Café','cafe\u0301','[a+b]']);
+ f.filter('<script>');
+ assert.deepEqual(marks(),['<script>']);
+ assert.ok(!f.host.querySelector('script'));
+ f.api.update({highlight:false});
+ assert.deepEqual(marks(),[]);
+ assert.equal(f.rows[0].hidden,false);
+ f.api.update({highlight:true});
+ assert.deepEqual(marks(),['<script>']);
+ f.api.destroy();
+ assert.ok(!f.host.querySelector('mark'));
+ assert.equal(f.host.querySelector('summary')!.textContent,q);
+ assert.equal(f.host.querySelector('.fs-fold p')!.textContent,a);
+ f.close();
+});
+it('refreshes the search index and highlights after a topic edit',()=>{
+ const f=fixture();
+ f.filter('quartz');
+ assert.ok(f.rows.every(row=>row.hidden));
+ const topics=[JSON.stringify({id:'start',icon:'audio',label:'Sound',items:[{id:'x',q:'What is quartz?',a:'A mineral.'}]})];
+ f.api.update({topics,start:1});
+ assert.equal(f.host.querySelector('details:not([hidden]) mark')?.textContent,'quartz');
+ f.filter('');
+ assert.ok(!f.host.querySelector('mark'));
+ f.close();
 });

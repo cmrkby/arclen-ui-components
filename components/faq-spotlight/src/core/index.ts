@@ -1,10 +1,10 @@
+import {indexGroup,searchTerms} from './search';
 import {resolveSettings,unpack} from './settings';
 import {markup,render,style} from './view';
 export {defaults,resolveSettings,type Settings} from './settings';
 export {render};
 
 const easing='cubic-bezier(.22,.86,.25,1)';
-const normalize=(s:string)=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
 export function mount(host:HTMLElement,input:unknown={}){
  let s=resolveSettings(input);
  const doc=host.ownerDocument,win=doc.defaultView!;
@@ -43,22 +43,26 @@ export function mount(host:HTMLElement,input:unknown={}){
   folds.set(el,anim);
   anim.onfinish=()=>{if(folds.get(el)===anim)finish(el)};
  }
+ let groups=all('.fs-group').map(indexGroup);
+ let boxes:HTMLElement[]=[];
  function apply(switching=false){
   settle();clearLight();
-  const filter=normalize(query),terms=filter.split(/\s+/);
+  const terms=searchTerms(query),filter=terms.length>0;
+  const highlights=s.highlight?terms:[];
   const keys=all<HTMLButtonElement>('.fs-tab');
   keys.forEach(tab=>tab.setAttribute('aria-pressed',String(!filter&&tab.dataset.key===active)));
   const clear=root.querySelector<HTMLButtonElement>('.fs-search button');
   if(clear)clear.hidden=!query;
-  root.toggleAttribute('data-filter',!!filter);
+  root.toggleAttribute('data-filter',filter);
   let count=0;
-  all('.fs-group').forEach((group,i)=>{
+  groups.forEach(({group,title,rows})=>{
    const use=group.dataset.group===active;
    let n=0;
-   for(const [j,row] of Array.from(group.querySelectorAll('details')).entries()){
-    const item=topics[i].items[j];
-    const match=filter?terms.every(term=>normalize(item.q+' '+item.a+' '+topics[i].label).includes(term)):use;
-    row.hidden=!match;
+   for(const {row,key,paint} of rows){
+    const match=filter?terms.every(term=>key.includes(term)):use;
+    const hidden=!match;
+    if(row.hidden!==hidden)row.hidden=hidden;
+    paint(match?highlights:[]);
     if(!match)continue;
     if(switching&&canMove()&&s.animate&&row.animate){
      const anim=row.animate([{opacity:.25,transform:'translateY('+s.lift+'px)'},{opacity:1,transform:'none'}],
@@ -67,8 +71,10 @@ export function mount(host:HTMLElement,input:unknown={}){
     }
     n++;
    }
+   title.paint(n?highlights:[]);
    group.hidden=!n;count+=n;
   });
+  boxes=all('.fs-group:not([hidden]) details:not([hidden]),aside,.fs-tab[aria-pressed=true]');
   root.querySelector('.fs-status')!.textContent=filter?(count?count+' '+(count===1?'result':'results'):s.empty):'';
  }
  function pick(key:string){
@@ -124,13 +130,13 @@ export function mount(host:HTMLElement,input:unknown={}){
  function shine(){
   frame=0;
   const next=new Set<HTMLElement>();
-  const boxes=all('.fs-group:not([hidden]) details:not([hidden]),aside,.fs-tab[aria-pressed=true]');
   const rects=boxes.map(el=>el.getBoundingClientRect());
   boxes.forEach((node,i)=>{
    const r=rects[i],x=px-r.left,y=py-r.top;
    if(x < -s.reach||x>r.width+s.reach||y < -s.reach||y>r.height+s.reach)return;
    node.style.setProperty('--fs-x',Math.round(x)+'px');node.style.setProperty('--fs-y',Math.round(y)+'px');
-   node.setAttribute('data-lit','');next.add(node);
+   if(!lit.has(node))node.setAttribute('data-lit','');
+   next.add(node);
   });
   lit.forEach(node=>{if(!next.has(node))node.removeAttribute('data-lit')});lit=next;
  }
@@ -184,6 +190,7 @@ export function mount(host:HTMLElement,input:unknown={}){
     const key=focused?.closest<HTMLElement>('[data-key],[data-item]')?.dataset;
     const isSearch=focused===search()&&!!focused;
     root.innerHTML=markup(s);
+    groups=all('.fs-group').map(indexGroup);
     if(old.first===s.first){
      all('.fs-group').forEach(group=>{
       let seen=false;
@@ -198,13 +205,14 @@ export function mount(host:HTMLElement,input:unknown={}){
     apply();
     const next=isSearch?field:key?.key?all('.fs-tab').find(t=>t.dataset.key===key.key):key?.item?all('summary').find(t=>t.parentElement!.dataset.item===key.item):null;
     if(next&&!next.closest('[hidden]'))next.focus({preventScroll:true});
-   }else if(jump||s.empty!==old.empty)apply(jump);
+   }else if(jump||s.empty!==old.empty||s.highlight!==old.highlight)apply(jump);
   },
   pause(){if(!dead){paused=true;motion()}},
   resume(){if(!dead){paused=false;motion()}},
   destroy(){
    if(dead)return;dead=true;events.abort();observe?.disconnect();settle();clearLight();font?.remove();
    root.removeAttribute('data-live');root.removeAttribute('data-filter');
+   groups.forEach(({title,rows})=>{title.paint([]);rows.forEach(row=>row.paint([]))});
    all('.fs-group,details').forEach(el=>el.hidden=false);
    all('summary').forEach(el=>el.removeAttribute('aria-expanded'));
   }

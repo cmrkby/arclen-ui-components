@@ -1,6 +1,6 @@
 {
   "id": "faq-spotlight",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "FAQ Spotlight",
   "tier": "free",
   "category": "Accordions",
@@ -42,6 +42,13 @@
     {
       "key": "search",
       "label": "Show search",
+      "kind": "boolean",
+      "group": "Content",
+      "default": true
+    },
+    {
+      "key": "highlight",
+      "label": "Highlight matches",
       "kind": "boolean",
       "group": "Content",
       "default": true
@@ -453,6 +460,16 @@
       "default": 10,
       "min": 0,
       "max": 35,
+      "step": 1
+    },
+    {
+      "key": "wash",
+      "label": "Accent wash (%)",
+      "kind": "number",
+      "group": "Colour",
+      "default": 8,
+      "min": 0,
+      "max": 24,
       "step": 1
     },
     {
